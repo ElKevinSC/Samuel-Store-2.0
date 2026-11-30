@@ -453,7 +453,7 @@ def chat_window():
   <div class="ch-body">
     <div id="ch-out" class="bub out"><span id="ch-out-t"></span></div>
     <div id="ch-in1" class="bub in">¡Hola! ¿En qué te ayudamos?</div>
-    <div id="ch-num" class="ch-num">{icon('smartphone', 54, '#fff', 2.4)}<span>+502 5456 0623</span></div>
+    <div id="ch-num" class="ch-num">{icon('smartphone', 54, '#fff', 2.4)}<span>+502 3782 0004</span></div>
   </div>
 </div>"""
 
@@ -463,7 +463,7 @@ def final_stage():
     return f"""
 <img id="fin-logo" class="fin-logo" src="assets/logo-transparente.png" alt="Samuel Store" style="left:{x + 70}px;top:{y}px;width:800px;height:573px"/>
 <div id="fin-web" class="fchip" style="left:{x}px;top:{y + 990}px;width:{w}px">{icon('globe', 56, '#fff', 2.4)}<span>samuelstore.online</span></div>
-<div id="fin-wa" class="fchip wa" style="left:{x}px;top:{y + 1092}px;width:{w}px">{icon('message-circle', 56, '#fff', 2.4)}<span>WhatsApp +502 5456 0623</span></div>
+<div id="fin-wa" class="fchip wa" style="left:{x}px;top:{y + 1092}px;width:{w}px">{icon('message-circle', 56, '#fff', 2.4)}<span>WhatsApp +502 3782 0004</span></div>
 <div id="fin-send" class="fly" style="left:0px;top:0px">{icon('send', 84, BLUE, 2.6)}</div>"""
 
 

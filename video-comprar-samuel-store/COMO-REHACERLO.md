@@ -73,7 +73,7 @@ Para ver y retocar la animación en el navegador: `npx hyperframes preview`.
 - **Zonas seguras.** Nada importante en los 220 px de arriba, los 420 px de abajo ni a menos de 60 px de
   los lados. Los subtítulos van justo debajo de la zona superior, sobre un degradado oscuro fijo.
 - **Contenido.** Sin precios ni revendedores: el vídeo manda a ver los precios en samuelstore.online y a
-  escribir por WhatsApp al +502 5456 0623 (dato de la web de la tienda). Los logotipos de productos
+  escribir por WhatsApp al +502 3782 0004. Los logotipos de productos
   son tarjetas tipográficas ilustrativas.
 
 ## Cambios típicos
