@@ -6,3 +6,4 @@ check.log
 transcribe.log
 render*.log
 renders/
+snaps-*.json

@@ -3,10 +3,10 @@
 const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9%]/g, "");
 
 // Cómo se escribe en pantalla cada palabra de la transcripción
-const DISPLAY = { "1.": "Uno:", "2.": "Dos:", "3.": "Tres:", "600,000": "600 000", "100,000": "100 000", "Arbenz": "Árbenz", "Arbenz.": "Árbenz.", "decreto": "Decreto", "ley,": "ley.", "1952,": "1952,", "afectada,": "afectada:" };
+const DISPLAY = { "Uno,": "Uno:", "Dos,": "Dos:", "Tres,": "Tres:", "Cuatro,": "Cuatro:", "Yel": "Y el", "Ypide": "Y pide", "Dalles,": "Dulles,", "PV": "PBSuccess.", "SACSES.": "", "600.000": "600 000", "100.000": "100 000", "10": "diez", "fruit": "Fruit", "company": "Company", "la": "la", "Arbenz.": "Árbenz.",  "1.": "Uno:", "2.": "Dos:", "3.": "Tres:", "600,000": "600 000", "100,000": "100 000", "Arbenz": "Árbenz", "Arbenz.": "Árbenz.", "decreto": "Decreto", "ley,": "ley.", "1952,": "1952,", "afectada,": "afectada:" };
 // Palabras clave → color del recuadro
 const KEY = {
-  "1952": "#00A3FF", guatemala: "#16a34a", repartio: "#16a34a", derribaron: "#dc2626", presidente: "#dc2626",
+  "1952": "#00A3FF", "1944": "#00A3FF", "1951": "#00A3FF", ubico: "#dc2626", dictadura: "#dc2626", vagancia: "#dc2626", gratis: "#dc2626", revolucion: "#16a34a", democracia: "#16a34a", plan: "#00A3FF", pulpo: "#7c3aed", ferrocarril: "#2563eb", puerto: "#2563eb", bonos: "#ca8a04", impuestos: "#ca8a04", creditos: "#16a34a", suya: "#16a34a", washington: "#2563eb", dalles: "#ca8a04", hermanos: "#ca8a04", bufete: "#ca8a04", comunista: "#dc2626", operacion: "#dc2626", honduras: "#2563eb", frontera: "#dc2626", falsa: "#dc2626", existe: "#dc2626", bombas: "#dc2626", renuncia: "#dc2626", exilio: "#dc2626", anula: "#dc2626", expulsados: "#dc2626", "200": "#dc2626", desaparecidas: "#dc2626", "2011": "#00A3FF", perdon: "#16a34a", "18": "#dc2626", "27": "#dc2626", "17": "#00A3FF", cultivada: "#16a34a", guatemala: "#16a34a", repartio: "#16a34a", derribaron: "#dc2626", presidente: "#dc2626",
   "2%": "#dc2626", "70%": "#dc2626", ley: "#00A3FF", "900": "#00A3FF", ociosa: "#64748b", reparto: "#16a34a",
   "600000": "#16a34a", "100000": "#16a34a", choque: "#dc2626", united: "#2563eb", fruit: "#2563eb", company: "#2563eb",
   sembrar: "#64748b", dolares: "#16a34a", "16": "#dc2626", millones: "#dc2626", "1954": "#dc2626", cia: "#dc2626", golpe: "#dc2626",
@@ -14,7 +14,7 @@ const KEY = {
 };
 
 export function subtitulos({ WORDS, D }) {
-  const words = WORDS.map((w) => ({ ...w, disp: DISPLAY[w.text] ?? w.text, k: norm(w.text) }));
+  const words = WORDS.filter((w) => (DISPLAY[w.text] ?? w.text) !== "").map((w) => ({ ...w, disp: DISPLAY[w.text] ?? w.text, k: norm(w.text) }));
   // agrupar
   const groups = [];
   let cur = [];

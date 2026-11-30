@@ -44,7 +44,7 @@ export function icon(name) {
 }
 
 // ---------- Construir estaciones ----------
-const W = { html: [], svgBack: [], svgFront: [], js: [], cam: [], chars: [], extra: [] };
+const W = { html: [], svgBack: [], stBack: [], svgFront: [], js: [], cam: [], chars: [], extra: [] };
 estaciones({ P, PE, D, icon, W });
 
 // ---------- mundo.html ----------
@@ -70,7 +70,7 @@ const mundo = `<template>
   .roll .dg { display: inline-block; height: 1em; overflow: hidden; }
   .roll .strip { display: flex; flex-direction: column; }
   .roll .strip span { display: block; height: 1em; }
-  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 999px; font-weight: 900; }
+  .pill { white-space: nowrap; display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 999px; font-weight: 900; }
   .ic { display: inline-block; }
   .ic svg { width: 100%; height: 100%; display: block; }
 ${W.extra.filter((x) => x.css).map((x) => x.css).join("\n")}
@@ -79,6 +79,7 @@ ${W.extra.filter((x) => x.css).map((x) => x.css).join("\n")}
   <div id="bgwrap"><div id="grid"></div><div id="glow"></div><div id="motes"></div></div>
   <div id="world">
     <svg class="layer" width="1" height="1" id="svgback">${W.svgBack.join("\n")}</svg>
+${W.stBack.join("\n")}
     <svg class="layer" width="1" height="1" id="svgchars"><g id="chars"></g></svg>
     <svg class="layer" width="1" height="1" id="svgfront">${W.svgFront.join("\n")}</svg>
 ${W.html.join("\n")}
@@ -161,7 +162,7 @@ ${SIN_SUBS ? "" : `  <div id="subtitulos" data-composition-id="subtitulos" data-
 
 // ---------- lista de efectos para la mezcla ----------
 import { sonido } from "./sonido.mjs";
-fs.writeFileSync(path.join(ROOT, "tools/sonido.json"), JSON.stringify({ D, cues: sonido({ P, cam: DATA.cam }) }, null, 1));
+fs.writeFileSync(path.join(ROOT, "tools/sonido.json"), JSON.stringify({ D, cues: sonido({ P, cam: DATA.cam, js: W.js }) }, null, 1));
 fs.mkdirSync(path.join(ROOT, "compositions"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "compositions/mundo.html"), mundo);
 fs.writeFileSync(path.join(ROOT, "compositions/subtitulos.html"), subs);

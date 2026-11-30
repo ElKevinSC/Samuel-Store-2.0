@@ -1,0 +1,758 @@
+[
+  {
+    "text": "En",
+    "start": 0.04,
+    "end": 0.15,
+    "id": "w0"
+  },
+  {
+    "text": "1952,",
+    "start": 0.15,
+    "end": 1.2,
+    "id": "w1"
+  },
+  {
+    "text": "Guatemala",
+    "start": 1.2,
+    "end": 1.85,
+    "id": "w2"
+  },
+  {
+    "text": "repartió",
+    "start": 1.88,
+    "end": 2.47,
+    "id": "w3"
+  },
+  {
+    "text": "la",
+    "start": 2.47,
+    "end": 2.58,
+    "id": "w4"
+  },
+  {
+    "text": "tierra.",
+    "start": 2.65,
+    "end": 3.36,
+    "id": "w5"
+  },
+  {
+    "text": "Dos",
+    "start": 3.36,
+    "end": 3.58,
+    "id": "w6"
+  },
+  {
+    "text": "años",
+    "start": 3.58,
+    "end": 3.8,
+    "id": "w7"
+  },
+  {
+    "text": "después,",
+    "start": 3.8,
+    "end": 4.37,
+    "id": "w8"
+  },
+  {
+    "text": "derribaron",
+    "start": 4.37,
+    "end": 5,
+    "id": "w9"
+  },
+  {
+    "text": "a",
+    "start": 5,
+    "end": 5.06,
+    "id": "w10"
+  },
+  {
+    "text": "su",
+    "start": 5.06,
+    "end": 5.18,
+    "id": "w11"
+  },
+  {
+    "text": "presidente.",
+    "start": 5.18,
+    "end": 6.08,
+    "id": "w12"
+  },
+  {
+    "text": "El",
+    "start": 6.08,
+    "end": 6.5,
+    "id": "w13"
+  },
+  {
+    "text": "2%",
+    "start": 6.5,
+    "end": 6.59,
+    "id": "w14"
+  },
+  {
+    "text": "de",
+    "start": 6.59,
+    "end": 6.76,
+    "id": "w15"
+  },
+  {
+    "text": "los",
+    "start": 6.76,
+    "end": 7.02,
+    "id": "w16"
+  },
+  {
+    "text": "dueños",
+    "start": 7.02,
+    "end": 7.5,
+    "id": "w17"
+  },
+  {
+    "text": "tenía",
+    "start": 7.59,
+    "end": 7.97,
+    "id": "w18"
+  },
+  {
+    "text": "el",
+    "start": 7.97,
+    "end": 8.14,
+    "id": "w19"
+  },
+  {
+    "text": "70%",
+    "start": 8.14,
+    "end": 8.74,
+    "id": "w20"
+  },
+  {
+    "text": "de",
+    "start": 8.74,
+    "end": 8.91,
+    "id": "w21"
+  },
+  {
+    "text": "la",
+    "start": 8.91,
+    "end": 9.04,
+    "id": "w22"
+  },
+  {
+    "text": "tierra.",
+    "start": 9.11,
+    "end": 9.92,
+    "id": "w23"
+  },
+  {
+    "text": "1.",
+    "start": 10.26,
+    "end": 10.44,
+    "id": "w24"
+  },
+  {
+    "text": "La",
+    "start": 10.44,
+    "end": 10.61,
+    "id": "w25"
+  },
+  {
+    "text": "ley,",
+    "start": 10.61,
+    "end": 11.04,
+    "id": "w26"
+  },
+  {
+    "text": "junio",
+    "start": 11.04,
+    "end": 11.47,
+    "id": "w27"
+  },
+  {
+    "text": "de",
+    "start": 11.47,
+    "end": 11.57,
+    "id": "w28"
+  },
+  {
+    "text": "1952.",
+    "start": 11.64,
+    "end": 13,
+    "id": "w29"
+  },
+  {
+    "text": "Arbenz",
+    "start": 13.38,
+    "end": 13.4,
+    "id": "w30"
+  },
+  {
+    "text": "firma",
+    "start": 13.42,
+    "end": 13.7,
+    "id": "w31"
+  },
+  {
+    "text": "el",
+    "start": 13.7,
+    "end": 13.82,
+    "id": "w32"
+  },
+  {
+    "text": "decreto",
+    "start": 13.82,
+    "end": 14.23,
+    "id": "w33"
+  },
+  {
+    "text": "900.",
+    "start": 14.28,
+    "end": 14.99,
+    "id": "w34"
+  },
+  {
+    "text": "Solo",
+    "start": 14.99,
+    "end": 15.275,
+    "id": "w35"
+  },
+  {
+    "text": "se",
+    "start": 15.275,
+    "end": 15.56,
+    "id": "w36"
+  },
+  {
+    "text": "expropia",
+    "start": 15.56,
+    "end": 15.93,
+    "id": "w37"
+  },
+  {
+    "text": "la",
+    "start": 15.93,
+    "end": 16,
+    "id": "w38"
+  },
+  {
+    "text": "tierra",
+    "start": 16.06,
+    "end": 16.46,
+    "id": "w39"
+  },
+  {
+    "text": "ociosa",
+    "start": 16.46,
+    "end": 16.83,
+    "id": "w40"
+  },
+  {
+    "text": "de",
+    "start": 16.9,
+    "end": 16.98,
+    "id": "w41"
+  },
+  {
+    "text": "las",
+    "start": 16.98,
+    "end": 17.18,
+    "id": "w42"
+  },
+  {
+    "text": "grandes",
+    "start": 17.18,
+    "end": 17.6,
+    "id": "w43"
+  },
+  {
+    "text": "fincas.",
+    "start": 17.68,
+    "end": 18.26,
+    "id": "w44"
+  },
+  {
+    "text": "2.",
+    "start": 18.74,
+    "end": 18.78,
+    "id": "w45"
+  },
+  {
+    "text": "El",
+    "start": 18.78,
+    "end": 18.93,
+    "id": "w46"
+  },
+  {
+    "text": "reparto.",
+    "start": 18.93,
+    "end": 19.7,
+    "id": "w47"
+  },
+  {
+    "text": "Unas",
+    "start": 19.7,
+    "end": 20.12,
+    "id": "w48"
+  },
+  {
+    "text": "600,000",
+    "start": 20.12,
+    "end": 20.78,
+    "id": "w49"
+  },
+  {
+    "text": "hectáreas",
+    "start": 20.84,
+    "end": 21.12,
+    "id": "w50"
+  },
+  {
+    "text": "para",
+    "start": 21.21,
+    "end": 21.39,
+    "id": "w51"
+  },
+  {
+    "text": "unas",
+    "start": 21.39,
+    "end": 21.57,
+    "id": "w52"
+  },
+  {
+    "text": "100,000",
+    "start": 21.57,
+    "end": 22.5,
+    "id": "w53"
+  },
+  {
+    "text": "familias",
+    "start": 22.5,
+    "end": 22.83,
+    "id": "w54"
+  },
+  {
+    "text": "campesinas.",
+    "start": 22.92,
+    "end": 23.54,
+    "id": "w55"
+  },
+  {
+    "text": "3.",
+    "start": 23.92,
+    "end": 23.98,
+    "id": "w56"
+  },
+  {
+    "text": "El",
+    "start": 23.98,
+    "end": 24.13,
+    "id": "w57"
+  },
+  {
+    "text": "choque.",
+    "start": 24.13,
+    "end": 24.77,
+    "id": "w58"
+  },
+  {
+    "text": "La",
+    "start": 24.77,
+    "end": 25.08,
+    "id": "w59"
+  },
+  {
+    "text": "más",
+    "start": 25.08,
+    "end": 25.17,
+    "id": "w60"
+  },
+  {
+    "text": "afectada,",
+    "start": 25.17,
+    "end": 25.87,
+    "id": "w61"
+  },
+  {
+    "text": "la",
+    "start": 25.87,
+    "end": 26.01,
+    "id": "w62"
+  },
+  {
+    "text": "United",
+    "start": 26.01,
+    "end": 26.43,
+    "id": "w63"
+  },
+  {
+    "text": "Fruit",
+    "start": 26.43,
+    "end": 26.78,
+    "id": "w64"
+  },
+  {
+    "text": "Company,",
+    "start": 26.78,
+    "end": 27.42,
+    "id": "w65"
+  },
+  {
+    "text": "tenía",
+    "start": 27.46,
+    "end": 27.74,
+    "id": "w66"
+  },
+  {
+    "text": "la",
+    "start": 27.74,
+    "end": 27.87,
+    "id": "w67"
+  },
+  {
+    "text": "mayor",
+    "start": 27.87,
+    "end": 28.19,
+    "id": "w68"
+  },
+  {
+    "text": "parte",
+    "start": 28.19,
+    "end": 28.46,
+    "id": "w69"
+  },
+  {
+    "text": "de",
+    "start": 28.55,
+    "end": 28.64,
+    "id": "w70"
+  },
+  {
+    "text": "su",
+    "start": 28.64,
+    "end": 28.73,
+    "id": "w71"
+  },
+  {
+    "text": "tierra",
+    "start": 28.8,
+    "end": 29.15,
+    "id": "w72"
+  },
+  {
+    "text": "sin",
+    "start": 29.15,
+    "end": 29.33,
+    "id": "w73"
+  },
+  {
+    "text": "sembrar.",
+    "start": 29.34,
+    "end": 30,
+    "id": "w74"
+  },
+  {
+    "text": "Guatemala",
+    "start": 30.34,
+    "end": 30.45,
+    "id": "w75"
+  },
+  {
+    "text": "le",
+    "start": 30.45,
+    "end": 30.54,
+    "id": "w76"
+  },
+  {
+    "text": "ofrece",
+    "start": 30.54,
+    "end": 30.78,
+    "id": "w77"
+  },
+  {
+    "text": "600,000",
+    "start": 30.82,
+    "end": 31.77,
+    "id": "w78"
+  },
+  {
+    "text": "dólares.",
+    "start": 31.77,
+    "end": 32.21,
+    "id": "w79"
+  },
+  {
+    "text": "La",
+    "start": 32.21,
+    "end": 32.78,
+    "id": "w80"
+  },
+  {
+    "text": "empresa",
+    "start": 32.78,
+    "end": 32.97,
+    "id": "w81"
+  },
+  {
+    "text": "pide",
+    "start": 32.97,
+    "end": 33.22,
+    "id": "w82"
+  },
+  {
+    "text": "casi",
+    "start": 33.26,
+    "end": 33.56,
+    "id": "w83"
+  },
+  {
+    "text": "16",
+    "start": 33.56,
+    "end": 34.01,
+    "id": "w84"
+  },
+  {
+    "text": "millones.",
+    "start": 34.01,
+    "end": 34.83,
+    "id": "w85"
+  },
+  {
+    "text": "Junio",
+    "start": 35.28,
+    "end": 35.38,
+    "id": "w86"
+  },
+  {
+    "text": "de",
+    "start": 35.38,
+    "end": 35.59,
+    "id": "w87"
+  },
+  {
+    "text": "1954,",
+    "start": 35.59,
+    "end": 37.08,
+    "id": "w88"
+  },
+  {
+    "text": "con",
+    "start": 37.08,
+    "end": 37.35,
+    "id": "w89"
+  },
+  {
+    "text": "apoyo",
+    "start": 37.35,
+    "end": 37.8,
+    "id": "w90"
+  },
+  {
+    "text": "de",
+    "start": 37.81,
+    "end": 37.99,
+    "id": "w91"
+  },
+  {
+    "text": "la",
+    "start": 37.99,
+    "end": 38.17,
+    "id": "w92"
+  },
+  {
+    "text": "CIA,",
+    "start": 38.17,
+    "end": 38.66,
+    "id": "w93"
+  },
+  {
+    "text": "un",
+    "start": 38.66,
+    "end": 38.77,
+    "id": "w94"
+  },
+  {
+    "text": "golpe",
+    "start": 39.02,
+    "end": 39.11,
+    "id": "w95"
+  },
+  {
+    "text": "derriba",
+    "start": 39.11,
+    "end": 39.55,
+    "id": "w96"
+  },
+  {
+    "text": "a",
+    "start": 39.55,
+    "end": 39.61,
+    "id": "w97"
+  },
+  {
+    "text": "Arbenz.",
+    "start": 39.61,
+    "end": 40.24,
+    "id": "w98"
+  },
+  {
+    "text": "La",
+    "start": 40.24,
+    "end": 40.44,
+    "id": "w99"
+  },
+  {
+    "text": "tierra",
+    "start": 40.44,
+    "end": 40.73,
+    "id": "w100"
+  },
+  {
+    "text": "vuelve",
+    "start": 40.73,
+    "end": 41.1,
+    "id": "w101"
+  },
+  {
+    "text": "a",
+    "start": 41.1,
+    "end": 41.16,
+    "id": "w102"
+  },
+  {
+    "text": "sus",
+    "start": 41.16,
+    "end": 41.34,
+    "id": "w103"
+  },
+  {
+    "text": "antiguos",
+    "start": 41.34,
+    "end": 41.82,
+    "id": "w104"
+  },
+  {
+    "text": "dueños.",
+    "start": 41.82,
+    "end": 42.44,
+    "id": "w105"
+  },
+  {
+    "text": "Seis",
+    "start": 42.44,
+    "end": 42.9,
+    "id": "w106"
+  },
+  {
+    "text": "años",
+    "start": 42.9,
+    "end": 43.05,
+    "id": "w107"
+  },
+  {
+    "text": "después,",
+    "start": 43.05,
+    "end": 43.71,
+    "id": "w108"
+  },
+  {
+    "text": "empieza",
+    "start": 43.76,
+    "end": 44.3,
+    "id": "w109"
+  },
+  {
+    "text": "una",
+    "start": 44.3,
+    "end": 44.53,
+    "id": "w110"
+  },
+  {
+    "text": "guerra",
+    "start": 44.53,
+    "end": 44.94,
+    "id": "w111"
+  },
+  {
+    "text": "de",
+    "start": 45.02,
+    "end": 45.15,
+    "id": "w112"
+  },
+  {
+    "text": "36",
+    "start": 45.15,
+    "end": 45.6,
+    "id": "w113"
+  },
+  {
+    "text": "años.",
+    "start": 45.7,
+    "end": 46.26,
+    "id": "w114"
+  },
+  {
+    "text": "Mándaselo",
+    "start": 46.72,
+    "end": 46.83,
+    "id": "w115"
+  },
+  {
+    "text": "a",
+    "start": 46.83,
+    "end": 46.89,
+    "id": "w116"
+  },
+  {
+    "text": "ese",
+    "start": 46.89,
+    "end": 47.09,
+    "id": "w117"
+  },
+  {
+    "text": "amigo",
+    "start": 47.09,
+    "end": 47.42,
+    "id": "w118"
+  },
+  {
+    "text": "que",
+    "start": 47.42,
+    "end": 47.57,
+    "id": "w119"
+  },
+  {
+    "text": "dice",
+    "start": 47.62,
+    "end": 47.88,
+    "id": "w120"
+  },
+  {
+    "text": "que",
+    "start": 47.88,
+    "end": 48.03,
+    "id": "w121"
+  },
+  {
+    "text": "la",
+    "start": 48.1,
+    "end": 48.21,
+    "id": "w122"
+  },
+  {
+    "text": "historia",
+    "start": 48.21,
+    "end": 48.63,
+    "id": "w123"
+  },
+  {
+    "text": "es",
+    "start": 48.74,
+    "end": 48.81,
+    "id": "w124"
+  },
+  {
+    "text": "aburrida.",
+    "start": 48.88,
+    "end": 49.66,
+    "id": "w125"
+  }
+]

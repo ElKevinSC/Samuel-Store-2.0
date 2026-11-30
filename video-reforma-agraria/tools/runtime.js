@@ -69,6 +69,11 @@ function buildChar(c) {
   if (c.extra === "tie") {
     el("path", { d: "M-8,-250 L8,-250 L5,-218 L10,-162 L0,-150 L-10,-162 L-5,-218 Z", fill: col.tie || "#111" }, torso);
   }
+  if (c.extra === "medals") {
+    el("rect", { x: -44, y: -254, width: 88, height: 14, rx: 6, fill: "#facc15", opacity: 0.85 }, torso);
+    for (let i = 0; i < 3; i++) el("circle", { cx: -22 + i * 13, cy: -210, r: 6, fill: ["#facc15", "#ef4444", "#38bdf8"][i] }, torso);
+    el("rect", { x: -44, y: -150, width: 88, height: 12, fill: "#1f1a10" }, torso);
+  }
   if (c.extra === "suit") {
     el("path", { d: "M-16,-252 L0,-196 L16,-252 Z", fill: "#fff" }, torso);
     el("circle", { cx: 0, cy: -175, r: 5, fill: "#fff", opacity: 0.8 }, torso);
@@ -94,6 +99,16 @@ function buildChar(c) {
     el("path", { d: "M-40,-226 Q-38,-280 0,-282 Q38,-280 40,-226 Z", fill: "#f2d28e" }, headIn);
     el("rect", { x: -40, y: -240, width: 80, height: 10, fill: "#a0522d" }, headIn);
   }
+  if (c.hat === "gorra") {
+    el("path", { d: "M-46,-222 Q-48,-262 0,-266 Q48,-262 46,-222 Z", fill: col.hat || col.shirt }, headIn);
+    el("rect", { x: -48, y: -228, width: 96, height: 12, rx: 5, fill: "#1a1a1a" }, headIn);
+    el("ellipse", { cx: 18, cy: -218, rx: 40, ry: 8, fill: "#1a1a1a" }, headIn);
+    el("circle", { cx: 0, cy: -246, r: 7, fill: "#facc15" }, headIn);
+  }
+  if (c.hat === "casco") {
+    el("path", { d: "M-56,-212 Q-54,-268 0,-270 Q54,-268 56,-212 Z", fill: col.hat || "#4d5b33" }, headIn);
+    el("rect", { x: -60, y: -216, width: 120, height: 10, rx: 5, fill: "#3b4727" }, headIn);
+  }
   if (c.hat === "bombin") {
     el("ellipse", { cx: 0, cy: -228, rx: 66, ry: 12, fill: "#151515" }, headIn);
     el("path", { d: "M-42,-228 Q-42,-290 0,-290 Q42,-290 42,-228 Z", fill: "#202020" }, headIn);
@@ -103,6 +118,15 @@ function buildChar(c) {
   el("rect", { x: -11, y: 0, width: 22, height: 100, rx: 11, fill: col.sleeve || col.shirt }, armFront);
   el("circle", { cx: 0, cy: 104, r: 13, fill: col.skin }, armFront);
   const prop = el("g", { opacity: 0 }, armFront);
+  if (c.prop === "maleta") {
+    el("rect", { x: -34, y: 104, width: 68, height: 52, rx: 8, fill: "#8b5a2b" }, prop);
+    el("rect", { x: -12, y: 96, width: 24, height: 10, rx: 4, fill: "none", stroke: "#5b3a1a", "stroke-width": 4 }, prop);
+  }
+  if (c.prop === "papel") {
+    el("rect", { x: -26, y: 96, width: 60, height: 76, rx: 6, fill: "#fff" }, prop);
+    el("rect", { x: -18, y: 110, width: 40, height: 6, rx: 3, fill: "#94a3b8" }, prop);
+    el("rect", { x: -18, y: 124, width: 34, height: 6, rx: 3, fill: "#94a3b8" }, prop);
+  }
   if (c.prop === "flag") {
     el("rect", { x: -4, y: 80, width: 8, height: 200, rx: 3, fill: "#8a5a32" }, prop);
     el("path", { d: "M4,280 L90,254 L4,228 Z", fill: "#facc15" }, prop);
@@ -146,6 +170,8 @@ function drawChar(id, t) {
   const C = CHARS[id];
   if (!C) return;
   const c = C.c;
+  if (c.vis && !c.vis.some(([a, b]) => t >= a && t < b)) { C.g.setAttribute("visibility", "hidden"); return; }
+  C.g.setAttribute("visibility", "visible");
   const pos = posAt(c, t);
   const pose = poseAt(c, t);
   const sc = c.scale || 1;
