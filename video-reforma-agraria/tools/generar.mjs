@@ -49,7 +49,7 @@ estaciones({ P, PE, D, icon, W });
 
 // ---------- mundo.html ----------
 const runtime = fs.readFileSync(path.join(HERE, "runtime.js"), "utf8");
-const DATA = { D, cam: W.cam };
+const DATA = { D, cam: [W.cam[0], ...W.cam.slice(1).sort((a, b) => a.t - b.t)] };
 const mundo = `<template>
 <style>
   #root { position: absolute; inset: 0; overflow: hidden; background: #07090d; font-family: Inter, sans-serif; }
@@ -66,7 +66,7 @@ const mundo = `<template>
   .card { background: #fff; color: #0b0f17; border-radius: 34px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
   .t46 { font-size: 46px; font-weight: 700; } .t52 { font-size: 52px; font-weight: 800; }
   .t60 { font-size: 60px; font-weight: 900; } .big { font-weight: 900; letter-spacing: -0.03em; }
-  .roll { display: inline-flex; line-height: 1; }
+  .roll { display: inline-flex; line-height: 1; font-variant-numeric: tabular-nums; }
   .roll .dg { display: inline-block; height: 1em; overflow: hidden; }
   .roll .strip { display: flex; flex-direction: column; }
   .roll .strip span { display: block; height: 1em; }
@@ -83,6 +83,7 @@ ${W.extra.filter((x) => x.css).map((x) => x.css).join("\n")}
     <svg class="layer" width="1" height="1" id="svgfront">${W.svgFront.join("\n")}</svg>
 ${W.html.join("\n")}
   </div>
+  <div id="vig" data-layout-ignore style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07090d 0px,rgba(7,9,13,.92) 230px,rgba(7,9,13,0) 440px,rgba(7,9,13,0) 1520px,rgba(7,9,13,.9) 1760px)"></div>
 </div>
 <script src="assets/lib/gsap.min.js"></script>
 <script>
@@ -98,6 +99,8 @@ function fadeIn(sel, t, d = 0.3) { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, 
 function blurIn(sel, t, o = {}) { tl.fromTo(sel, { opacity: 0, y: o.y ?? -160, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: o.d || 0.4, ease: "expo.out", stagger: o.stagger || 0 }, t); }
 function draw(sel, t, d = 0.6, ease = "power2.inOut") { tl.fromTo(sel, { strokeDashoffset: 1.1 }, { strokeDashoffset: 0, duration: d, ease, stagger: 0 }, t); }
 function to(sel, vars, t) { tl.to(sel, vars, t); }
+function type(sel, t, d) { const n = document.querySelectorAll(sel + " .ch").length || 1; tl.fromTo(sel + " .ch", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: d / n, ease: "none" }, t); }
+function shake(sel, t, amp = 14) { tl.fromTo(sel, { x: 0 }, { keyframes: [{ x: amp, duration: 0.05 }, { x: -amp * 0.8, duration: 0.05 }, { x: amp * 0.5, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t); }
 function roll(id, from, toVal, t, d = 0.6, spins = 0) {
   const strips = document.querySelectorAll("#" + id + " .strip");
   const f = String(from).padStart(strips.length, "0"), g = String(toVal).padStart(strips.length, "0");
@@ -146,7 +149,7 @@ const index = `<!doctype html>
 ${SIN_SUBS ? "" : `  <div id="subtitulos" data-composition-id="subtitulos" data-composition-src="compositions/subtitulos.html"
        data-start="0" data-duration="${D}" data-track-index="1" data-track-kind="captions"
        data-width="1080" data-height="1920"></div>`}
-  <audio id="voz" class="clip" src="assets/audio/mezcla.wav" data-start="0" data-duration="${D}" data-track-index="2" data-volume="1"></audio>
+  <audio id="mezcla" class="clip" src="assets/audio/mezcla.wav" data-start="0" data-duration="${D}" data-track-index="2" data-volume="1"></audio>
 </div>
 <script>
   window.__timelines = window.__timelines || {};
@@ -156,6 +159,9 @@ ${SIN_SUBS ? "" : `  <div id="subtitulos" data-composition-id="subtitulos" data-
 </html>
 `;
 
+// ---------- lista de efectos para la mezcla ----------
+import { sonido } from "./sonido.mjs";
+fs.writeFileSync(path.join(ROOT, "tools/sonido.json"), JSON.stringify({ D, cues: sonido({ P, cam: DATA.cam }) }, null, 1));
 fs.mkdirSync(path.join(ROOT, "compositions"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "compositions/mundo.html"), mundo);
 fs.writeFileSync(path.join(ROOT, "compositions/subtitulos.html"), subs);

@@ -20,19 +20,22 @@ function mulberry32(a) {
 // ---------- Cámara ----------
 // DATA.cam: [{t, x, y, z, d, ease, dip}] — en t empieza a ir a (x,y,z) durante d segundos.
 // dip > 0 = se aleja a mitad de viaje (z se reduce) para viajes largos.
+let CAM_S0 = null;
+function camBlend(s, c, t) {
+  const p = clamp((t - c.t) / (c.d || 1e-6));
+  const e = E(c.ease || "power2.inOut")(p);
+  const dip = (c.dip || 0) * Math.sin(Math.PI * easeIO(p));
+  return { x: lerp(s.x, c.x, e), y: lerp(s.y, c.y, e), z: lerp(s.z, c.z, e) * (1 - dip) };
+}
+function camUpTo(j, t) {
+  const k = DATA.cam;
+  for (let m = j; m >= 1; m--) if (k[m].t <= t) return camBlend(CAM_S0[m], k[m], t);
+  return { x: k[0].x, y: k[0].y, z: k[0].z };
+}
 function camAt(t) {
   const k = DATA.cam;
-  let s = { x: k[0].x, y: k[0].y, z: k[0].z };
-  for (let i = 1; i < k.length; i++) {
-    const c = k[i];
-    if (t < c.t) break;
-    const p = clamp((t - c.t) / c.d);
-    const e = E(c.ease || "power2.inOut")(p);
-    const dip = (c.dip || 0) * Math.sin(Math.PI * easeIO(p));
-    s = { x: lerp(s.x, c.x, e), y: lerp(s.y, c.y, e), z: lerp(s.z, c.z, e) * (1 - dip) };
-    if (p < 1) break; // viaje en curso: no aplicar los siguientes todavía
-  }
-  return s;
+  if (!CAM_S0) { CAM_S0 = []; for (let i = 1; i < k.length; i++) CAM_S0[i] = camUpTo(i - 1, k[i].t); }
+  return camUpTo(k.length - 1, t);
 }
 const CX = 540, CY = 985; // centro de la zona útil en pantalla
 
@@ -210,6 +213,7 @@ function render(t) {
     p.d.style.transform = `translate(${x}px, ${y}px)`;
     p.d.style.opacity = p.a;
   }
+  document.getElementById("vig").style.opacity = clamp((cam.z - 0.3) / 0.5, 0.25, 1);
   for (const id in CHARS) drawChar(id, t);
   if (window.__renderExtra) window.__renderExtra(t, cam);
 }

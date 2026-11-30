@@ -4,3 +4,5 @@ snaps/
 check.json
 check.log
 transcribe.log
+render*.log
+renders/

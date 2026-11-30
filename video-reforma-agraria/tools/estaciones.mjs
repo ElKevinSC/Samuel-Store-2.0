@@ -1,9 +1,10 @@
+import { resto } from "./estaciones2.mjs";
 // Escenas (estaciones) del mundo. Cada una añade markup, tweens, cámara y personajes,
 // todo colgado de los tiempos de la voz con P("palabra", n).
-const RED = "#ef4444", GREEN = "#22c55e", BLUE = "#00A3FF", GRAY = "#273140";
+export const RED = "#ef4444", GREEN = "#22c55e", BLUE = "#00A3FF", GRAY = "#273140";
 
 // Personajes (colores y ropa distintos)
-const LOOK = {
+export const LOOK = {
   campesino: { colors: { skin: "#b9784a", shirt: "#f4f1e8", sleeve: "#f4f1e8", pants: "#2f8f4e", shoes: "#5b3a22" }, hat: "sombrero", seed: 3 },
   rico: { colors: { skin: "#f0c8a0", shirt: "#c2262e", sleeve: "#c2262e", pants: "#8f1b22", shoes: "#111" }, hat: "bombin", extra: "suit", seed: 5 },
   rico2: { colors: { skin: "#e8b88e", shirt: "#d9363e", sleeve: "#d9363e", pants: "#9e1f26", shoes: "#111" }, hat: "bombin", extra: "suit", seed: 9 },
@@ -12,10 +13,10 @@ const LOOK = {
 };
 
 // Rodillo de números: devuelve el HTML. Las cifras se animan con roll(id, de, a, t).
-function roller(id, digits, cls = "", style = "") {
+export function roller(id, digits, cls = "", style = "") {
   const strip = Array.from({ length: 20 }, (_, i) => `<span>${i % 10}</span>`).join("");
   let out = `<span id="${id}" class="roll ${cls}" data-layout-ignore style="${style}">`;
-  for (const ch of digits) out += /\d/.test(ch) ? `<span class="dg"><span class="strip">${strip}</span></span>` : `<span>${ch}</span>`;
+  for (const ch of digits) out += /\d/.test(ch) ? `<span class="dg"><span class="strip">${strip}</span></span>` : `<span>${ch === " " ? "&thinsp;&nbsp;" : ch}</span>`;
   return out + "</span>";
 }
 
@@ -43,7 +44,7 @@ export function estaciones({ P, PE, D, icon, W }) {
   // Año con rodillo
   W.html.push(`<div class="abs" style="left:0;top:465px;width:1080px;text-align:center">
     <div id="h-year" style="display:inline-block;font-size:220px;color:#fff" class="big">${roller("h-yr", "1952")}</div></div>`);
-  js(`tl.fromTo("#h-year", { opacity: 0.25, y: -140, scale: 1.5, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);`);
+  js(`tl.fromTo("#h-year", { opacity: 0.85, y: -140, scale: 1.5, filter: "blur(6px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);`);
   js(`roll("h-yr", "1952", "1954", ${tDos}, 0.55); to("#h-year", { color: "${RED}", duration: 0.3 }, ${tAnos});`);
 
   // Mapa
@@ -161,5 +162,5 @@ export function estaciones({ P, PE, D, icon, W }) {
     path: [{ x: 1120, y: 2425 }, { t: tEl, d: 0.7, x: 1330, y: 2425, gait: "walk", face: 1 }],
     pose: [{ t: t70 + 0.4, d: 0.3, p: { mood: "shock" } }, { t: tTie2, d: 0.4, p: { mood: "sad", tilt: 10, lean: 5 } }] });
 
-  W.D_PREVIEW = 10;
+  resto({ P, PE, D, icon, W, tCtxEnd: tTie2 });
 }
