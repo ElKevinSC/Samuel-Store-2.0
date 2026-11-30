@@ -7,3 +7,5 @@ transcribe.log
 render*.log
 renders/
 snaps-*.json
+.*.hf-transaction-*/
+work-*/
