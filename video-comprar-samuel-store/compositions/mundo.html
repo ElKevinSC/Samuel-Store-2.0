@@ -1,0 +1,374 @@
+<template>
+  <style>
+
+#mundo { position:absolute; inset:0; overflow:hidden; background:#05070c; font-family:Inter, sans-serif; }
+#mundo * { box-sizing:border-box; }
+.grid { position:absolute; left:-1600px; top:-1600px; width:5000px; height:6000px;
+  background-image:linear-gradient(rgba(255,255,255,.045) 2px, transparent 2px),
+                   linear-gradient(90deg, rgba(255,255,255,.045) 2px, transparent 2px);
+  background-size:90px 90px; }
+.glow { position:absolute; left:-200px; right:-200px; bottom:-520px; height:1100px; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, rgba(0,163,255,.42), rgba(0,163,255,.10) 45%, transparent 70%); }
+.world { position:absolute; left:0; top:0; transform-origin:0 0; }
+.paths { position:absolute; left:0; top:0; overflow:visible; }
+.float-gem { position:absolute; opacity:.16; }
+.actor { position:absolute; width:300px; height:500px; transform-origin:150px 500px; }
+.rig { overflow:visible; filter:drop-shadow(0 0 22px rgba(0,163,255,.55)); }
+.hub { position:absolute; }
+.hub img { position:absolute; left:0; top:0; }
+.hub-ring { position:absolute; left:50%; top:50%; width:1200px; height:1200px; margin:-600px 0 0 -600px;
+  border-radius:50%; border:40px solid #00A3FF; opacity:0; }
+.node { position:absolute; border-radius:50%; background:#0f1624; border:18px solid #2a3a55;
+  display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.node-fill { position:absolute; inset:0; border-radius:50%; background:#0071CE; }
+.node-num { position:relative; font-weight:900; font-size:210px; color:#fff; line-height:1; }
+.node-label { position:absolute; font-weight:900; font-size:110px; color:#fff; letter-spacing:.02em; opacity:0;
+  text-shadow:0 0 30px rgba(0,163,255,.6); }
+.device { position:absolute; border-radius:64px; background:#0b0e14; border:16px solid #1e293b;
+  box-shadow:0 0 0 4px #334155, 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(0,163,255,.25); overflow:hidden; }
+.screen { position:absolute; inset:0; display:flex; flex-direction:column; }
+.game { background:linear-gradient(180deg,#14223a,#0a1220 60%,#0b1a12); }
+.hud { display:flex; align-items:center; justify-content:space-between; padding:34px 30px 10px; }
+.hud-gems { display:flex; align-items:center; gap:12px; background:rgba(0,0,0,.45); padding:10px 22px; border-radius:999px; }
+.count { font-weight:900; font-size:96px; line-height:1; display:inline-block; }
+.red { color:#EF4444; }
+.hud-hp { width:120px; height:26px; border-radius:13px; background:#1f2937; overflow:hidden; }
+.hp-fill { width:100%; height:100%; background:#22C55E; transform-origin:0 50%; }
+.arena { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; }
+.radar { position:relative; width:280px; height:280px; border-radius:50%; background:rgba(34,197,94,.08); border:4px solid rgba(34,197,94,.5); }
+.ring { position:absolute; border-radius:50%; border:3px solid rgba(34,197,94,.35); }
+.r1 { inset:46px; } .r2 { inset:96px; }
+.sweep { position:absolute; left:140px; top:140px; width:140px; height:4px; margin-top:-2px; background:linear-gradient(90deg,rgba(34,197,94,.9),transparent);
+  transform-origin:0 50%; }
+.enemy { position:absolute; left:180px; top:70px; width:30px; height:30px; border-radius:50%; background:#EF4444; box-shadow:0 0 20px #EF4444; }
+.timer { font-weight:900; font-size:64px; color:#fff; font-variant-numeric:tabular-nums; }
+.toast { margin:0 22px 34px; padding:18px 20px; border-radius:26px; display:flex; align-items:center; gap:14px;
+  font-weight:900; font-size:48px; color:#fff; opacity:0; }
+.red-bg { background:#EF4444; }
+.window { position:absolute; border-radius:44px; background:#ffffff; padding:34px 40px; transform-origin:50% 0;
+  box-shadow:0 40px 120px rgba(0,0,0,.55), 0 0 0 6px rgba(0,163,255,.25); opacity:0; }
+.win-head { display:flex; align-items:center; gap:18px; height:96px; }
+.win-logo { height:70px; width:auto; filter:drop-shadow(0 0 1px #000) brightness(.9); }
+.win-title { font-weight:900; font-size:52px; color:#0b0e14; flex:1; }
+.cart { position:relative; width:96px; height:96px; border-radius:28px; background:#0b0e14; display:flex; align-items:center; justify-content:center; }
+.badge { position:absolute; right:-14px; top:-14px; min-width:56px; height:56px; border-radius:28px; background:#EF4444;
+  color:#fff; font-weight:900; font-size:46px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.tabs { display:flex; gap:40px; margin-top:22px; }
+.tab { position:relative; width:410px; height:100px; border-radius:50px; background:#eef2f7; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; font-weight:900; font-size:48px; color:#0b0e14; }
+.tab span { position:relative; }
+.tab-fill { position:absolute; inset:0; background:#0071CE; transform-origin:0 50%; }
+.grid4 { display:grid; grid-template-columns:410px 410px; gap:36px 40px; margin-top:38px; }
+.pcard { height:236px; border-radius:34px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
+  padding:28px 30px; color:#fff; font-weight:900; font-size:56px; opacity:0; box-shadow:0 14px 30px rgba(0,0,0,.18); }
+.input { position:relative; margin-top:40px; height:110px; border-radius:28px; border:5px solid #cbd5e1; display:flex; align-items:center; padding:0 32px; }
+.ph { position:absolute; left:32px; font-weight:700; font-size:48px; color:#64748b; }
+.typed { font-weight:900; font-size:56px; color:#0b0e14; letter-spacing:.04em; }
+.caret { width:6px; height:62px; background:#00A3FF; margin-left:6px; opacity:0; }
+.btn { margin-top:30px; height:112px; border-radius:30px; background:#0071CE; display:flex; align-items:center; justify-content:center; gap:20px;
+  font-weight:900; font-size:52px; color:#fff; }
+.cursor { position:absolute; width:96px; height:96px; z-index:50; }
+.cursor-svg { position:absolute; left:0; top:0; fill:#fff; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.cursor-ring { position:absolute; left:-40px; top:-40px; width:100px; height:100px; border-radius:50%; border:8px solid #00A3FF; opacity:0; }
+
+  </style>
+  <div id="mundo" data-composition-id="mundo" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="grid" class="grid"></div>
+<div id="world" class="world" style="width:3900px;height:7300px">
+  <div id="gem0" class="float-gem" style="left:260px;top:420px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem1" class="float-gem" style="left:1180px;top:1260px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem2" class="float-gem" style="left:2400px;top:600px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem3" class="float-gem" style="left:3300px;top:1100px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem4" class="float-gem" style="left:900px;top:3500px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem5" class="float-gem" style="left:2900px;top:3600px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem6" class="float-gem" style="left:3500px;top:2700px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem7" class="float-gem" style="left:420px;top:4400px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem8" class="float-gem" style="left:2700px;top:4900px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem9" class="float-gem" style="left:1500px;top:1500px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem10" class="float-gem" style="left:3600px;top:400px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem11" class="float-gem" style="left:200px;top:3000px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div>
+  <svg class="paths" width="3900" height="7300" viewBox="0 0 3900 7300">
+    <path id="path-base" d="M780.0 1360 C780.0 1560 540 1890 540 2080 M710 2250 L1630 2250 M1970 2250 L2890 2250 M540 2420 L540 2900 M1800 2420 L1800 2900 M3060 2420 L3060 2900" pathLength="1" stroke="rgba(148,163,184,.45)" stroke-width="22" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    <path id="hi-hook-n1" d="M780.0 1360 C780.0 1560 540 1890 540 2080" pathLength="1" stroke="#00A3FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n1-s1" d="M540 2420 L540 2900" pathLength="1" stroke="#00A3FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n1-n2" d="M710 2250 L1630 2250" pathLength="1" stroke="#00A3FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n2-s2" d="M1800 2420 L1800 2900" pathLength="1" stroke="#00A3FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n2-n3" d="M1970 2250 L2890 2250" pathLength="1" stroke="#00A3FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n3-s3" d="M3060 2420 L3060 2900" pathLength="1" stroke="#00A3FF" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  </svg>
+  <div id="hub" class="hub" style="left:1080px;top:330px;width:1440px;height:1032px">
+    <div id="hub-ring" class="hub-ring"></div>
+    <img id="hub-logo" src="assets/logo-transparente.png" alt="Samuel Store" style="width:1440px;height:1032px"/>
+  </div>
+  <div id="node1" class="node" style="left:370px;top:2080px;width:340px;height:340px"><div id="node1-fill" class="node-fill"></div><span class="node-num">1</span></div><div id="node1-label" class="node-label" style="left:750px;top:2190px">ELIGE</div><div id="node2" class="node" style="left:1630px;top:2080px;width:340px;height:340px"><div id="node2-fill" class="node-fill"></div><span class="node-num">2</span></div><div id="node2-label" class="node-label" style="left:2010px;top:2190px">PAGA</div><div id="node3" class="node" style="left:2890px;top:2080px;width:340px;height:340px"><div id="node3-fill" class="node-fill"></div><span class="node-num">3</span></div><div id="node3-label" class="node-label" style="left:3270px;top:2190px">RECIBE</div>
+  
+<div id="hk-phone" class="device" style="left:560px;top:560px;width:440px;height:800px">
+  <div class="screen game">
+    <div class="hud">
+      <div id="hk-gems" class="hud-gems"><svg  width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg><span id="hk-count" class="count red">0</span></div>
+      <div class="hud-hp"><div id="hk-hp" class="hp-fill"></div></div>
+    </div>
+    <div class="arena">
+      <div class="radar"><div class="ring r1"></div><div class="ring r2"></div><div id="hk-sweep" class="sweep" data-layout-ignore></div>
+        <div id="hk-enemy" class="enemy"></div></div>
+      <div id="hk-timer" class="timer">02:14</div>
+    </div>
+    <div id="hk-toast" class="toast red-bg"><svg  width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>Sin diamantes</span></div>
+  </div>
+</div>
+  
+<div id="s1-win" class="window" style="left:70px;top:2900px;width:940px;height:1180px">
+  <div class="win-head">
+    <img src="assets/logo-s.png" class="win-logo" alt="Samuel Store"/>
+    <span class="win-title">Samuel Store</span>
+    <div id="s1-cart" class="cart"><svg  width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1" />
+  <circle cx="19" cy="21" r="1" />
+  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg><span id="s1-badge" class="badge"><span id="s1-badge-n">0</span></span></div>
+  </div>
+  <div class="tabs">
+    <div id="s1-tab1" class="tab"><div id="s1-tab1-fill" class="tab-fill"></div><span>Videojuegos</span></div>
+    <div id="s1-tab2" class="tab"><div id="s1-tab2-fill" class="tab-fill"></div><span>Streaming</span></div>
+  </div>
+  <div class="grid4"><div id="s1-card-ff" class="pcard" style="background:linear-gradient(135deg,#ff8a00,#e52e71)"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg><span>Free Fire</span></div><div id="s1-card-pubg" class="pcard" style="background:linear-gradient(135deg,#d4a017,#7a5c00)"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg><span>PUBG</span></div><div id="s1-card-nf" class="pcard" style="background:linear-gradient(135deg,#e50914,#5b0408)"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
+  <polyline points="17 2 12 7 7 2" /></svg><span>Netflix</span></div><div id="s1-card-sp" class="pcard" style="background:linear-gradient(135deg,#1ed760,#0b6b2f)"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" />
+  <circle cx="6" cy="18" r="3" />
+  <circle cx="18" cy="16" r="3" /></svg><span>Spotify</span></div></div>
+  <div id="s1-input" class="input"><span id="s1-ph" class="ph">ID de jugador</span><span id="s1-typed" class="typed"></span><span id="s1-caret" class="caret"></span></div>
+  <div id="s1-btn" class="btn"><svg  width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1" />
+  <circle cx="19" cy="21" r="1" />
+  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg><span>Agregar al carrito</span></div>
+</div>
+  <div id="m" class="actor" style="left:130px;top:860px">
+<svg id="m-rig" class="rig" viewBox="0 0 300 500" width="300" height="500" overflow="visible" style="transform-origin:150px 490px">
+  <ellipse cx="150" cy="494" rx="95" ry="12" fill="rgba(0,163,255,.35)"/>
+  <g id="m-legL" data-o="122 335">
+    <rect x="104" y="330" width="38" height="96" rx="18" fill="#eef3f9"/>
+    <rect x="108" y="372" width="30" height="16" rx="6" fill="#00A3FF"/>
+    <path d="M78 486 Q74 440 112 428 L146 428 Q154 452 150 486 Z" fill="#0d1117" stroke="#f4f7fb" stroke-width="7"/>
+    <rect x="86" y="470" width="58" height="9" rx="4" fill="#00A3FF"/>
+  </g>
+  <g id="m-legR" data-o="178 335">
+    <rect x="158" y="330" width="38" height="96" rx="18" fill="#eef3f9"/>
+    <rect x="162" y="372" width="30" height="16" rx="6" fill="#00A3FF"/>
+    <path d="M150 486 Q146 452 154 428 L188 428 Q226 440 222 486 Z" fill="#0d1117" stroke="#f4f7fb" stroke-width="7"/>
+    <rect x="156" y="470" width="58" height="9" rx="4" fill="#00A3FF"/>
+  </g>
+  <g id="m-armL" data-o="92 236">
+    <rect x="58" y="226" width="44" height="84" rx="21" fill="#f4f7fb"/>
+    <rect x="62" y="262" width="36" height="12" rx="5" fill="#00A3FF"/>
+    <g id="m-foreL" data-o="80 304">
+      <rect x="60" y="296" width="40" height="64" rx="19" fill="#f4f7fb"/>
+      <g id="m-thumb" opacity="0"><line x1="80" y1="372" x2="60" y2="406" stroke="#00A3FF" stroke-width="26" stroke-linecap="round"/><line x1="80" y1="372" x2="60" y2="406" stroke="#0d1117" stroke-width="16" stroke-linecap="round"/></g>
+      <circle cx="80" cy="370" r="25" fill="#0d1117" stroke="#00A3FF" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="m-body" data-o="150 345">
+    <rect x="84" y="214" width="132" height="134" rx="42" fill="#0b0e14" stroke="#1f2a3a" stroke-width="4"/>
+    <path d="M128 222 L132 262 M172 222 L168 262" stroke="#00A3FF" stroke-width="5" stroke-linecap="round"/>
+    <image href="assets/logo-transparente.png" x="104" y="262" width="92" height="66" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="m-armR" data-o="208 236">
+    <rect x="198" y="226" width="44" height="84" rx="21" fill="#f4f7fb"/>
+    <rect x="202" y="262" width="36" height="12" rx="5" fill="#00A3FF"/>
+    <g id="m-foreR" data-o="220 304">
+      <rect x="200" y="296" width="40" height="64" rx="19" fill="#f4f7fb"/>
+      <g id="m-phone">
+        <rect x="228" y="330" width="40" height="70" rx="8" fill="#0d1117" stroke="#c9d6e6" stroke-width="4"/>
+        <rect x="234" y="338" width="28" height="52" rx="4" fill="#00A3FF"/>
+      </g>
+      <circle cx="222" cy="370" r="25" fill="#0d1117" stroke="#00A3FF" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="m-head" data-o="150 214">
+    <circle cx="64" cy="140" r="30" fill="#f4f7fb"/><circle cx="64" cy="140" r="17" fill="none" stroke="#00A3FF" stroke-width="7"/>
+    <circle cx="236" cy="140" r="30" fill="#f4f7fb"/><circle cx="236" cy="140" r="17" fill="none" stroke="#00A3FF" stroke-width="7"/>
+    <rect x="66" y="52" width="168" height="162" rx="74" fill="#f4f7fb"/>
+    <rect x="82" y="80" width="136" height="110" rx="48" fill="#04060b"/>
+    <g id="m-eyesH" data-o="150 132">
+      <path d="M104 140 Q120 112 136 140" stroke="#38d4ff" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M164 140 Q180 112 196 140" stroke="#38d4ff" stroke-width="11" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="m-eyesS" style="transform-origin:150px 132px" opacity="0">
+      <circle cx="120" cy="130" r="15" fill="#38d4ff"/><circle cx="180" cy="130" r="15" fill="#38d4ff"/>
+    </g>
+    <path id="m-smile" d="M132 162 Q150 176 168 162" stroke="#38d4ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse id="m-oh" cx="150" cy="167" rx="10" ry="12" fill="#38d4ff" opacity="0"/>
+    <path d="M70 100 Q150 6 230 100 Z" fill="#0b0e14"/>
+    <path d="M196 96 Q262 86 286 104 Q244 116 196 108 Z" fill="#00A3FF"/>
+    <image href="assets/logo-s.png" x="122" y="46" width="56" height="34" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+</svg></div>
+  <div id="cursor" class="cursor" style="left:0px;top:0px"><div id="cursor-ring" class="cursor-ring"></div><svg class="cursor-svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0b0e14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></svg></div>
+</div>
+<div class="glow"></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const D = (s) => document.querySelector(s);
+    // Articulaciones: cada pieza gira sobre su punto (coordenadas del SVG)
+    document.querySelectorAll("#mundo [data-o]").forEach((el) => gsap.set(el, { svgOrigin: el.getAttribute("data-o") }));
+    function breathe(p, t0, t1) {
+      const n = Math.max(1, Math.floor((t1 - t0) / 1.6));
+      tl.fromTo(p + "-body", {scaleY: 1}, {scaleY: 1.035, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1}, t0);
+      tl.fromTo(p + "-head", {y: 0}, {y: 5, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1}, t0 + 0.1);
+    }
+    function blinkAll(p, times) {
+      for (const t of times) {
+        tl.to([p + "-eyesH", p + "-eyesS"], {scaleY: 0.1, duration: 0.07, ease: "power1.in"}, t);
+        tl.to([p + "-eyesH", p + "-eyesS"], {scaleY: 1, duration: 0.09, ease: "power1.out"}, t + 0.08);
+      }
+    }
+    function run(p, t0, t1) {
+      const step = 0.16, n = Math.max(1, Math.round((t1 - t0) / step)), ir = t0 < 0.01;
+      tl.fromTo(p + "-legL", {rotation: -32}, {rotation: 32, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-legR", {rotation: 32}, {rotation: -32, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-armL", {rotation: 38}, {rotation: -38, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-armR", {rotation: -38}, {rotation: 30, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-body", {rotation: 0}, {rotation: 6, duration: step * 2, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor(n / 2) - 1), immediateRender: ir}, t0);
+      tl.to([p + "-legL", p + "-legR", p + "-armL", p + "-armR", p + "-body"], {rotation: 0, duration: 0.18, ease: "power2.out"}, t1);
+    }
+    function brake(p, t) {
+      tl.fromTo(p + "-rig", {scaleY: 0.86, scaleX: 1.1}, {scaleY: 1, scaleX: 1, duration: 0.45, ease: "elastic.out(1,0.45)", immediateRender: false}, t);
+      tl.fromTo(p, {rotation: -8}, {rotation: 0, duration: 0.4, ease: "back.out(3)", immediateRender: false}, t);
+    }
+    function scared(p, t) {
+      tl.to(p + "-eyesH", {opacity: 0, duration: 0.08}, t);
+      tl.to(p + "-eyesS", {opacity: 1, duration: 0.08}, t);
+      tl.to(p + "-smile", {opacity: 0, duration: 0.08}, t);
+      tl.to(p + "-oh", {opacity: 1, duration: 0.08}, t);
+      tl.to(p + "-armL", {rotation: 150, duration: 0.25, ease: "back.out(2)"}, t);
+      tl.to(p + "-foreL", {rotation: 30, duration: 0.25, ease: "back.out(2)"}, t + 0.04);
+      tl.to(p + "-armR", {rotation: -140, duration: 0.25, ease: "back.out(2)"}, t + 0.06);
+      tl.to(p + "-head", {rotation: -6, duration: 0.2}, t);
+    }
+    function happy(p, t) {
+      tl.to(p + "-eyesS", {opacity: 0, duration: 0.1}, t);
+      tl.to(p + "-eyesH", {opacity: 1, duration: 0.1}, t);
+      tl.to(p + "-oh", {opacity: 0, duration: 0.1}, t);
+      tl.to(p + "-smile", {opacity: 1, duration: 0.1}, t);
+      tl.to([p + "-armL", p + "-foreL", p + "-armR", p + "-foreR", p + "-head"], {rotation: 0, duration: 0.35, ease: "power2.out"}, t);
+    }
+    function thumbsUp(p, t, hold) {
+      tl.to(p + "-armL", {rotation: 25, duration: 0.18, ease: "power2.in"}, t - 0.18);
+      tl.to(p + "-armL", {rotation: -20, duration: 0.3, ease: "back.out(2.5)"}, t);
+      tl.to(p + "-foreL", {rotation: 150, duration: 0.3, ease: "back.out(2.5)"}, t + 0.03);
+      tl.fromTo(p + "-thumb", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false}, t + 0.1);
+      tl.to([p + "-armL", p + "-foreL"], {rotation: 0, duration: 0.35, ease: "power2.inOut"}, t + hold);
+      tl.to(p + "-thumb", {opacity: 0, duration: 0.15}, t + hold);
+    }
+    function point(p, t, hold) {
+      tl.to(p + "-armL", {rotation: 95, duration: 0.28, ease: "back.out(2)"}, t);
+      tl.to(p + "-foreL", {rotation: -10, duration: 0.28, ease: "back.out(2)"}, t + 0.04);
+      tl.to(p + "-head", {rotation: -8, duration: 0.3}, t);
+      tl.to([p + "-armL", p + "-foreL", p + "-head"], {rotation: 0, duration: 0.35, ease: "power2.inOut"}, t + hold);
+    }
+    function shake(sel, t, dur, amp) {
+      const n = 6;
+      for (let i = 0; i < n; i++) {
+        const k = 1 - i / n;
+        tl.to(sel, {x: (i % 2 ? -1 : 1) * amp * k, duration: dur / n, ease: "sine.inOut"}, t + (dur / n) * i);
+      }
+      tl.to(sel, {x: 0, duration: 0.06}, t + dur);
+    }
+    function travelBlur(t, dur) {
+      tl.fromTo("#world", {filter: "blur(0px)"}, {filter: "blur(5px)", duration: dur * 0.45, ease: "power1.in"}, t);
+      tl.to("#world", {filter: "blur(0px)", duration: dur * 0.5, ease: "power1.out"}, t + dur * 0.5);
+    }
+    function floatGems(total) {
+      document.querySelectorAll(".float-gem").forEach((g, i) => {
+        const per = 2.6 + (i % 4) * 0.5, n = Math.max(1, Math.floor(total / per));
+        tl.fromTo(g, {y: 0, rotation: -8}, {y: -40 - (i % 3) * 14, rotation: 8, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1}, (i % 5) * 0.2);
+      });
+    }
+    function timer(t0) {
+      // 02:14 -> 02:11 mientras pasa el tiempo
+      const el = D("#hk-timer"), vals = ["02:13", "02:12", "02:11", "02:10"];
+      tl.set(el, {textContent: "02:14"}, 0);
+      vals.forEach((v, i) => tl.set(el, {textContent: v}, t0 + 0.5 * (i + 1)));
+      tl.fromTo(el, {color: "#ffffff"}, {color: "#EF4444", duration: 0.3}, t0);
+    }
+    function click(tMove, tClick, x, y) {
+      tl.to("#cursor", {x: x, y: y, duration: Math.max(0.2, tClick - tMove - 0.05), ease: "power2.inOut"}, tMove);
+      tl.to("#cursor", {scale: 0.82, duration: 0.07, ease: "power2.in"}, tClick - 0.05);
+      tl.to("#cursor", {scale: 1, duration: 0.15, ease: "back.out(3)"}, tClick + 0.03);
+      tl.fromTo("#cursor-ring", {scale: 0.3, opacity: 1}, {scale: 1.6, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, tClick);
+    }
+
+    breathe("#m", 0, 38.501);
+    blinkAll("#m", [0.9, 3.4, 5.9, 8.6, 11.3, 14.2, 17.0, 19.9, 22.6, 25.5, 28.3, 31.2, 34.0, 36.9]);
+    floatGems(38.501);
+    tl.fromTo("#hk-sweep", {rotation: 0}, {rotation: 360 * 24, duration: 38.501, ease: "none"}, 0);
+    tl.set("#world", {"x": -326.4, "y": -134.4, "scale": 1.14}, 0.000);
+    tl.to("#world", {"x": -20.0, "y": 0.0, "scale": 1.0, "duration": 0.9, "ease": "power3.out"}, 0.000);
+    tl.set("#m", {"x": -700, "y": 0}, 0.000);
+    run("#m", 0.0, 0.660);
+    tl.to("#m", {"x": 0, "duration": 0.71, "ease": "power2.out"}, 0.000);
+    brake("#m", 0.710);
+    scared("#m", 0.710);
+    tl.fromTo("#hk-count", {"scale": 1.6}, {"scale": 1, "duration": 0.5, "ease": "elastic.out(1,0.4)"}, 0.710);
+    shake("#hk-gems", 0.710, 0.55, 12);
+    tl.fromTo("#hk-toast", {"y": 160, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.6)"}, 0.810);
+    timer(1.320);
+    tl.fromTo("#hk-hp", {"scaleX": 0.85}, {"scaleX": 0.25, "duration": 1.0, "ease": "power1.in"}, 1.320);
+    tl.fromTo("#hk-enemy", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(2)"}, 1.320);
+    happy("#m", 2.200);
+    tl.to("#world", {"x": 36.0, "y": 549.0, "scale": 0.3, "duration": 1.05, "ease": "power2.inOut"}, 2.200);
+    travelBlur(2.200, 1.05);
+    tl.fromTo("#path-base", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 1.1, "ease": "power2.inOut"}, 2.350);
+    tl.fromTo("#node1", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 3.140);
+    tl.fromTo("#node2", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 3.460);
+    tl.fromTo("#node3", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 3.680);
+    tl.fromTo("#hub-logo", {"scale": 2.4, "opacity": 0, "y": -500}, {"scale": 1, "opacity": 1, "y": 0, "duration": 0.29, "ease": "power4.in"}, 4.090);
+    tl.fromTo("#hub-ring", {"scale": 0.4, "opacity": 0.9}, {"scale": 1.7, "opacity": 0, "immediateRender": false, "duration": 0.7, "ease": "power2.out"}, 4.380);
+    shake("#hub", 4.380, 0.35, 18);
+    thumbsUp("#m", 4.730, 0.9);
+    tl.to("#world", {"x": -36.0, "y": -1137.0, "scale": 0.9, "duration": 0.95, "ease": "power2.inOut"}, 5.260);
+    travelBlur(5.260, 0.95);
+    tl.fromTo("#hi-hook-n1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.95, "ease": "power2.inOut"}, 5.260);
+    tl.to("#m", {"x": -50, "y": 1060, "scale": 0.82, "duration": 0.95, "ease": "power2.inOut"}, 5.260);
+    run("#m", 5.260, 6.160);
+    brake("#m", 6.210);
+    tl.fromTo("#node1-fill", {"scale": 0}, {"scale": 1, "duration": 0.4, "ease": "power2.out"}, 5.570);
+    tl.to("#node1", {"scale": 1.25, "duration": 0.1, "ease": "power2.out"}, 5.570);
+    tl.to("#node1", {"scale": 1, "duration": 0.45, "ease": "elastic.out(1,0.5)"}, 5.670);
+    tl.fromTo("#node1-label", {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(1.8)"}, 5.950);
+    point("#m", 5.950, 1.2);
+    tl.fromTo("#s1-win", {"scaleY": 0, "scaleX": 0.3, "opacity": 0}, {"scaleY": 1, "scaleX": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(1.2)"}, 6.370);
+    tl.to("#world", {"x": 54.0, "y": -2181.0, "scale": 0.9, "duration": 0.8, "ease": "power2.inOut"}, 6.370);
+    tl.fromTo("#hi-n1-s1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.35, "ease": "power1.in"}, 6.220);
+    tl.set("#cursor", {"x": 970, "y": 3600, "opacity": 0}, 0.000);
+    tl.to("#cursor", {"opacity": 1, "duration": 0.25, "ease": "power1.out"}, 6.620);
+    click(6.620, 6.930, 315, 3100);
+    tl.fromTo("#s1-tab1-fill", {"scaleX": 0}, {"scaleX": 1, "duration": 0.35, "ease": "power3.out"}, 6.930);
+    click(7.130, 7.840, 765, 3100);
+    tl.fromTo("#s1-tab2-fill", {"scaleX": 0}, {"scaleX": 1, "duration": 0.35, "ease": "power3.out"}, 7.840);
+    tl.fromTo("#s1-card-ff", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(2)"}, 8.510);
+    tl.fromTo("#s1-card-pubg", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(2)"}, 8.860);
+    tl.fromTo("#s1-card-nf", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(2)"}, 9.160);
+    tl.fromTo("#s1-card-sp", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.45, "ease": "back.out(2)"}, 9.700);
+    window.__timelines["mundo"] = tl;
+  </script>
+</template>
