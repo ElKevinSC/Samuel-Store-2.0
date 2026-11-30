@@ -666,12 +666,13 @@ def build_world_timeline():
 
     # --- PASO 2 · PAGA
     t_p2 = P("paso", 2)
-    tl.to("#world", t_p2, 0.8, "power2.inOut", **cam(1860, 2330, 0.9))
-    a(f'travelBlur({t_p2:.3f}, 0.8);')
-    tl.fromto("#hi-n1-n2", t_p2, 0.9, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.inOut")
-    tl.to("#m", t_p2, 0.9, "power2.inOut", **mpos("n2"))
-    a(f'run("#m", {t_p2:.3f}, {t_p2 + 0.88:.3f});')
-    a(f'brake("#m", {t_p2 + 0.9:.3f});')
+    d2 = min(0.8, P("deposita") - 0.17 - t_p2)  # el viaje termina antes de «Deposita»
+    tl.to("#world", t_p2, d2, "power2.inOut", **cam(1860, 2330, 0.9))
+    a(f'travelBlur({t_p2:.3f}, {d2:.3f});')
+    tl.fromto("#hi-n1-n2", t_p2, d2, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.inOut")
+    tl.to("#m", t_p2, d2, "power2.inOut", **mpos("n2"))
+    a(f'run("#m", {t_p2:.3f}, {t_p2 + d2 - 0.02:.3f});')
+    a(f'brake("#m", {t_p2 + d2:.3f});')
     tl.fromto("#node2-fill", P("dos"), 0.4, {"scale": 0}, {"scale": 1}, "power2.out")
     tl.to("#node2", P("dos"), 0.1, "power2.out", scale=1.25)
     tl.to("#node2", P("dos") + 0.1, 0.45, "elastic.out(1,0.5)", scale=1)
@@ -698,16 +699,17 @@ def build_world_timeline():
     tl.to("#s2-st1", t_reg, 0.15, "power1.in", opacity=0)
     tl.fromto("#s2-st2", t_reg, 0.4, {"opacity": 0, "scale": 0.6}, {"opacity": 1, "scale": 1}, "back.out(2.2)")
     tl.to("#s2-drop", t_reg, 0.3, "power1.out", borderColor="#15803d")
-    tl.to("#m", P("deposita"), 0.9, "power2.inOut", **mpos("s2"))
-    a(f'run("#m", {P("deposita"):.3f}, {P("deposita") + 0.9:.3f});')
+    tl.to("#m", P("deposita") + 0.3, 0.9, "power2.inOut", **mpos("s2"))
+    a(f'run("#m", {P("deposita") + 0.3:.3f}, {P("deposita") + 1.2:.3f});')
     t_pb2 = min(t_reg + 0.25, P("paso", 3) - 0.42)
     tl.to("#world", t_pb2, 0.4, "power2.inOut", **cam(1960, 3150, 0.5))
     a(f'thumbsUp("#m", {t_pb2 + 0.05:.3f}, 0.3);')
 
     # --- PASO 3 · RECIBE
     t_p3 = P("paso", 3)
-    tl.to("#world", t_p3, 0.8, "power2.inOut", **cam(3170, 2330, 0.86))
-    a(f'travelBlur({t_p3:.3f}, 0.8);')
+    d3 = min(0.8, P("verificamos") - 0.22 - t_p3)
+    tl.to("#world", t_p3, d3, "power2.inOut", **cam(3170, 2330, 0.86))
+    a(f'travelBlur({t_p3:.3f}, {d3:.3f});')
     tl.fromto("#hi-n2-n3", t_p3, 0.8, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.inOut")
     tl.to("#m", t_p3, 0.8, "power2.inOut", **mpos("n3"))
     a(f'run("#m", {t_p3:.3f}, {t_p3 + 0.78:.3f});')
@@ -933,10 +935,9 @@ WORLD_CSS = f"""
 .tab-fill {{ position:absolute; inset:0; background:{BLUE_DK}; transform-origin:0 50%; }}
 .grid4 {{ display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; margin-top:38px; }}
 .st-grid {{ margin-top:30px; gap:16px; }}
-.st-grid .pcard {{ height:118px; border-radius:26px; display:flex; align-items:center; padding:0 22px; color:#fff; font-weight:900;
+.pcard {{ height:118px; border-radius:26px; display:flex; align-items:center; padding:0 22px; color:#fff; font-weight:900;
   font-size:46px; letter-spacing:-.01em; white-space:nowrap; opacity:0; box-shadow:0 10px 24px rgba(0,0,0,.18); }}
-.pcard {{ height:236px; border-radius:34px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
-  padding:28px 30px; color:#fff; font-weight:900; font-size:56px; opacity:0; box-shadow:0 14px 30px rgba(0,0,0,.18); }}
+.st-grid .pcard {{ height:130px; font-size:50px; }}
 .input {{ position:relative; margin-top:34px; height:110px; border-radius:28px; border:5px solid #cbd5e1; display:flex; align-items:center; padding:0 32px; }}
 .ph {{ position:absolute; left:32px; font-weight:700; font-size:48px; color:#64748b; }}
 .typed {{ font-weight:900; font-size:56px; color:#0b0e14; letter-spacing:.04em; }}

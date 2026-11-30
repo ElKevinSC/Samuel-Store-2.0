@@ -60,14 +60,15 @@ Para ver y retocar la animación en el navegador: `npx hyperframes preview`.
 
 ## Cómo está hecho
 
-- **Un solo mundo y una sola cámara.** Todas las escenas viven en un lienzo de 3900×7300 px
+- **Un solo mundo y una sola cámara.** Todas las escenas viven en un lienzo de 4800×7300 px
   (`#world`). La cámara es `cam(cx, cy, escala)`, que pone el punto `(cx, cy)` del mundo en el centro
-  de la zona útil. Un camino une el gancho, los nodos 1-2-3, las tiendas, la web, el chat y el final, y
+  de la zona útil. Un camino une el gancho, los nodos 1-2-3, las tiendas, la estantería de streaming, la web, el chat y el final, y
   cada tramo se enciende en azul cuando la cámara viaja por él (con un poco de desenfoque).
 - **Todo pegado a la voz.** Cada aparición usa `P("palabra", n)`: el momento en que empieza la
   n-ésima vez que se dice esa palabra (sin tildes ni mayúsculas). Ejemplo: `P("paso", 2)` es «Paso dos».
 - **Texto bien escrito.** Los subtítulos salen del guion, no de la transcripción (whisper oyó «Free Fade»
-  o «Pub y»), así que se leen bien escritos: «Free Fire», «PUBG», «Si es streaming», «samuelstore.online».
+  o «Bloodstreak»), así que se leen bien escritos: «Free Fire», «Blood Strike», «samuelstore.online», y con su nombre
+  comercial: «Disney+», «Prime Video», «Paramount+» (lista `DISPLAY_MERGE` en `generar.py`).
 - **Personajes SVG.** La mascota (robot con gorra, cascos, sudadera y móvil) y el amigo (sudadera verde,
   gorra gris) tienen cabeza, cuerpo, brazos con antebrazo y piernas articulados, respiran y parpadean.
 - **Zonas seguras.** Nada importante en los 220 px de arriba, los 420 px de abajo ni a menos de 60 px de
@@ -80,6 +81,7 @@ Para ver y retocar la animación en el navegador: `npx hyperframes preview`.
 
 - **Cambiar una frase:** edita `guion.txt`, rehaz los pasos 1 a 7. Si añades una palabra nueva que deba
   disparar algo, añade su animación en `build_world_timeline()` con `P("palabra")`.
+- **Juegos y plataformas:** listas `GAMES` y `STREAMS` en `generar.py` (nombre, color y palabra que los hace aparecer).
 - **Cambiar colores:** constantes `BLUE`, `BLUE_DK`, `GREEN`, `RED` al principio de `generar.py`.
 - **Volumen de la música:** `MUSIC_GAIN_DB` en `mezclar.py` (más negativo = más baja).
 - **Efectos de sonido:** función `sfx_cues()` en `generar.py`.
