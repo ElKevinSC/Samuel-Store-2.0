@@ -241,7 +241,7 @@ def amigo(pid: str) -> str:
 
 # ---------------------------------------------------------------- mundo (coordenadas)
 # Un único lienzo. Cámara: cam(cx, cy, s) pone el punto (cx, cy) del mundo en (540, 960).
-WORLD_W, WORLD_H = 3900, 7300
+WORLD_W, WORLD_H = 4800, 7300
 
 FRIEND = (2080, 6980)  # centro de los pies del amigo en el final
 HOOK = dict(phone=(560, 560, 440, 800), masc=(130, 860))  # mascota 300x500
@@ -253,6 +253,7 @@ S3 = (2590, 2900, 940, 1180)
 LOGO_HUB = (1080, 330, 1440, 1032)  # x, y, w, h (logo 1132x811)
 WEB = (1330, 4550, 940, 960)
 CHAT = (2400, 4550, 940, 960)
+SHELF = (3700, 2900, 940, 640)  # estantería de streaming, a la derecha de «Recibe»
 FINAL = (1330, 6020, 940, 1180)
 # Posiciones de la mascota (centro de los pies): gancho, nodos, junto a cada tienda, web y final
 MPOS = {"n1": (230, 2420), "s1": (1200, 3700), "n2": (1500, 2420), "s2": (2460, 3700),
@@ -290,17 +291,44 @@ def phone_hook():
 </div>"""
 
 
+# Juegos de la pantalla de Videojuegos: (id, nombre, fondo, palabra que lo dispara)
+GAMES = [
+    ("rb", "Roblox", "linear-gradient(135deg,#3f3f46,#111114)", ("roblox", 1)),
+    ("cr", "Clash Royale", "linear-gradient(135deg,#1d4ed8,#0c2a6b)", ("clash", 1)),
+    ("coc", "Clash of Clans", "linear-gradient(135deg,#b45309,#5c2b05)", ("clash", 2)),
+    ("bs", "Brawl Stars", "linear-gradient(135deg,#7e22ce,#3b0a63)", ("brawl", 1)),
+    ("ff", "Free Fire", "linear-gradient(135deg,#ea580c,#9d174d)", ("free", 1)),
+    ("bls", "Blood Strike", "linear-gradient(135deg,#b91c1c,#3f0a0a)", ("blood", 1)),
+    ("fc", "FC Mobile", "linear-gradient(135deg,#047857,#064e3b)", ("fc", 1)),
+]
+# Plataformas de streaming (nombre comercial en pantalla)
+STREAMS = [
+    ("sp", "Spotify", "linear-gradient(135deg,#15803d,#064e1f)", ("spotify", 1)),
+    ("nf", "Netflix", "linear-gradient(135deg,#dc2626,#5b0408)", ("netflix", 1)),
+    ("dp", "Disney+", "linear-gradient(135deg,#1e3a8a,#0b1640)", ("disney", 1)),
+    ("pv", "Prime Video", "linear-gradient(135deg,#0369a1,#0b2f4f)", ("prime", 1)),
+    ("pp", "Paramount+", "linear-gradient(135deg,#1d4ed8,#0a1f5c)", ("paramount", 1)),
+]
+
+
+def shelf_window():
+    x, y, w, h = SHELF
+    tiles = "".join(
+        f'<div id="st-{cid}" class="pcard{" wide" if cid == "pp" else ""}" style="background:{bg}"><span>{name}</span></div>'
+        for cid, name, bg, _ in STREAMS
+    )
+    return f"""
+<div id="st-win" class="window" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">
+  <div class="win-head"><div class="tile">{icon('tv', 58, '#fff', 2.4)}</div><span class="win-title">Streaming</span></div>
+  <div class="grid4 st-grid">{tiles}</div>
+</div>"""
+
+
 def store_window():
     x, y, w, h = S1
-    cards = [
-        ("ff", "Free Fire", "linear-gradient(135deg,#ff8a00,#e52e71)", "gamepad-2"),
-        ("pubg", "PUBG", "linear-gradient(135deg,#d4a017,#7a5c00)", "gamepad-2"),
-        ("nf", "Netflix", "linear-gradient(135deg,#e50914,#5b0408)", "tv"),
-        ("sp", "Spotify", "linear-gradient(135deg,#1ed760,#0b6b2f)", "music"),
-    ]
     card_html = "".join(
-        f'<div id="s1-card-{cid}" class="pcard" style="background:{bg}">{icon(ic, 58, "#fff", 2.4)}<span>{name}</span></div>'
-        for cid, name, bg, ic in cards
+        f'<div id="s1-card-{cid}" class="pcard{" wide" if cid == "fc" else ""}" style="background:{bg}"><span>{name}</span></div>'
+        for cid, name, bg, _ in GAMES
     )
     return f"""
 <div id="s1-win" class="window" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">
@@ -356,6 +384,7 @@ def hi_segments():
         "n2-s2": f"M{n2[0]} {n2[1]+NODE_R} L{n2[0]} {S2[1]}",
         "n2-n3": f"M{n2[0]+NODE_R} {n2[1]} L{n3[0]-NODE_R} {n3[1]}",
         "n3-s3": f"M{n3[0]} {n3[1]+NODE_R} L{n3[0]} {S3[1]}",
+        "s3-shelf": f"M{S3[0]+S3[2]} {SHELF[1]+SHELF[3]/2} L{SHELF[0]} {SHELF[1]+SHELF[3]/2}",
         "s3-web": f"M{n3[0]} {S3[1]+S3[3]} L{n3[0]} {WEB[1]-230} L{WEB[0]+WEB[2]/2} {WEB[1]-230} L{WEB[0]+WEB[2]/2} {WEB[1]}",
         "web-chat": f"M{WEB[0]+WEB[2]} {WEB[1]+WEB[3]/2} L{CHAT[0]} {CHAT[1]+CHAT[3]/2}",
         "web-fin": f"M{WEB[0]+WEB[2]/2} {WEB[1]+WEB[3]} L{WEB[0]+WEB[2]/2} {FINAL[1]}",
@@ -429,8 +458,8 @@ def s3_window():
 
 def web_window():
     x, y, w, h = WEB
-    tiles = [("Free Fire", "linear-gradient(135deg,#ff8a00,#e52e71)"), ("PUBG", "linear-gradient(135deg,#d4a017,#7a5c00)"),
-             ("Netflix", "linear-gradient(135deg,#e50914,#5b0408)"), ("Spotify", "linear-gradient(135deg,#1ed760,#0b6b2f)")]
+    tiles = [("Roblox", "linear-gradient(135deg,#3f3f46,#111114)"), ("Free Fire", "linear-gradient(135deg,#ea580c,#9d174d)"),
+             ("Netflix", "linear-gradient(135deg,#dc2626,#5b0408)"), ("Disney+", "linear-gradient(135deg,#1e3a8a,#0b1640)")]
     th = "".join(f'<div id="web-t{i}" class="wtile" style="background:{bg}">{n}</div>' for i, (n, bg) in enumerate(tiles))
     return f"""
 <div id="web-ring" class="web-ring" style="left:{x + w/2 - 700}px;top:{y + h/2 - 700}px"></div>
@@ -590,11 +619,10 @@ def build_world_timeline():
     tl.to("#cursor", t_entra + 0.1, 0.25, "power1.out", opacity=1)
     a(f"click({t_entra + 0.1:.3f}, {P('videojuegos'):.3f}, {tab1[0]}, {tab1[1]});")
     tl.fromto("#s1-tab1-fill", P("videojuegos"), 0.35, {"scaleX": 0}, {"scaleX": 1}, "power3.out")
-    a(f"click({P('videojuegos') + 0.2:.3f}, {P('streaming', 1):.3f}, {tab2[0]}, {tab2[1]});")
-    tl.fromto("#s1-tab2-fill", P("streaming", 1), 0.35, {"scaleX": 0}, {"scaleX": 1}, "power3.out")
+    tl.fromto("#s1-tab2-fill", 0, 0.01, {"scaleX": 0}, {"scaleX": 0}, "none")
 
     # «Free Fire, PUBG, Netflix, Spotify»: una tarjeta por palabra
-    for cid, word in (("ff", ("free", 1)), ("pubg", ("pubg", 1)), ("nf", ("netflix", 1)), ("sp", ("spotify", 1))):
+    for cid, _, _, word in GAMES:
         tl.fromto(f"#s1-card-{cid}", P(*word), 0.45, {"scale": 0, "rotation": -8, "opacity": 0},
                   {"scale": 1, "rotation": 0, "opacity": 1}, "back.out(2)")
 
@@ -701,8 +729,20 @@ def build_world_timeline():
     tl.fromto("#s3-counter", P("recarga"), 0.35, {"backgroundColor": "#eef2f7"}, {"backgroundColor": "#dcfce7"}, "power1.out")
     tl.fromto("#s3-cnt", P("recarga"), 0.5, {"scale": 1.25, "color": "#0b0e14"}, {"scale": 1, "color": "#15803d"}, "elastic.out(1,0.5)")
     tl.fromto("#s3-n2", P("recarga"), 0.45, {"y": -140, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(1.8)")
-    # «Si es streaming…»: la cámara baja al panel de Mis suscripciones
-    tl.to("#world", P("si"), 0.6, "power2.inOut", **cam(3060, y3 + 1000, 0.95))
+    # «¿También quieres streaming? Hay Spotify, Netflix, Disney+, Prime Video y Paramount+»
+    xs, ys, ws, hs = SHELF
+    t_tam = P("también")
+    tl.fromto("#hi-s3-shelf", t_tam - 0.1, 0.4, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.in")
+    tl.to("#world", t_tam, 0.7, "power2.inOut", **cam(xs + ws / 2, ys + hs / 2 + 40, 0.95))
+    a(f'travelBlur({t_tam:.3f}, 0.7);')
+    tl.fromto("#st-win", P("streaming", 1) - 0.1, 0.5, {"scaleY": 0, "scaleX": 0.3, "opacity": 0},
+              {"scaleY": 1, "scaleX": 1, "opacity": 1}, "back.out(1.2)")
+    for cid, _, _, word in STREAMS:
+        tl.fromto(f"#st-{cid}", P(*word), 0.4, {"scale": 0, "rotation": -8, "opacity": 0},
+                  {"scale": 1, "rotation": 0, "opacity": 1}, "back.out(2)")
+    # «Si es streaming…»: la cámara vuelve al panel de Mis suscripciones
+    tl.to("#world", P("si"), 0.7, "power2.inOut", **cam(3060, y3 + 1000, 0.95))
+    a(f'travelBlur({P("si"):.3f}, 0.7);')
     tl.fromto("#s3-row", P("aparecen"), 0.35, {"x": -80, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(1.6)")
     tl.fromto("#s3-subs", P("mis"), 0.4, {"borderColor": "#e2e8f0"}, {"borderColor": BLUE_DK}, "power1.out")
     tl.fromto("#s3-subs-t", P("mis"), 0.4, {"scale": 1.08}, {"scale": 1}, "back.out(2)")
@@ -714,11 +754,11 @@ def build_world_timeline():
     a(f"click({P('perfil') + 0.05:.3f}, {t_cp:.3f}, {x3 + 470}, {y3 + 1010});")
     tl.fromto("#s3-copy-fill", t_cp, 0.3, {"scaleX": 0}, {"scaleX": 1}, "power2.out")
     tl.set("#s3-copy-t1", t_cp + 0.15, textContent="Copiado")
-    tl.to("#cursor", P("quieres"), 0.2, "power1.in", opacity=0)
+    tl.to("#cursor", P("quieres", 2), 0.2, "power1.in", opacity=0)
 
     # --- CLÍMAX: la web. Primero se aleja para ver los tres pasos juntos
-    t_q = P("quieres")
-    tl.to("#world", t_q, 0.9, "power2.inOut", **cam(1800, 3080, 0.277))
+    t_q = P("quieres", 2)
+    tl.to("#world", t_q, 0.9, "power2.inOut", **cam(2355, 3100, 0.21))
     tl.to("#m", t_q, 1.9, "power1.inOut", **mpos("web"))
     a(f'run("#m", {t_q:.3f}, {t_q + 1.9:.3f});')
     t_pr = P("precios")
@@ -764,7 +804,7 @@ def build_world_timeline():
 
     # --- FINAL: se aleja al mundo entero y entra al escenario del logo
     t_co = P("compra")
-    tl.to("#world", t_co, 0.6, "power2.inOut", **cam(1950, 3750, 0.156))
+    tl.to("#world", t_co, 0.6, "power2.inOut", **cam(2400, 3750, 0.156))
     tl.fromto("#hi-web-fin", t_co, 0.6, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.inOut")
     t_sa = P("samuel", 2)
     tl.to("#world", t_sa - 0.05, 0.7, "power3.inOut", **cam(1800, FINAL[1] + 590, 0.9))
@@ -818,6 +858,7 @@ def world_html():
   {s1_extras()}
   {s2_window()}
   {s3_window()}
+  {shelf_window()}
   {web_window()}
   {chat_window()}
   {final_stage()}
@@ -890,10 +931,13 @@ WORLD_CSS = f"""
   display:flex; align-items:center; justify-content:center; font-weight:900; font-size:48px; color:#0b0e14; }}
 .tab span {{ position:relative; }}
 .tab-fill {{ position:absolute; inset:0; background:{BLUE_DK}; transform-origin:0 50%; }}
-.grid4 {{ display:grid; grid-template-columns:410px 410px; gap:36px 40px; margin-top:38px; }}
+.grid4 {{ display:grid; grid-template-columns:1fr 1fr; gap:14px 16px; margin-top:38px; }}
+.st-grid {{ margin-top:30px; gap:16px; }}
+.st-grid .pcard {{ height:118px; border-radius:26px; display:flex; align-items:center; padding:0 22px; color:#fff; font-weight:900;
+  font-size:46px; letter-spacing:-.01em; white-space:nowrap; opacity:0; box-shadow:0 10px 24px rgba(0,0,0,.18); }}
 .pcard {{ height:236px; border-radius:34px; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
   padding:28px 30px; color:#fff; font-weight:900; font-size:56px; opacity:0; box-shadow:0 14px 30px rgba(0,0,0,.18); }}
-.input {{ position:relative; margin-top:40px; height:110px; border-radius:28px; border:5px solid #cbd5e1; display:flex; align-items:center; padding:0 32px; }}
+.input {{ position:relative; margin-top:34px; height:110px; border-radius:28px; border:5px solid #cbd5e1; display:flex; align-items:center; padding:0 32px; }}
 .ph {{ position:absolute; left:32px; font-weight:700; font-size:48px; color:#64748b; }}
 .typed {{ font-weight:900; font-size:56px; color:#0b0e14; letter-spacing:.04em; }}
 .caret {{ width:6px; height:62px; background:{BLUE}; margin-left:6px; opacity:0; }}
@@ -1117,11 +1161,18 @@ def mundo_composition():
 # ---------------------------------------------------------------- subtítulos
 
 KEYWORDS = {
-    "diamantes", "tres", "samuel", "uno", "elige", "videojuegos", "streaming", "free", "pubg", "netflix",
+    "diamantes", "tres", "samuel", "uno", "elige", "videojuegos", "streaming", "roblox", "clashroyale",
+    "clashofclans", "brawlstars", "freefire", "bloodstrike", "fcmobile", "netflix", "disney", "primevideo", "paramount",
     "spotify", "id", "carrito", "dos", "paga", "monto", "comprobante", "registrado", "recibe", "recarga",
     "suscripciones", "pin", "precios", "samuelstoreonline", "whatsapp", "compra", "amigo", "pago",
 }
-DISPLAY_MERGE = [(["samuelstore", "punto", "online"], "samuelstore.online")]
+# Varias palabras habladas -> un solo bloque de subtítulo, con su nombre comercial
+DISPLAY_MERGE = [
+    (["samuelstore", "punto", "online"], "samuelstore.online"),
+    (["clash", "royale"], "Clash Royale"), (["clash", "of", "clans"], "Clash of Clans"),
+    (["brawl", "stars"], "Brawl Stars"), (["free", "fire"], "Free Fire"), (["blood", "strike"], "Blood Strike"),
+    (["fc", "mobile"], "FC Mobile"), (["disney"], "Disney+"), (["prime"], "Prime Video"), (["paramount"], "Paramount+"),
+]
 
 
 def caption_words():
@@ -1132,8 +1183,9 @@ def caption_words():
         for seq, text in DISPLAY_MERGE:
             if [w["norm"] for w in ws[i:i + len(seq)]] == seq:
                 last = ws[i + len(seq) - 1]
-                out.append({"text": text, "norm": norm(text), "start": ws[i]["start"], "end": last["end"],
-                            "brk": last["text"].endswith((".", "?", "!"))})
+                punct = re.search(r"[.,:;?!]*$", last["text"]).group(0)
+                out.append({"text": text + punct, "norm": norm(text), "start": ws[i]["start"], "end": last["end"],
+                            "brk": last["text"].endswith((".", "?", "!", ","))})
                 i += len(seq)
                 merged = True
                 break
@@ -1274,9 +1326,8 @@ def sfx_cues():
     add("pop", P("elige"), 0.22)
     add("whoosh-short", P("entra", 1) - 0.15, 0.25)
     add("click", P("videojuegos"), 0.45)
-    add("click", P("streaming", 1), 0.45)
-    for w in ("free", "pubg", "netflix", "spotify"):
-        add("pop", P(w), 0.26)
+    for _, _, _, word in GAMES:
+        add("pop", P(*word), 0.24)
     add("click", P("escribe"), 0.45)
     add("typing", P("escribe") + 0.08, 0.3, P("jugador") + 0.3 - P("escribe"))
     add("ping", P("bien"), 0.22)
@@ -1299,12 +1350,16 @@ def sfx_cues():
     add("notification", P("verificamos"), 0.28)
     add("sparkle", P("hacemos"), 0.22)
     add("notification", P("recarga"), 0.28)
-    add("whoosh-short", P("si"), 0.2)
+    add("whoosh", P("también"), 0.3)
+    add("whoosh-short", P("streaming", 1) - 0.1, 0.22)
+    for _, _, _, word in STREAMS:
+        add("pop", P(*word), 0.24)
+    add("whoosh", P("si"), 0.3)
     add("pop", P("aparecen"), 0.22)
     for w in ("correo", "contrasena", "perfil", "pin"):
         add("pop", P(w), 0.2)
     add("click", P("pin") + 0.2, 0.45)
-    add("whoosh-cinematic", P("quieres"), 0.3)
+    add("whoosh-cinematic", P("quieres", 2), 0.3)
     add("whoosh", P("precios"), 0.35)
     add("click", P("entra", 2), 0.45)
     add("typing", P("samuelstore"), 0.28, P("online") + 0.3 - P("samuelstore"))
