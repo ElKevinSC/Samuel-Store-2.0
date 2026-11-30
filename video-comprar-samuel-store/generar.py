@@ -243,6 +243,7 @@ def amigo(pid: str) -> str:
 # Un único lienzo. Cámara: cam(cx, cy, s) pone el punto (cx, cy) del mundo en (540, 960).
 WORLD_W, WORLD_H = 3900, 7300
 
+FRIEND = (2080, 6980)  # centro de los pies del amigo en el final
 HOOK = dict(phone=(560, 560, 440, 800), masc=(130, 860))  # mascota 300x500
 NODES = {1: (540, 2250), 2: (1800, 2250), 3: (3060, 2250)}
 NODE_R = 170
@@ -250,8 +251,17 @@ S1 = (70, 2900, 940, 1180)
 S2 = (1330, 2900, 940, 1180)
 S3 = (2590, 2900, 940, 1180)
 LOGO_HUB = (1080, 330, 1440, 1032)  # x, y, w, h (logo 1132x811)
-WEB = (1330, 4550, 940, 1180)
-FINAL = (1330, 6050, 940, 900)
+WEB = (1330, 4550, 940, 960)
+CHAT = (2400, 4550, 940, 960)
+FINAL = (1330, 6020, 940, 1180)
+# Posiciones de la mascota (centro de los pies): gancho, nodos, junto a cada tienda, web y final
+MPOS = {"n1": (230, 2420), "s1": (1200, 3700), "n2": (1500, 2420), "s2": (2460, 3700),
+        "n3": (2760, 2420), "web": (1170, 5480), "fin": (1520, 6980)}
+
+
+def mpos(key):
+    cx, fy = MPOS[key]
+    return dict(x=cx - 150 - HOOK["masc"][0], y=fy - 500 - HOOK["masc"][1])
 
 
 def cam(cx, cy, s):
@@ -297,7 +307,7 @@ def store_window():
   <div class="win-head">
     <img src="assets/logo-s.png" class="win-logo" alt="Samuel Store"/>
     <span class="win-title">Samuel Store</span>
-    <div id="s1-cart" class="cart">{icon('shopping-cart', 62, '#fff', 2.4)}<span id="s1-badge" class="badge"><span id="s1-badge-n">0</span></span></div>
+    <div id="s1-cart" class="cart">{icon('shopping-cart', 62, '#fff', 2.4)}<span id="s1-badge" class="badge">{roller('s1-bn', 1, 56)}</span></div>
   </div>
   <div class="tabs">
     <div id="s1-tab1" class="tab"><div id="s1-tab1-fill" class="tab-fill"></div><span>Videojuegos</span></div>
@@ -346,7 +356,115 @@ def hi_segments():
         "n2-s2": f"M{n2[0]} {n2[1]+NODE_R} L{n2[0]} {S2[1]}",
         "n2-n3": f"M{n2[0]+NODE_R} {n2[1]} L{n3[0]-NODE_R} {n3[1]}",
         "n3-s3": f"M{n3[0]} {n3[1]+NODE_R} L{n3[0]} {S3[1]}",
+        "s3-web": f"M{n3[0]} {S3[1]+S3[3]} L{n3[0]} {WEB[1]-230} L{WEB[0]+WEB[2]/2} {WEB[1]-230} L{WEB[0]+WEB[2]/2} {WEB[1]}",
+        "web-chat": f"M{WEB[0]+WEB[2]} {WEB[1]+WEB[3]/2} L{CHAT[0]} {CHAT[1]+CHAT[3]/2}",
+        "web-fin": f"M{WEB[0]+WEB[2]/2} {WEB[1]+WEB[3]} L{WEB[0]+WEB[2]/2} {FINAL[1]}",
     }
+
+
+def roller(rid, ndig, size, color="inherit"):
+    """Números que giran como un rodillo: una columna 0-9 por cifra."""
+    cols = "".join(
+        f'<span class="rcol" id="{rid}-{i}">'
+        + "".join(f'<span style="height:{size}px;line-height:{size}px">{d}</span>' for d in range(10))
+        + "</span>"
+        for i in range(ndig)
+    )
+    return f'<span class="roller" id="{rid}" data-layout-ignore style="height:{size}px;font-size:{int(size*0.9)}px;color:{color}">{cols}</span>'
+
+
+def s1_extras():
+    x, y, w, h = S1
+    return (
+        f'<div id="s1-chip" class="chip warn" style="left:{x+420}px;top:{y+712}px" data-layout-allow-overlap>'
+        f'{icon("triangle-alert", 54, "#1f1300", 2.6)}<span>Revisa tu ID</span></div>'
+        f'<div id="s1-fly" class="fly" style="left:0px;top:0px">{icon("gem", 70, "#fff", 2.4)}</div>'
+    )
+
+
+def s2_window():
+    x, y, w, h = S2
+    return f"""
+<div id="s2-win" class="window" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">
+  <div class="win-head"><div class="tile">{icon('landmark', 58, '#fff', 2.4)}</div><span class="win-title">Paga tu pedido</span></div>
+  <div id="s2-amount" class="amount">
+    <span class="amt-label">Monto exacto de tu pedido</span>
+    <div class="amt-row"><span class="amt-q">Q</span><span id="s2-dots" class="amt-dots">••••</span>
+      <div id="s2-ok" class="okchip">{icon('check', 50, '#fff', 3)}<span>Exacto</span></div></div>
+  </div>
+  <div id="s2-drop" class="drop">
+    <div id="s2-drop-in" class="drop-in">{icon('camera', 84, '#475569', 2.2)}<span>Sube tu comprobante</span></div>
+    <div id="s2-receipt" class="receipt">{icon('receipt', 70, '#0071CE', 2.2)}<div class="rlines"><i></i><i></i><i class="short"></i></div>
+      <div class="rstamp">{icon('upload', 46, '#fff', 2.6)}</div></div>
+  </div>
+  <div class="prog"><div id="s2-bar" class="bar"></div></div>
+  <div class="status"><span id="s2-st1" class="st1">Subiendo…</span>
+    <span id="s2-st2" class="st2">{icon('badge-check', 58, '#15803d', 2.4)}Pedido registrado</span></div>
+</div>"""
+
+
+def s3_window():
+    x, y, w, h = S3
+    fields = [("mail", "Correo", "correo"), ("lock", "Contraseña", "contrasena"), ("user", "Perfil", "perfil"),
+              ("key-round", "PIN", "pin")]
+    fhtml = "".join(f'<div id="s3-f-{k}" class="field">{icon(ic, 48, "#0071CE", 2.4)}<span>{lab}</span></div>'
+                    for ic, lab, k in fields)
+    return f"""
+<div id="s3-win" class="window" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">
+  <div class="win-head"><div class="tile">{icon('bell', 58, '#fff', 2.4)}</div><span class="win-title">Tu pedido</span></div>
+  <div class="notifs">
+    <div id="s3-n1" class="notif">{icon('shield-check', 58, GREEN, 2.4)}<span>Pago verificado</span></div>
+    <div id="s3-n2" class="notif">{icon('zap', 58, '#facc15', 2.4)}<span>Recarga enviada</span></div>
+  </div>
+  <div id="s3-counter" class="counter">{icon('gem', 86, '#0071CE', 2.2)}{roller('s3-cnt', 3, 120)}<span class="cnt-lab">diamantes</span></div>
+  <div id="s3-subs" class="subs">
+    <div id="s3-subs-t" class="subs-t">{icon('tv', 54, '#0b0e14', 2.4)}<span>Mis suscripciones</span></div>
+    <div id="s3-row" class="subrow"><span class="dot"></span><span>Netflix · 1 perfil</span></div>
+    <div class="fields">{fhtml}</div>
+    <div id="s3-copy" class="copybtn"><div id="s3-copy-fill" class="copy-fill"></div>
+      <span class="copy-in">{icon('copy', 50, '#fff', 2.6)}<span id="s3-copy-t1">Copiar datos</span></span></div>
+  </div>
+</div>"""
+
+
+def web_window():
+    x, y, w, h = WEB
+    tiles = [("Free Fire", "linear-gradient(135deg,#ff8a00,#e52e71)"), ("PUBG", "linear-gradient(135deg,#d4a017,#7a5c00)"),
+             ("Netflix", "linear-gradient(135deg,#e50914,#5b0408)"), ("Spotify", "linear-gradient(135deg,#1ed760,#0b6b2f)")]
+    th = "".join(f'<div id="web-t{i}" class="wtile" style="background:{bg}">{n}</div>' for i, (n, bg) in enumerate(tiles))
+    return f"""
+<div id="web-ring" class="web-ring" style="left:{x + w/2 - 700}px;top:{y + h/2 - 700}px"></div>
+<div id="web-win" class="window browser" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">
+  <div class="bchrome"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></div>
+  <div id="web-addr" class="addr">{icon('globe', 56, '#0071CE', 2.4)}<span id="web-url" class="url"></span><span id="web-caret" class="caret"></span></div>
+  <div id="web-page" class="page">
+    <div id="web-hero" class="hero"><img src="assets/logo-s.png" alt="" class="hero-logo"/><span>Catálogo completo</span></div>
+    <div class="wtiles">{th}</div>
+    <div id="web-btn" class="wbtn">{icon('search', 50, '#fff', 2.6)}<span>Ver todos los precios</span></div>
+  </div>
+</div>"""
+
+
+def chat_window():
+    x, y, w, h = CHAT
+    return f"""
+<div id="ch-win" class="window chat" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">
+  <div class="ch-head">{icon('message-circle', 64, '#fff', 2.4)}<div class="ch-ht"><span class="ch-name">WhatsApp</span><span class="ch-sub">Samuel Store</span></div></div>
+  <div class="ch-body">
+    <div id="ch-out" class="bub out"><span id="ch-out-t"></span></div>
+    <div id="ch-in1" class="bub in">¡Hola! ¿En qué te ayudamos?</div>
+    <div id="ch-num" class="ch-num">{icon('smartphone', 54, '#fff', 2.4)}<span>+502 5456 0623</span></div>
+  </div>
+</div>"""
+
+
+def final_stage():
+    x, y, w, h = FINAL
+    return f"""
+<img id="fin-logo" class="fin-logo" src="assets/logo-transparente.png" alt="Samuel Store" style="left:{x + 70}px;top:{y}px;width:800px;height:573px"/>
+<div id="fin-web" class="fchip" style="left:{x}px;top:{y + 990}px;width:{w}px">{icon('globe', 56, '#fff', 2.4)}<span>samuelstore.online</span></div>
+<div id="fin-wa" class="fchip wa" style="left:{x}px;top:{y + 1092}px;width:{w}px">{icon('message-circle', 56, '#fff', 2.4)}<span>WhatsApp +502 5456 0623</span></div>
+<div id="fin-send" class="fly" style="left:0px;top:0px">{icon('send', 84, BLUE, 2.6)}</div>"""
 
 
 def particles():
@@ -480,6 +598,202 @@ def build_world_timeline():
         tl.fromto(f"#s1-card-{cid}", P(*word), 0.45, {"scale": 0, "rotation": -8, "opacity": 0},
                   {"scale": 1, "rotation": 0, "opacity": 1}, "back.out(2)")
 
+    # «Escribe bien tu ID de jugador»: el cursor entra al campo y se escribe letra a letra
+    x1, y1, w1, h1 = S1
+    t_esc = P("escribe")
+    tl.to("#world", t_esc - 0.35, 0.6, "power2.inOut", **cam(540, y1 + 568, 0.95))
+    a(f"click({t_esc - 0.6:.3f}, {t_esc:.3f}, {x1 + 300}, {y1 + 880});")
+    tl.to("#s1-ph", t_esc, 0.12, "power1.out", opacity=0)
+    tl.to("#s1-input", t_esc, 0.2, "power1.out", borderColor=BLUE_DK)
+    a(f'blinkCaret("#s1-caret", {t_esc:.3f}, {P("agregalo"):.3f});')
+    a(f'typeText("#s1-typed", "51284739", {t_esc + 0.08:.3f}, {P("jugador") + 0.3:.3f});')
+    tl.fromto("#s1-chip", P("bien"), 0.4, {"scale": 0, "rotation": -10, "opacity": 0},
+              {"scale": 1, "rotation": -3, "opacity": 1}, "back.out(2.4)")
+    a(f'shake("#s1-chip", {P("id") :.3f}, 0.3, 8);')
+    tl.to("#s1-chip", P("agregalo") - 0.1, 0.25, "power2.in", opacity=0, scale=0.8)
+    # la mascota se coloca junto a la tienda (fuera de cuadro en el primer plano)
+    tl.to("#m", t_esc, 1.0, "power2.inOut", **mpos("s1"))
+    a(f'run("#m", {t_esc:.3f}, {t_esc + 1.0:.3f});')
+
+    # «Y agrégalo al carrito»: clic, la gema vuela al carrito y el contador gira de 0 a 1
+    t_agr = P("agregalo")
+    tl.to("#world", t_agr - 0.15, 0.5, "power2.inOut", **cam(540, y1 + h1 / 2, 0.9))
+    bx, by = x1 + 470, y1 + 1034
+    cx_, cy_ = x1 + 852, y1 + 82
+    a(f"click({t_agr - 0.15:.3f}, {t_agr + 0.12:.3f}, {bx - 20}, {by - 10});")
+    tl.fromto("#s1-btn", t_agr + 0.12, 0.3, {"scale": 0.94}, {"scale": 1}, "back.out(3)")
+    tl.fromto("#s1-fly", t_agr + 0.15, 0.08, {"x": bx - 45, "y": by - 45, "opacity": 0, "scale": 0.4},
+              {"x": bx - 45, "y": by - 45, "opacity": 1, "scale": 1}, "power1.out")
+    t_car = P("carrito")
+    tl.to("#s1-fly", t_agr + 0.23, t_car - t_agr - 0.23, "power1.inOut", x=cx_ - 45)
+    tl.to("#s1-fly", t_agr + 0.23, t_car - t_agr - 0.23, "back.in(1.4)", y=cy_ - 45)
+    tl.to("#s1-fly", t_car, 0.12, "power1.in", opacity=0, scale=0.3)
+    a(f'roll("#s1-bn", 56, "0", "1", {t_car:.3f}, 0.35);')
+    tl.fromto("#s1-cart", t_car, 0.45, {"scale": 1.3}, {"scale": 1}, "elastic.out(1,0.4)")
+    tl.to("#cursor", t_car + 0.1, 0.2, "power1.in", opacity=0)
+    # se aleja para enseñar el bloque 1 entero, con la mascota celebrando
+    t_pb1 = min(P("carrito") + 0.3, P("paso", 2) - 0.42)
+    tl.to("#world", t_pb1, 0.4, "power2.inOut", **cam(700, 3150, 0.5))
+    a(f'celebrate("#m", {P("carrito") + 0.05:.3f}, {mpos("s1")["y"]});')
+
+    # --- PASO 2 · PAGA
+    t_p2 = P("paso", 2)
+    tl.to("#world", t_p2, 0.8, "power2.inOut", **cam(1860, 2330, 0.9))
+    a(f'travelBlur({t_p2:.3f}, 0.8);')
+    tl.fromto("#hi-n1-n2", t_p2, 0.9, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.inOut")
+    tl.to("#m", t_p2, 0.9, "power2.inOut", **mpos("n2"))
+    a(f'run("#m", {t_p2:.3f}, {t_p2 + 0.88:.3f});')
+    a(f'brake("#m", {t_p2 + 0.9:.3f});')
+    tl.fromto("#node2-fill", P("dos"), 0.4, {"scale": 0}, {"scale": 1}, "power2.out")
+    tl.to("#node2", P("dos"), 0.1, "power2.out", scale=1.25)
+    tl.to("#node2", P("dos") + 0.1, 0.45, "elastic.out(1,0.5)", scale=1)
+    tl.fromto("#node2-label", P("paga"), 0.45, {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(1.8)")
+    a(f'point("#m", {P("paga"):.3f}, 0.6);')
+
+    x2, y2, w2, h2 = S2
+    t_dep = P("deposita")
+    tl.fromto("#hi-n2-s2", t_dep - 0.3, 0.35, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.in")
+    tl.fromto("#s2-win", t_dep - 0.15, 0.55, {"scaleY": 0, "scaleX": 0.3, "opacity": 0},
+              {"scaleY": 1, "scaleX": 1, "opacity": 1}, "back.out(1.2)")
+    tl.to("#world", t_dep - 0.15, 0.75, "power2.inOut", **cam(1800, y2 + h2 / 2, 0.9))
+    tl.fromto("#s2-amount", t_dep, 0.4, {"scale": 0.85, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(1.8)")
+    tl.fromto("#s2-dots", P("monto"), 0.5, {"scale": 1.3, "color": "#facc15"}, {"scale": 1, "color": "#ffffff"}, "elastic.out(1,0.5)")
+    tl.fromto("#s2-ok", P("exacto"), 0.4, {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2.4)")
+    tl.to("#s2-drop", P("sube"), 0.3, "power1.out", borderColor=BLUE_DK)
+    tl.fromto("#s2-receipt", P("foto"), 0.5, {"y": -420, "rotation": -14, "opacity": 0},
+              {"y": 0, "rotation": -3, "opacity": 1}, "back.out(1.4)")
+    tl.to("#s2-drop-in", P("foto"), 0.3, "power1.out", opacity=0)
+    t_reg = P("registrado")
+    tl.fromto("#s2-st1", P("comprobante"), 0.25, {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0}, "power2.out")
+    tl.fromto("#s2-bar", P("comprobante"), t_reg - P("comprobante"), {"scaleX": 0}, {"scaleX": 0.85}, "power1.inOut")
+    tl.to("#s2-bar", t_reg, 0.25, "power2.out", scaleX=1, backgroundColor="#15803d")
+    tl.to("#s2-st1", t_reg, 0.15, "power1.in", opacity=0)
+    tl.fromto("#s2-st2", t_reg, 0.4, {"opacity": 0, "scale": 0.6}, {"opacity": 1, "scale": 1}, "back.out(2.2)")
+    tl.to("#s2-drop", t_reg, 0.3, "power1.out", borderColor="#15803d")
+    tl.to("#m", P("deposita"), 0.9, "power2.inOut", **mpos("s2"))
+    a(f'run("#m", {P("deposita"):.3f}, {P("deposita") + 0.9:.3f});')
+    t_pb2 = min(t_reg + 0.25, P("paso", 3) - 0.42)
+    tl.to("#world", t_pb2, 0.4, "power2.inOut", **cam(1960, 3150, 0.5))
+    a(f'thumbsUp("#m", {t_pb2 + 0.05:.3f}, 0.3);')
+
+    # --- PASO 3 · RECIBE
+    t_p3 = P("paso", 3)
+    tl.to("#world", t_p3, 0.8, "power2.inOut", **cam(3170, 2330, 0.86))
+    a(f'travelBlur({t_p3:.3f}, 0.8);')
+    tl.fromto("#hi-n2-n3", t_p3, 0.8, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.inOut")
+    tl.to("#m", t_p3, 0.8, "power2.inOut", **mpos("n3"))
+    a(f'run("#m", {t_p3:.3f}, {t_p3 + 0.78:.3f});')
+    a(f'brake("#m", {t_p3 + 0.8:.3f});')
+    tl.fromto("#node3-fill", P("tres", 2), 0.4, {"scale": 0}, {"scale": 1}, "power2.out")
+    tl.to("#node3", P("tres", 2), 0.1, "power2.out", scale=1.25)
+    tl.to("#node3", P("tres", 2) + 0.1, 0.45, "elastic.out(1,0.5)", scale=1)
+    tl.fromto("#node3-label", P("recibe"), 0.45, {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(1.8)")
+    a(f'point("#m", {P("recibe"):.3f}, 0.5);')
+
+    x3, y3, w3, h3 = S3
+    t_ver = P("verificamos")
+    tl.fromto("#hi-n3-s3", t_ver - 0.35, 0.35, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.in")
+    tl.fromto("#s3-win", t_ver - 0.2, 0.55, {"scaleY": 0, "scaleX": 0.3, "opacity": 0},
+              {"scaleY": 1, "scaleX": 1, "opacity": 1}, "back.out(1.2)")
+    tl.to("#world", t_ver - 0.2, 0.7, "power2.inOut", **cam(3060, y3 + 400, 0.95))
+    tl.fromto("#s3-n1", t_ver, 0.45, {"y": -140, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(1.8)")
+    a(f'roll("#s3-cnt", 120, "000", "110", {P("hacemos"):.3f}, 0.7);')
+    tl.fromto("#s3-counter", P("recarga"), 0.35, {"backgroundColor": "#eef2f7"}, {"backgroundColor": "#dcfce7"}, "power1.out")
+    tl.fromto("#s3-cnt", P("recarga"), 0.5, {"scale": 1.25, "color": "#0b0e14"}, {"scale": 1, "color": "#15803d"}, "elastic.out(1,0.5)")
+    tl.fromto("#s3-n2", P("recarga"), 0.45, {"y": -140, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(1.8)")
+    # «Si es streaming…»: la cámara baja al panel de Mis suscripciones
+    tl.to("#world", P("si"), 0.6, "power2.inOut", **cam(3060, y3 + 1000, 0.95))
+    tl.fromto("#s3-row", P("aparecen"), 0.35, {"x": -80, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(1.6)")
+    tl.fromto("#s3-subs", P("mis"), 0.4, {"borderColor": "#e2e8f0"}, {"borderColor": BLUE_DK}, "power1.out")
+    tl.fromto("#s3-subs-t", P("mis"), 0.4, {"scale": 1.08}, {"scale": 1}, "back.out(2)")
+    for k in ("correo", "contrasena", "perfil", "pin"):
+        tl.fromto(f"#s3-f-{k}", P(k), 0.35, {"scale": 0.4, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2.4)")
+    tl.set("#cursor", P("perfil"), x=x3 + 900, y=y3 + 1200, opacity=0)
+    tl.to("#cursor", P("perfil"), 0.2, "power1.out", opacity=1)
+    t_cp = P("pin") + 0.2
+    a(f"click({P('perfil') + 0.05:.3f}, {t_cp:.3f}, {x3 + 470}, {y3 + 1010});")
+    tl.fromto("#s3-copy-fill", t_cp, 0.3, {"scaleX": 0}, {"scaleX": 1}, "power2.out")
+    tl.set("#s3-copy-t1", t_cp + 0.15, textContent="Copiado")
+    tl.to("#cursor", P("quieres"), 0.2, "power1.in", opacity=0)
+
+    # --- CLÍMAX: la web. Primero se aleja para ver los tres pasos juntos
+    t_q = P("quieres")
+    tl.to("#world", t_q, 0.9, "power2.inOut", **cam(1800, 3080, 0.277))
+    tl.to("#m", t_q, 1.9, "power1.inOut", **mpos("web"))
+    a(f'run("#m", {t_q:.3f}, {t_q + 1.9:.3f});')
+    t_pr = P("precios")
+    xw, yw, ww, hw = WEB
+    tl.fromto("#hi-s3-web", t_q + 0.4, t_pr - t_q, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.inOut")
+    tl.to("#world", t_pr, 0.75, "power2.inOut", **cam(1800, yw + hw / 2, 0.9))
+    a(f'travelBlur({t_pr:.3f}, 0.75);')
+    tl.fromto("#web-win", t_pr + 0.1, 0.5, {"scaleY": 0, "scaleX": 0.3, "opacity": 0},
+              {"scaleY": 1, "scaleX": 1, "opacity": 1}, "back.out(1.2)")
+    t_en = P("entra", 2)
+    tl.set("#cursor", t_pr + 0.3, x=xw + 820, y=yw + 600, opacity=0)
+    tl.to("#cursor", t_pr + 0.4, 0.2, "power1.out", opacity=1)
+    a(f"click({t_pr + 0.45:.3f}, {t_en:.3f}, {xw + 300}, {yw + 160});")
+    tl.to("#web-addr", t_en, 0.2, "power1.out", backgroundColor="#dbeafe")
+    a(f'blinkCaret("#web-caret", {t_en:.3f}, {E("online") + 0.4:.3f});')
+    a(f'typeText("#web-url", "samuelstore", {P("samuelstore"):.3f}, {P("punto") - 0.05:.3f});')
+    tl.set("#web-url", P("punto"), textContent="samuelstore.")
+    tl.set("#web-url", P("online"), textContent="samuelstore.on")
+    tl.set("#web-url", P("online") + 0.12, textContent="samuelstore.onli")
+    tl.set("#web-url", P("online") + 0.24, textContent="samuelstore.online")
+    t_hit = P("online") + 0.12
+    # golpe del clímax: la página carga de golpe
+    tl.fromto("#web-win", t_hit, 0.5, {"scale": 1.06}, {"scale": 1}, "elastic.out(1,0.45)")
+    tl.fromto("#web-ring", t_hit, 0.8, {"scale": 0.5, "opacity": 0.9}, {"scale": 1.4, "opacity": 0, "immediateRender": False}, "power2.out")
+    tl.fromto("#web-hero", t_hit, 0.35, {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    for i in range(4):
+        tl.fromto(f"#web-t{i}", t_hit + 0.08 * (i + 1), 0.35, {"scale": 0.5, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
+    tl.fromto("#web-btn", t_hit + 0.45, 0.35, {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    tl.to("#cursor", t_hit + 0.3, 0.2, "power1.in", opacity=0)
+    a(f'point("#m", {t_hit:.3f}, 0.8);')
+
+    # «¿Dudas? Escríbenos por WhatsApp»
+    t_du = P("escribenos") - 0.3  # la web sigue en pantalla durante «¿Dudas?»
+    xc, yc, wc, hc = CHAT
+    tl.fromto("#hi-web-chat", t_du - 0.1, 0.3, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.in")
+    tl.to("#world", t_du, 0.6, "power2.inOut", **cam(xc + wc / 2, yc + hc / 2, 0.9))
+    tl.fromto("#ch-win", t_du + 0.05, 0.5, {"scale": 0.3, "opacity": 0, "rotation": -6},
+              {"scale": 1, "opacity": 1, "rotation": 0}, "back.out(1.6)")
+    tl.fromto("#ch-out", P("escribenos") + 0.05, 0.25, {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
+    a(f'typeText("#ch-out-t", "Hola, quiero recargar", {P("escribenos") + 0.05:.3f}, {P("whatsapp") - 0.05:.3f});')
+    tl.fromto("#ch-in1", P("whatsapp"), 0.4, {"y": -60, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    tl.fromto("#ch-num", P("whatsapp") + 0.25, 0.4, {"y": -60, "opacity": 0, "scale": 0.8}, {"y": 0, "opacity": 1, "scale": 1}, "back.out(2)")
+
+    # --- FINAL: se aleja al mundo entero y entra al escenario del logo
+    t_co = P("compra")
+    tl.to("#world", t_co, 0.6, "power2.inOut", **cam(1950, 3750, 0.156))
+    tl.fromto("#hi-web-fin", t_co, 0.6, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power1.inOut")
+    t_sa = P("samuel", 2)
+    tl.to("#world", t_sa - 0.05, 0.7, "power3.inOut", **cam(1800, FINAL[1] + 590, 0.9))
+    a(f'travelBlur({t_sa - 0.05:.3f}, 0.7);')
+    tl.to("#m", t_co, t_sa + 0.4 - t_co, "power1.inOut", **mpos("fin"), scale=0.78)
+    a(f'run("#m", {t_co:.3f}, {t_sa + 0.4:.3f});')
+    tl.fromto("#fin-logo", t_sa, 0.55, {"scale": 1.7, "opacity": 0, "y": -200}, {"scale": 1, "opacity": 1, "y": 0}, "power4.in")
+    a(f'thumbsUp("#m", {P("store", 2):.3f}, 0.9);')
+    tl.fromto("#fin-web", P("store", 2) + 0.15, 0.4, {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    tl.fromto("#fin-wa", P("store", 2) + 0.35, 0.4, {"y": 40, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    # el amigo entra andando y recibe el envío
+    t_env = P("envíaselo")
+    tl.set("#f", 0, x=900, scale=0.78)
+    tl.to("#f", t_env - 0.25, P("amigo") - t_env + 0.25, "power2.out", x=0)
+    a(f'run("#f", {t_env - 0.25:.3f}, {P("amigo"):.3f});')
+    mxp, myp = MPOS["fin"][0] + 74, MPOS["fin"][1] - 112
+    fxp, fyp = FRIEND[0] + 72, FRIEND[1] - 116
+    tl.fromto("#fin-send", t_env, 0.12, {"x": mxp - 45, "y": myp - 45, "opacity": 0, "scale": 0.4},
+              {"x": mxp - 45, "y": myp - 45, "opacity": 1, "scale": 1}, "power1.out")
+    tl.to("#fin-send", t_env + 0.12, P("amigo") - t_env + 0.1, "power1.inOut", x=fxp - 45)
+    tl.to("#fin-send", t_env + 0.12, (P("amigo") - t_env + 0.1) / 2, "power2.out", y=myp - 260)
+    tl.to("#fin-send", t_env + 0.12 + (P("amigo") - t_env + 0.1) / 2, (P("amigo") - t_env + 0.1) / 2, "power2.in", y=fyp - 45)
+    tl.to("#fin-send", P("amigo") + 0.22, 0.12, "power1.in", opacity=0, scale=0.3)
+    tl.to("#f-screen", P("amigo") + 0.22, 0.2, "power1.out", attr={"fill": GREEN})
+    a(f'celebrate("#f", {P("recargar"):.3f}, 0);')
+    a(f'celebrate("#m", {P("recargar") + 0.1:.3f}, {mpos("fin")["y"]});')
+    a(f'breathe("#f", 0, {DUR});')
+    a(f'blinkAll("#f", {json.dumps([1.7, 4.4, 7.2, 10.1, 13.0, 15.8, 18.7, 21.5, 24.4, 27.2, 30.1, 33.0, 35.6, 37.3])});')
+
     return "\n    ".join(tl.lines)
 
 
@@ -491,8 +805,8 @@ def world_html():
 <div id="world" class="world" style="width:{WORLD_W}px;height:{WORLD_H}px">
   {particles()}
   <svg class="paths" width="{WORLD_W}" height="{WORLD_H}" viewBox="0 0 {WORLD_W} {WORLD_H}">
-    <path id="path-base" d="{path_d()}" pathLength="1" stroke="rgba(148,163,184,.45)" stroke-width="22" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-    {"".join(f'<path id="hi-{k}" d="{d}" pathLength="1" stroke="{BLUE}" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>' for k, d in hi_segments().items())}
+    <path id="path-base" d="{path_d()}" pathLength="1" stroke="rgba(148,163,184,.45)" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    {"".join(f'<path id="hi-{k}" d="{d}" pathLength="1" stroke="{BLUE}" stroke-width="24" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>' for k, d in hi_segments().items())}
   </svg>
   <div id="hub" class="hub" style="left:{lx}px;top:{ly}px;width:{lw}px;height:{lh}px">
     <div id="hub-ring" class="hub-ring"></div>
@@ -501,10 +815,18 @@ def world_html():
   {nodes_html()}
   {phone_hook()}
   {store_window()}
+  {s1_extras()}
+  {s2_window()}
+  {s3_window()}
+  {web_window()}
+  {chat_window()}
+  {final_stage()}
+  <div id="f" class="actor" style="left:{FRIEND[0] - 150}px;top:{FRIEND[1] - 500}px">{amigo('f')}</div>
   <div id="m" class="actor" style="left:{hx}px;top:{hy}px">{mascota('m')}</div>
   {cursor_html()}
 </div>
 <div class="glow"></div>
+<div class="topfade" data-layout-ignore></div>
 """
 
 
@@ -517,6 +839,8 @@ WORLD_CSS = f"""
   background-size:90px 90px; }}
 .glow {{ position:absolute; left:-200px; right:-200px; bottom:-520px; height:1100px; pointer-events:none;
   background:radial-gradient(ellipse at 50% 50%, rgba(0,163,255,.42), rgba(0,163,255,.10) 45%, transparent 70%); }}
+.topfade {{ position:absolute; left:0; right:0; top:0; height:470px; pointer-events:none;
+  background:linear-gradient(180deg, #05070c 0%, rgba(5,7,12,.92) 62%, rgba(5,7,12,0) 100%); }}
 .world {{ position:absolute; left:0; top:0; transform-origin:0 0; }}
 .paths {{ position:absolute; left:0; top:0; overflow:visible; }}
 .float-gem {{ position:absolute; opacity:.16; }}
@@ -530,7 +854,7 @@ WORLD_CSS = f"""
   display:flex; align-items:center; justify-content:center; overflow:hidden; }}
 .node-fill {{ position:absolute; inset:0; border-radius:50%; background:{BLUE_DK}; }}
 .node-num {{ position:relative; font-weight:900; font-size:210px; color:#fff; line-height:1; }}
-.node-label {{ position:absolute; font-weight:900; font-size:110px; color:#fff; letter-spacing:.02em; opacity:0;
+.node-label {{ position:absolute; font-weight:900; font-size:100px; color:#fff; letter-spacing:.02em; opacity:0;
   text-shadow:0 0 30px rgba(0,163,255,.6); }}
 .device {{ position:absolute; border-radius:64px; background:#0b0e14; border:16px solid #1e293b;
   box-shadow:0 0 0 4px #334155, 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(0,163,255,.25); overflow:hidden; }}
@@ -575,6 +899,83 @@ WORLD_CSS = f"""
 .caret {{ width:6px; height:62px; background:{BLUE}; margin-left:6px; opacity:0; }}
 .btn {{ margin-top:30px; height:112px; border-radius:30px; background:{BLUE_DK}; display:flex; align-items:center; justify-content:center; gap:20px;
   font-weight:900; font-size:52px; color:#fff; }}
+.roller {{ display:inline-flex; overflow:hidden; font-weight:900; font-variant-numeric:tabular-nums; line-height:1; }}
+.rcol {{ display:flex; flex-direction:column; text-align:center; }}
+.chip {{ position:absolute; display:flex; align-items:center; gap:14px; padding:18px 30px; border-radius:999px; font-weight:900;
+  font-size:50px; opacity:0; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.35); white-space:nowrap; }}
+.warn {{ background:#facc15; color:#1f1300; }}
+.fly {{ position:absolute; width:90px; height:90px; display:flex; align-items:center; justify-content:center; opacity:0; z-index:40;
+  filter:drop-shadow(0 0 18px rgba(0,163,255,.9)); }}
+#s1-fly {{ background:{BLUE_DK}; border-radius:50%; }}
+.tile {{ width:96px; height:96px; border-radius:28px; background:{BLUE_DK}; display:flex; align-items:center; justify-content:center; }}
+.amount {{ margin-top:30px; height:300px; border-radius:32px; background:#0b0e14; padding:30px 36px; display:flex; flex-direction:column; justify-content:space-between; }}
+.amt-label {{ font-weight:700; font-size:46px; color:#cbd5e1; }}
+.amt-row {{ display:flex; align-items:center; gap:20px; }}
+.amt-q {{ font-weight:900; font-size:120px; color:#fff; line-height:1; }}
+.amt-dots {{ font-weight:900; font-size:120px; color:#fff; line-height:1; letter-spacing:.06em; display:inline-block; }}
+.okchip {{ margin-left:auto; display:flex; align-items:center; gap:10px; background:#15803d; color:#fff; font-weight:900; font-size:48px;
+  padding:14px 26px; border-radius:999px; opacity:0; }}
+.drop {{ position:relative; margin-top:30px; height:360px; border-radius:32px; border:7px dashed #94a3b8; }}
+.drop-in {{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px;
+  font-weight:900; font-size:50px; color:#334155; }}
+.receipt {{ position:absolute; left:220px; top:30px; width:400px; height:286px; border-radius:26px; background:#fff; opacity:0;
+  box-shadow:0 20px 50px rgba(15,23,42,.28); padding:26px 30px; display:flex; gap:22px; }}
+.rlines {{ flex:1; display:flex; flex-direction:column; gap:22px; padding-top:10px; }}
+.rlines i {{ display:block; height:24px; border-radius:12px; background:#cbd5e1; }}
+.rlines i.short {{ width:60%; }}
+.rstamp {{ position:absolute; right:-22px; bottom:-22px; width:84px; height:84px; border-radius:50%; background:{BLUE_DK};
+  display:flex; align-items:center; justify-content:center; }}
+.prog {{ margin-top:34px; height:40px; border-radius:20px; background:#e2e8f0; overflow:hidden; }}
+.bar {{ width:100%; height:100%; background:{BLUE_DK}; transform-origin:0 50%; }}
+.status {{ position:relative; margin-top:22px; height:72px; }}
+.st1, .st2 {{ position:absolute; left:0; top:0; display:flex; align-items:center; gap:14px; font-weight:900; font-size:52px; opacity:0; }}
+.st1 {{ color:#475569; }} .st2 {{ color:#15803d; }}
+.notifs {{ margin-top:20px; display:flex; flex-direction:column; gap:14px; }}
+.notif {{ height:100px; border-radius:26px; background:#0b0e14; display:flex; align-items:center; gap:20px; padding:0 28px;
+  font-weight:900; font-size:50px; color:#fff; opacity:0; }}
+.counter {{ margin-top:20px; height:150px; border-radius:30px; background:#eef2f7; display:flex; align-items:center; gap:22px; padding:0 32px;
+  color:#0b0e14; }}
+.cnt-lab {{ font-weight:900; font-size:52px; color:#334155; }}
+.subs {{ margin-top:20px; border-radius:30px; border:5px solid #e2e8f0; padding:20px 24px; }}
+.subs-t {{ display:flex; align-items:center; gap:16px; font-weight:900; font-size:52px; color:#0b0e14; }}
+.subrow {{ margin-top:10px; height:70px; display:flex; align-items:center; gap:16px; font-weight:700; font-size:48px; color:#0b0e14; opacity:0; }}
+.dot {{ width:22px; height:22px; border-radius:50%; background:#e50914; }}
+.fields {{ margin-top:12px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }}
+.field {{ height:84px; border-radius:22px; background:#eef6ff; border:4px solid #bfdbfe; display:flex; align-items:center; gap:12px; padding:0 18px;
+  font-weight:900; font-size:46px; color:#0b0e14; opacity:0; }}
+.copybtn {{ position:relative; margin-top:14px; height:92px; border-radius:24px; background:{BLUE_DK}; overflow:hidden; }}
+.copy-fill {{ position:absolute; inset:0; background:#15803d; transform-origin:0 50%; }}
+.copy-in {{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:16px; font-weight:900; font-size:50px; color:#fff; }}
+.browser {{ padding:22px 34px; }}
+.bchrome {{ display:flex; gap:16px; height:40px; align-items:center; }}
+.bchrome i {{ width:26px; height:26px; border-radius:50%; display:block; }}
+.addr {{ margin-top:16px; height:110px; border-radius:55px; background:#eef2f7; display:flex; align-items:center; gap:16px; padding:0 30px; }}
+.url {{ font-weight:900; font-size:56px; color:#0b0e14; white-space:nowrap; }}
+.page {{ margin-top:28px; }}
+.hero {{ display:flex; align-items:center; gap:20px; height:110px; font-weight:900; font-size:58px; color:#0b0e14; opacity:0; }}
+.hero-logo {{ height:90px; width:auto; filter:brightness(.9); }}
+.wtiles {{ margin-top:22px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }}
+.wtile {{ height:160px; border-radius:28px; color:#fff; font-weight:900; font-size:54px; display:flex; align-items:flex-end; padding:22px 26px; opacity:0; }}
+.wbtn {{ margin-top:24px; height:110px; border-radius:30px; background:#15803d; display:flex; align-items:center; justify-content:center; gap:18px;
+  font-weight:900; font-size:52px; color:#fff; opacity:0; }}
+.web-ring {{ position:absolute; width:1400px; height:1400px; border-radius:50%; border:46px solid {BLUE}; opacity:0; }}
+.chat {{ padding:0; overflow:hidden; background:#e9efe9; }}
+.ch-head {{ height:140px; background:#0e7a43; display:flex; align-items:center; gap:22px; padding:0 34px; }}
+.ch-ht {{ display:flex; flex-direction:column; color:#fff; }}
+.ch-name {{ font-weight:900; font-size:56px; line-height:1.05; }}
+.ch-sub {{ font-weight:700; font-size:46px; opacity:.92; }}
+.ch-body {{ position:relative; padding:36px 34px; display:flex; flex-direction:column; gap:28px; }}
+.bub {{ max-width:760px; padding:24px 30px; border-radius:30px; font-weight:800; font-size:52px; color:#0b0e14; opacity:0;
+  box-shadow:0 6px 14px rgba(0,0,0,.08); min-height:110px; }}
+.out {{ align-self:flex-end; background:#d4f8c8; border-bottom-right-radius:8px; }}
+.in {{ align-self:flex-start; background:#fff; border-bottom-left-radius:8px; }}
+.ch-num {{ align-self:center; margin-top:20px; display:flex; align-items:center; gap:16px; background:#0e7a43; color:#fff; font-weight:900;
+  font-size:56px; padding:22px 36px; border-radius:999px; opacity:0; }}
+.fin-logo {{ position:absolute; opacity:0; }}
+.fchip {{ position:absolute; height:86px; display:flex; align-items:center; justify-content:center; gap:16px; font-weight:900; font-size:56px;
+  color:#fff; opacity:0; }}
+.fchip.wa span {{ background:#0e7a43; padding:4px 22px; border-radius:18px; }}
+.fchip:not(.wa) span {{ background:{BLUE_DK}; padding:4px 22px; border-radius:18px; }}
 .cursor {{ position:absolute; width:96px; height:96px; z-index:50; }}
 .cursor-svg {{ position:absolute; left:0; top:0; fill:#fff; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }}
 .cursor-ring {{ position:absolute; left:-40px; top:-40px; width:100px; height:100px; border-radius:50%; border:8px solid {BLUE}; opacity:0; }}
@@ -663,6 +1064,28 @@ WORLD_JS_HELPERS = r"""
       tl.set(el, {textContent: "02:14"}, 0);
       vals.forEach((v, i) => tl.set(el, {textContent: v}, t0 + 0.5 * (i + 1)));
       tl.fromTo(el, {color: "#ffffff"}, {color: "#EF4444", duration: 0.3}, t0);
+    }
+    function typeText(sel, text, t0, t1) {
+      tl.set(sel, {textContent: ""}, 0);
+      const n = text.length;
+      for (let i = 1; i <= n; i++) tl.set(sel, {textContent: text.slice(0, i)}, t0 + ((t1 - t0) * (i - 1)) / n);
+    }
+    function roll(id, size, from, to, t, dur) {
+      for (let i = 0; i < to.length; i++) {
+        tl.fromTo(id + "-" + i, {y: -size * +from[i]}, {y: -size * (+to[i] + (i < to.length - 1 ? 10 * 0 : 0)), duration: dur + i * 0.12, ease: "power3.out", immediateRender: t < 0.01}, t);
+      }
+    }
+    function celebrate(p, t, baseY) {
+      tl.to(p, {y: baseY - 90, duration: 0.22, ease: "power2.out"}, t);
+      tl.to(p, {y: baseY, duration: 0.35, ease: "bounce.out"}, t + 0.22);
+      tl.to(p + "-armL", {rotation: 160, duration: 0.2, ease: "back.out(2)"}, t);
+      tl.to(p + "-armR", {rotation: -160, duration: 0.2, ease: "back.out(2)"}, t + 0.05);
+      tl.to([p + "-armL", p + "-armR"], {rotation: 0, duration: 0.35, ease: "power2.inOut"}, t + 0.85);
+    }
+    function blinkCaret(sel, t0, t1) {
+      const n = Math.max(1, Math.floor((t1 - t0) / 0.5));
+      tl.fromTo(sel, {opacity: 1}, {opacity: 0, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: n * 2 - 1, immediateRender: false}, t0);
+      tl.set(sel, {opacity: 0}, t1);
     }
     function click(tMove, tClick, x, y) {
       tl.to("#cursor", {x: x, y: y, duration: Math.max(0.2, tClick - tMove - 0.05), ease: "power2.inOut"}, tMove);
@@ -831,12 +1254,84 @@ def index_html():
 """
 
 
+def sfx_cues():
+    """Efectos sutiles en los momentos clave, en los mismos tiempos que la animación."""
+    c = []
+
+    def add(name, t, vol, dur=None):
+        c.append({"sfx": name, "t": round(max(0.0, t), 3), "vol": vol, **({"dur": round(dur, 3)} if dur else {})})
+
+    add("impact-bass-1", 0.0, 0.45)
+    add("whoosh-short", 0.05, 0.3)
+    add("error", P("diamantes") + 0.1, 0.22)
+    add("whoosh", P("esto"), 0.35)
+    for t in (P("tres") - 0.05, P("pasos"), P("pasos") + 0.22):
+        add("pop", t, 0.3)
+    add("impact-bass-2", P("samuel"), 0.45)
+    add("sparkle", P("store"), 0.22)
+    add("whoosh", P("paso", 1), 0.35)
+    add("pop", P("uno"), 0.28)
+    add("pop", P("elige"), 0.22)
+    add("whoosh-short", P("entra", 1) - 0.15, 0.25)
+    add("click", P("videojuegos"), 0.45)
+    add("click", P("streaming", 1), 0.45)
+    for w in ("free", "pubg", "netflix", "spotify"):
+        add("pop", P(w), 0.26)
+    add("click", P("escribe"), 0.45)
+    add("typing", P("escribe") + 0.08, 0.3, P("jugador") + 0.3 - P("escribe"))
+    add("ping", P("bien"), 0.22)
+    add("click", P("agregalo") + 0.12, 0.45)
+    add("chime", P("carrito"), 0.28)
+    add("whoosh-short", min(P("carrito") + 0.3, P("paso", 2) - 0.42), 0.2)
+    add("whoosh", P("paso", 2), 0.35)
+    add("pop", P("dos"), 0.28)
+    add("pop", P("paga"), 0.22)
+    add("whoosh-short", P("deposita") - 0.15, 0.25)
+    add("ping", P("monto"), 0.22)
+    add("pop", P("exacto"), 0.3)
+    add("whoosh-short", P("foto"), 0.22)
+    add("click-soft", P("comprobante"), 0.35)
+    add("chime", P("registrado"), 0.32)
+    add("whoosh-short", min(P("registrado") + 0.25, P("paso", 3) - 0.42), 0.2)
+    add("whoosh", P("paso", 3), 0.35)
+    add("pop", P("tres", 2), 0.28)
+    add("pop", P("recibe"), 0.22)
+    add("notification", P("verificamos"), 0.28)
+    add("sparkle", P("hacemos"), 0.22)
+    add("notification", P("recarga"), 0.28)
+    add("whoosh-short", P("si"), 0.2)
+    add("pop", P("aparecen"), 0.22)
+    for w in ("correo", "contrasena", "perfil", "pin"):
+        add("pop", P(w), 0.2)
+    add("click", P("pin") + 0.2, 0.45)
+    add("whoosh-cinematic", P("quieres"), 0.3)
+    add("whoosh", P("precios"), 0.35)
+    add("click", P("entra", 2), 0.45)
+    add("typing", P("samuelstore"), 0.28, P("online") + 0.3 - P("samuelstore"))
+    add("impact-bass-1", P("online") + 0.12, 0.55)
+    add("sparkle", P("online") + 0.2, 0.25)
+    add("whoosh-short", P("escribenos") - 0.3, 0.25)
+    add("typing", P("escribenos") + 0.05, 0.28, P("whatsapp") - P("escribenos"))
+    add("notification", P("whatsapp"), 0.32)
+    add("pop", P("whatsapp") + 0.25, 0.25)
+    add("whoosh-cinematic", P("compra"), 0.3)
+    add("impact-bass-2", P("samuel", 2), 0.5)
+    add("sparkle", P("store", 2), 0.22)
+    add("pop", P("store", 2) + 0.15, 0.22)
+    add("pop", P("store", 2) + 0.35, 0.22)
+    add("whoosh-short", P("envíaselo"), 0.25)
+    add("chime", P("amigo") + 0.22, 0.3)
+    add("sparkle", P("recargar"), 0.22)
+    return c
+
+
 def main():
     (ROOT / "compositions").mkdir(exist_ok=True)
     (ROOT / "compositions/mundo.html").write_text(mundo_composition(), encoding="utf-8")
     subs, groups = subtitulos_composition()
     (ROOT / "compositions/subtitulos.html").write_text(subs, encoding="utf-8")
     (ROOT / "index.html").write_text(index_html(), encoding="utf-8")
+    (ROOT / "sonidos.json").write_text(json.dumps({"duracion": DUR, "efectos": sfx_cues()}, indent=1), encoding="utf-8")
     (ROOT / "palabras.json").write_text(json.dumps(WORDS, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Duración: {DUR}s · {len(WORDS)} palabras · {len(groups)} grupos de subtítulos"
           f"{' · SIN subtítulos' if SIN_SUBS else ''}")

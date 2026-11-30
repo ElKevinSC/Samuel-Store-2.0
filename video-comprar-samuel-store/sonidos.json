@@ -1,0 +1,338 @@
+{
+ "duracion": 38.501,
+ "efectos": [
+  {
+   "sfx": "impact-bass-1",
+   "t": 0.0,
+   "vol": 0.45
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 0.05,
+   "vol": 0.3
+  },
+  {
+   "sfx": "error",
+   "t": 0.81,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh",
+   "t": 2.2,
+   "vol": 0.35
+  },
+  {
+   "sfx": "pop",
+   "t": 3.14,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 3.46,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 3.68,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 4.38,
+   "vol": 0.45
+  },
+  {
+   "sfx": "sparkle",
+   "t": 4.73,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh",
+   "t": 5.26,
+   "vol": 0.35
+  },
+  {
+   "sfx": "pop",
+   "t": 5.57,
+   "vol": 0.28
+  },
+  {
+   "sfx": "pop",
+   "t": 5.95,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 6.37,
+   "vol": 0.25
+  },
+  {
+   "sfx": "click",
+   "t": 6.93,
+   "vol": 0.45
+  },
+  {
+   "sfx": "click",
+   "t": 7.84,
+   "vol": 0.45
+  },
+  {
+   "sfx": "pop",
+   "t": 8.51,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 8.86,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 9.16,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 9.7,
+   "vol": 0.26
+  },
+  {
+   "sfx": "click",
+   "t": 10.7,
+   "vol": 0.45
+  },
+  {
+   "sfx": "typing",
+   "t": 10.78,
+   "vol": 0.3,
+   "dur": 1.04
+  },
+  {
+   "sfx": "ping",
+   "t": 10.78,
+   "vol": 0.22
+  },
+  {
+   "sfx": "click",
+   "t": 12.09,
+   "vol": 0.45
+  },
+  {
+   "sfx": "chime",
+   "t": 12.66,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 12.96,
+   "vol": 0.2
+  },
+  {
+   "sfx": "whoosh",
+   "t": 13.38,
+   "vol": 0.35
+  },
+  {
+   "sfx": "pop",
+   "t": 13.72,
+   "vol": 0.28
+  },
+  {
+   "sfx": "pop",
+   "t": 13.97,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 14.22,
+   "vol": 0.25
+  },
+  {
+   "sfx": "ping",
+   "t": 15.04,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 15.42,
+   "vol": 0.3
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 16.42,
+   "vol": 0.22
+  },
+  {
+   "sfx": "click-soft",
+   "t": 16.94,
+   "vol": 0.35
+  },
+  {
+   "sfx": "chime",
+   "t": 18.8,
+   "vol": 0.32
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 19.05,
+   "vol": 0.2
+  },
+  {
+   "sfx": "whoosh",
+   "t": 19.58,
+   "vol": 0.35
+  },
+  {
+   "sfx": "pop",
+   "t": 20.03,
+   "vol": 0.28
+  },
+  {
+   "sfx": "pop",
+   "t": 20.19,
+   "vol": 0.22
+  },
+  {
+   "sfx": "notification",
+   "t": 20.73,
+   "vol": 0.28
+  },
+  {
+   "sfx": "sparkle",
+   "t": 21.96,
+   "vol": 0.22
+  },
+  {
+   "sfx": "notification",
+   "t": 22.59,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 23.35,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 24.64,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 26.73,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 26.92,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 27.71,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 28.17,
+   "vol": 0.2
+  },
+  {
+   "sfx": "click",
+   "t": 28.37,
+   "vol": 0.45
+  },
+  {
+   "sfx": "whoosh-cinematic",
+   "t": 28.547,
+   "vol": 0.3
+  },
+  {
+   "sfx": "whoosh",
+   "t": 29.9,
+   "vol": 0.35
+  },
+  {
+   "sfx": "click",
+   "t": 30.72,
+   "vol": 0.45
+  },
+  {
+   "sfx": "typing",
+   "t": 30.89,
+   "vol": 0.28,
+   "dur": 1.357
+  },
+  {
+   "sfx": "impact-bass-1",
+   "t": 32.067,
+   "vol": 0.55
+  },
+  {
+   "sfx": "sparkle",
+   "t": 32.147,
+   "vol": 0.25
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 32.85,
+   "vol": 0.25
+  },
+  {
+   "sfx": "typing",
+   "t": 33.2,
+   "vol": 0.28,
+   "dur": 0.66
+  },
+  {
+   "sfx": "notification",
+   "t": 33.81,
+   "vol": 0.32
+  },
+  {
+   "sfx": "pop",
+   "t": 34.06,
+   "vol": 0.25
+  },
+  {
+   "sfx": "whoosh-cinematic",
+   "t": 34.44,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 35.1,
+   "vol": 0.5
+  },
+  {
+   "sfx": "sparkle",
+   "t": 35.55,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 35.7,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 35.9,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 35.99,
+   "vol": 0.25
+  },
+  {
+   "sfx": "chime",
+   "t": 37.12,
+   "vol": 0.3
+  },
+  {
+   "sfx": "sparkle",
+   "t": 37.86,
+   "vol": 0.22
+  }
+ ]
+}

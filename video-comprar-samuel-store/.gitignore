@@ -1,1 +1,4 @@
 .hyperframes/
+renders/work-*/
+renders/.*
+mezcla-previa.wav
