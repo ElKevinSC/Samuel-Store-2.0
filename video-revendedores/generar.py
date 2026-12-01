@@ -256,8 +256,8 @@ NODES = {1: (540, 1980), 2: (2060, 1980), 3: (540, 4500), 4: (2060, 4500)}
 S = {1: (70, 2650, 940, 760), 2: (1590, 2650, 940, 1180), 3: (70, 5170, 940, 800), 4: (1590, 5170, 940, 960)}
 FIN_Y = 6800
 FIN_CX = 1300
-FIN_PLAYER = (950, 8000)
-FIN_MASC = (1650, 8000)
+FIN_PLAYER = (950, 8060)
+FIN_MASC = (1650, 8060)
 
 
 def cam(cx, cy, s):
@@ -378,7 +378,7 @@ def final_stage():
 <div id="fin-addr" class="faddr" style="left:{cx - 470}px;top:{FIN_Y}px">{icon('globe', 60, '#0071CE', 2.4)}<span id="fin-url" class="url"></span><span id="fin-caret" class="caret"></span></div>
 <div id="fin-wa" class="fwa" style="left:{cx - 470}px;top:{FIN_Y + 170}px">{icon('message-circle', 60, '#fff', 2.4)}<span>WhatsApp +502 3782 0004</span></div>
 <img id="fin-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:{cx - 300}px;top:{FIN_Y + 330}px;width:600px;height:430px"/>
-<div id="fin-badge" class="rbadge" style="left:{cx - 260}px;top:{FIN_Y + 740}px;width:520px;height:110px">{icon('crown', 60, GOLD_DK, 2.6)}<span>REVENDEDOR</span></div>"""
+<div id="fin-badge" class="rbadge" style="left:{cx - 260}px;top:{FIN_Y + 790}px;width:520px;height:110px">{icon('crown', 60, GOLD_DK, 2.6)}<span>REVENDEDOR</span></div>"""
 
 
 def hi_segments():
@@ -542,7 +542,7 @@ def build_world_timeline():
         tl.to(f"#s2-{k}", t_nec + 0.12 * i, 0.2, "power1.out", borderColor="#15803d")
     pop("#s2-r18", P("dieciocho"))
     pop("#s2-r200", P("doscientos"))
-    tl.fromto("#s2-toast", E("mes", 2) - 0.1, 0.45, {"y": 60, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    tl.fromto("#s2-toast", P("doscientos") + 0.6, 0.45, {"y": 60, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
 
     # --- 3 · Precios exclusivos en el catálogo
     node(3, P("tres"), "s2-n3", P("cuando", 1))
@@ -566,7 +566,7 @@ def build_world_timeline():
     t_c2 = P("cuando", 2)
     t_ves = P("ves")
     tl.fromto("#s4-bar", t_c2, t_ves - t_c2, {"scaleX": 0}, {"scaleX": 1}, "power2.in")
-    a(f'roll("#s4-pct", 72, "000", "100", {t_c2:.3f}, {t_ves - t_c2:.3f});')
+    a(f'roll("#s4-pct", 72, "000", "100", {t_c2:.3f}, {t_ves - t_c2:.3f}, "power2.in");')
     tl.to("#s4-bar", t_ves, 0.25, "power2.out", backgroundColor=GOLD)
     tl.to("#s4", t_ves, 0.08, "power2.out", scale=1.05)
     tl.to("#s4", t_ves + 0.08, 0.5, "elastic.out(1,0.45)", scale=1)
@@ -578,7 +578,7 @@ def build_world_timeline():
     t_sa = P("samuelstore")
     tl.to("#world", t_en, min(0.7, t_sa - 0.1 - t_en), "power2.inOut", **cam(1300, 4200, 0.13))
     draw("s4-fin", t_en, 0.6)
-    tl.to("#world", t_sa - 0.05, 0.6, "power3.inOut", **cam(FIN_CX, FIN_Y + 600, 0.86))
+    tl.to("#world", t_sa - 0.05, 0.6, "power3.inOut", **cam(FIN_CX, FIN_Y + 630, 0.84))
     a(f'travelBlur({t_sa - 0.05:.3f}, 0.6);')
     tl.fromto("#fin-addr", t_sa + 0.2, 0.4, {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
     a(f'blinkCaret("#fin-caret", {t_sa + 0.25:.3f}, {E("online") + 0.6:.3f});')
@@ -812,9 +812,9 @@ WORLD_JS_HELPERS = r"""
       const n = text.length;
       for (let i = 1; i <= n; i++) tl.set(sel, {textContent: text.slice(0, i)}, t0 + ((t1 - t0) * (i - 1)) / n);
     }
-    function roll(id, size, from, to, t, dur) {
+    function roll(id, size, from, to, t, dur, ease) {
       for (let i = 0; i < to.length; i++) {
-        tl.fromTo(id + "-" + i, {y: -size * +from[i]}, {y: -size * (+to[i] + (i < to.length - 1 ? 10 * 0 : 0)), duration: dur + i * 0.12, ease: "power3.out", immediateRender: t < 0.01}, t);
+        tl.fromTo(id + "-" + i, {y: -size * +from[i]}, {y: -size * (+to[i] + (i < to.length - 1 ? 10 * 0 : 0)), duration: ease ? dur : dur + i * 0.12, ease: ease || "power3.out", immediateRender: t < 0.01}, t);
       }
     }
     function celebrate(p, t, baseY) {
