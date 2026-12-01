@@ -352,7 +352,7 @@ def d2_sin():
     <div id="d2s-seen" class="seen">Visto por todos</div>
   </div>
 </div>
-<div id="d2s-chip" class="bigchip red">{icon('circle-x', 58, '#fff', 2.6)}<span>Sin respuesta</span></div>"""
+<div id="d2s-big" class="bigchip red">{icon('circle-x', 58, '#fff', 2.6)}<span>Sin respuesta</span></div>"""
 
 
 def d2_con():
@@ -367,7 +367,7 @@ def d3_sin():
   <div id="d3s-hg" class="hg">{icon('hourglass', 230, '#94a3b8', 1.8)}</div>
   <div class="q">¿En qué va mi pedido?</div>
   <div class="ind"><div id="d3s-ind" class="ind-bar"></div></div>
-  <div id="d3s-chip" class="bigchip gray">{icon('circle-help', 58, '#fff', 2.6)}<span>Sin noticias</span></div>
+  <div id="d3s-big" class="bigchip gray">{icon('circle-help', 58, '#fff', 2.6)}<span>Sin noticias</span></div>
 </div>"""
 
 
@@ -386,14 +386,14 @@ def d4_sin():
   <div id="d4s-calh" class="calh">Vence hoy</div>
   <div class="calb"><span class="calnum">30</span><svg id="d4s-x" class="calx" viewBox="0 0 400 300"><path id="d4s-x1" d="M60 40 L340 260" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="d4s-x2" d="M340 40 L60 260" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg></div>
 </div>
-<div id="d4s-chip" class="bigchip red">{icon('calendar-x', 58, '#fff', 2.6)}<span>Cuenta vencida</span></div>"""
+<div id="d4s-big" class="bigchip red">{icon('calendar-x', 58, '#fff', 2.6)}<span>Cuenta vencida</span></div>"""
 
 
 def d4_con():
     return f"""
 <div class="win-head"><div class="tile">{icon('tv', 58, '#fff', 2.4)}</div><span id="d4c-title" class="win-title">Mis suscripciones</span></div>
 <div class="subrow"><span class="dot"></span><span>Netflix · 1 perfil</span></div>
-<div id="d4c-count" class="countbox">{icon('calendar-check', 70, '#15803d', 2.2)}<span>Vence en</span>{roller('d4c-n', 1, 120, '#15803d')}<span>días</span></div>
+<div id="d4c-count" class="countbox">{icon('calendar-check', 70, '#15803d', 2.2)}<span>Vence en</span>{roller('d4c-n', 1, 120, '#15803d')}<span id="d4c-dias">días</span></div>
 <div id="d4c-btn" class="renew"><div id="d4c-fill" class="renew-fill"></div><span class="renew-in">{icon('refresh-cw', 56, '#fff', 2.6)}<span>Renovar</span></span></div>"""
 
 
@@ -562,7 +562,7 @@ def build_world_timeline():
     a(f'typeText("#d2s-out-t", "¿Alguien vende Netflix?", {P("preguntas") + 0.05:.3f}, {E("netflix", 1) - 0.05:.3f});')
     tl.fromto("#d2s-avs", P("todos"), 0.35, {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
     tl.fromto("#d2s-seen", P("quien"), 0.3, {"opacity": 0}, {"opacity": 1}, "power1.out")
-    tl.fromto("#d2s-chip", E("netflix", 1) - 0.1, 0.4, {"scale": 0, "opacity": 0, "rotation": -10}, {"scale": 1, "opacity": 1, "rotation": -3}, "back.out(2.4)")
+    tl.fromto("#d2s-big", E("netflix", 1) - 0.1, 0.4, {"scale": 0, "opacity": 0, "rotation": -10}, {"scale": 1, "opacity": 1, "rotation": -3}, "back.out(2.4)")
     t_c2 = P("con", 2)
     cross(2, t_c2)
     grow("#d2c", t_c2)
@@ -574,9 +574,9 @@ def build_world_timeline():
     grow("#d3s", P("sin", 3))
     tl.fromto("#d3s-hg", P("sin", 3), P("pedido") - P("sin", 3) + 1.2, {"rotation": 0}, {"rotation": 540}, "power1.inOut")
     tl.fromto("#d3s-ind", P("sabes"), 1.4, {"x": -400}, {"x": 900}, "power1.inOut")
-    tl.fromto("#d3s-chip", P("pedido"), 0.4, {"scale": 0, "opacity": 0, "backgroundColor": "#475569"},
+    tl.fromto("#d3s-big", P("pedido"), 0.4, {"scale": 0, "opacity": 0, "backgroundColor": "#475569"},
               {"scale": 1, "opacity": 1, "backgroundColor": "#475569"}, "back.out(2.4)")
-    tl.to("#d3s-chip", P("pedido") + 0.4, 0.3, "power1.out", backgroundColor="#b91c1c")
+    tl.to("#d3s-big", P("pedido") + 0.4, 0.3, "power1.out", backgroundColor="#b91c1c")
     t_c3 = P("con", 3)
     cross(3, t_c3)
     grow("#d3c", t_c3)
@@ -592,7 +592,7 @@ def build_world_timeline():
     tl.fromto("#d4s-calh", P("vence"), 0.35, {"backgroundColor": "#475569"}, {"backgroundColor": "#b91c1c"}, "power1.out")
     tl.fromto("#d4s-x1", P("enteras") - 0.25, 0.22, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.in")
     tl.fromto("#d4s-x2", P("enteras") - 0.03, 0.22, {"strokeDashoffset": 1}, {"strokeDashoffset": 0}, "power2.in")
-    tl.fromto("#d4s-chip", P("enteras") + 0.15, 0.4, {"scale": 0, "opacity": 0, "rotation": -10}, {"scale": 1, "opacity": 1, "rotation": -3}, "back.out(2.4)")
+    tl.fromto("#d4s-big", P("enteras") + 0.15, 0.4, {"scale": 0, "opacity": 0, "rotation": -10}, {"scale": 1, "opacity": 1, "rotation": -3}, "back.out(2.4)")
     a(f'shake("#d4s", {P("enteras") + 0.15:.3f}, 0.4, 12);')
     t_c4 = P("con", 4)
     cross(4, t_c4)
@@ -612,6 +612,7 @@ def build_world_timeline():
     a(f'roll("#d4c-n", 120, "0", "5", {P("cinco") - 0.3:.3f}, 0.3);')
     tl.add(f'tl.fromTo("#d4c-n-0", {{y: -600}}, {{y: -120, duration: {max(0.3, P("antes") - P("un")):.3f}, ease: "power2.inOut", immediateRender: false}}, {P("un"):.3f});')
     tl.to("#cursor", P("antes"), 0.2, "power1.in", opacity=0)
+    tl.set("#d4c-dias", P("antes") + 0.05, textContent="día")
 
     # --- FINAL: se aleja al mundo entero, todo lo SIN se vuelve CON, y entra al escenario final
     t_en = P("entra") - 0.25
