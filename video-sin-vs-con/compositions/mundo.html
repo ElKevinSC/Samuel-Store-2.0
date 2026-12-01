@@ -1,0 +1,688 @@
+<template>
+  <style>
+
+#mundo { position:absolute; inset:0; overflow:hidden; background:#05070c; font-family:Inter, sans-serif; }
+#mundo * { box-sizing:border-box; }
+.grid { position:absolute; left:-1600px; top:-1600px; width:5000px; height:6000px;
+  background-image:linear-gradient(rgba(255,255,255,.045) 2px, transparent 2px),
+                   linear-gradient(90deg, rgba(255,255,255,.045) 2px, transparent 2px);
+  background-size:90px 90px; }
+.glow { position:absolute; left:-200px; right:-200px; bottom:-520px; height:1100px; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, rgba(0,163,255,.42), rgba(0,163,255,.10) 45%, transparent 70%); }
+.topfade { position:absolute; left:0; right:0; top:0; height:470px; pointer-events:none;
+  background:linear-gradient(180deg, #05070c 0%, rgba(5,7,12,.92) 62%, rgba(5,7,12,0) 100%); }
+.world { position:absolute; left:0; top:0; transform-origin:0 0; }
+.paths { position:absolute; left:0; top:0; overflow:visible; }
+.float-gem { position:absolute; opacity:.16; }
+.actor { position:absolute; width:300px; height:500px; transform-origin:150px 500px; }
+.rig { overflow:visible; filter:drop-shadow(0 0 22px rgba(0,163,255,.45)); }
+.zone { position:absolute; border-radius:70px; opacity:0; }
+.zsin { background:rgba(239,68,68,.06); border:6px solid rgba(239,68,68,.35); }
+.zcon { background:rgba(34,197,94,.06); border:6px solid rgba(34,197,94,.40); }
+.ztitle { position:absolute; width:800px; text-align:center; font-weight:900; font-size:230px; line-height:1; letter-spacing:.04em; opacity:0; }
+.tsin { color:#EF4444; } .tcon { color:#22C55E; }
+.device { position:absolute; border-radius:64px; background:#0b0e14; border:16px solid #1e293b;
+  box-shadow:0 0 0 4px #334155, 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(239,68,68,.25); overflow:hidden; }
+.screen { position:absolute; inset:0; padding:34px 24px; background:linear-gradient(180deg,#1a0f14,#0b0e14); }
+.phead { display:flex; align-items:center; gap:14px; font-weight:900; font-size:48px; color:#fff; }
+.pbadge { margin-left:auto; background:#EF4444; border-radius:36px; padding:4px 16px; display:flex; color:#fff; }
+.hnotifs { margin-top:30px; display:flex; flex-direction:column; gap:20px; }
+.hnotif { height:130px; border-radius:30px; background:#7f1d1d; border:4px solid #EF4444; display:flex; align-items:center; gap:16px;
+  padding:0 22px; font-weight:900; font-size:46px; color:#fff; opacity:0; white-space:nowrap; }
+.panel { position:absolute; border-radius:46px; padding:30px 36px; opacity:0;
+  box-shadow:0 40px 120px rgba(0,0,0,.55); }
+.panel.sin { background:#fff5f5; border:10px solid #EF4444; }
+.panel.con { background:#ffffff; border:10px solid #22C55E; }
+.pchip { display:inline-flex; align-items:center; gap:12px; height:92px; padding:0 30px; border-radius:999px;
+  font-weight:900; font-size:50px; color:#fff; }
+.pchip.sin { background:#b91c1c; } .pchip.con { background:#15803d; }
+.pbody { margin-top:30px; }
+.win-head { display:flex; align-items:center; gap:18px; height:96px; }
+.win-logo { height:70px; width:auto; filter:brightness(.9); }
+.win-title { font-weight:900; font-size:56px; color:#0b0e14; }
+.tile { width:96px; height:96px; border-radius:28px; background:#0071CE; display:flex; align-items:center; justify-content:center; }
+.tabstrip { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; }
+.btab { height:76px; border-radius:18px 18px 8px 8px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; opacity:0; }
+.loadrow { margin-top:30px; height:100px; display:flex; align-items:center; gap:18px; font-weight:900; font-size:52px; color:#475569; }
+.results { margin-top:20px; display:flex; flex-direction:column; gap:18px; }
+.res { height:120px; border-radius:28px; background:#fee2e2; display:flex; align-items:center; gap:18px; padding:0 28px;
+  font-weight:900; font-size:52px; color:#7f1d1d; opacity:0; }
+.tabpill { margin-top:22px; height:104px; width:470px; border-radius:52px; background:#0071CE; display:flex; align-items:center;
+  justify-content:center; gap:16px; font-weight:900; font-size:52px; color:#fff; opacity:0; }
+.grid2 { margin-top:30px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.grid2.st { margin-top:24px; }
+.pcard { height:150px; border-radius:28px; display:flex; align-items:center; padding:0 26px; color:#fff; font-weight:900;
+  font-size:50px; white-space:nowrap; opacity:0; box-shadow:0 10px 24px rgba(0,0,0,.18); }
+.grid2.st .pcard { height:132px; }
+.pcard.wide { grid-column:span 2; }
+.gchat { border-radius:30px; overflow:hidden; background:#e9efe9; }
+.ghead { height:110px; background:#334155; display:flex; align-items:center; gap:18px; padding:0 30px; font-weight:900; font-size:52px; color:#fff; }
+.gbody { padding:30px; display:flex; flex-direction:column; gap:22px; min-height:330px; }
+.bub { max-width:760px; padding:22px 30px; border-radius:30px; font-weight:800; font-size:52px; color:#0b0e14; opacity:0; min-height:110px; }
+.out { align-self:flex-end; background:#d4f8c8; border-bottom-right-radius:8px; }
+.avs { display:flex; gap:14px; opacity:0; }
+.avs i { width:84px; height:84px; border-radius:50%; background:#64748b; color:#fff; font-style:normal; font-weight:900; font-size:52px;
+  display:flex; align-items:center; justify-content:center; }
+.seen { align-self:flex-end; font-weight:800; font-size:46px; color:#64748b; opacity:0; }
+.bigchip { margin-top:30px; display:inline-flex; align-items:center; gap:16px; padding:22px 36px; border-radius:999px; font-weight:900;
+  font-size:58px; color:#fff; opacity:0; }
+.bigchip.red { background:#b91c1c; } .bigchip.gray { background:#475569; }
+.center-col { display:flex; flex-direction:column; align-items:center; gap:26px; }
+.hg { width:240px; height:240px; display:flex; align-items:center; justify-content:center; }
+.q { font-weight:900; font-size:60px; color:#0b0e14; text-align:center; }
+.ind { width:100%; height:34px; border-radius:17px; background:#e2e8f0; overflow:hidden; }
+.ind-bar { width:300px; height:100%; border-radius:17px; background:#94a3b8; }
+.ocard { margin-top:30px; border-radius:30px; border:5px solid #e2e8f0; padding:28px 30px; display:flex; flex-direction:column; gap:26px; }
+.oname { font-weight:900; font-size:54px; color:#0b0e14; }
+.step { display:flex; align-items:center; gap:22px; font-weight:900; font-size:54px; color:#0b0e14; opacity:0; }
+.sdot { width:96px; height:96px; border-radius:50%; background:#cbd5e1; display:flex; align-items:center; justify-content:center; }
+.cal { border-radius:34px; overflow:hidden; border:6px solid #e2e8f0; background:#fff; }
+.calh { height:120px; background:#475569; color:#fff; font-weight:900; font-size:60px; display:flex; align-items:center; justify-content:center; }
+.calb { position:relative; height:330px; display:flex; align-items:center; justify-content:center; }
+.calnum { font-weight:900; font-size:240px; color:#0b0e14; line-height:1; }
+.calx { position:absolute; left:50%; top:50%; width:400px; height:300px; margin:-150px 0 0 -200px; overflow:visible; }
+.calx path { stroke:#EF4444; stroke-width:34; stroke-linecap:butt; fill:none; }
+.subrow { margin-top:18px; height:80px; display:flex; align-items:center; gap:16px; font-weight:800; font-size:52px; color:#0b0e14; }
+.dot { width:24px; height:24px; border-radius:50%; background:#e50914; }
+.countbox { margin-top:24px; height:200px; border-radius:30px; background:#dcfce7; display:flex; align-items:center; gap:20px; padding:0 30px;
+  font-weight:900; font-size:56px; color:#14532d; opacity:0; }
+.roller { display:inline-flex; overflow:hidden; font-weight:900; font-variant-numeric:tabular-nums; line-height:1; }
+.rcol { display:flex; flex-direction:column; text-align:center; }
+.renew { position:relative; margin-top:30px; height:130px; border-radius:34px; background:#64748b; overflow:hidden; }
+.renew-fill { position:absolute; inset:0; background:#15803d; transform-origin:0 50%; }
+.renew-in { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:18px; font-weight:900; font-size:60px; color:#fff; }
+.ring { position:absolute; width:1400px; height:1400px; border-radius:50%; border:46px solid #22C55E; opacity:0; }
+.faddr { position:absolute; width:940px; height:130px; border-radius:65px; background:#eef2f7; display:flex; align-items:center; gap:18px;
+  padding:0 36px; opacity:0; box-shadow:0 20px 60px rgba(0,0,0,.45); }
+.url { font-weight:900; font-size:60px; color:#0b0e14; white-space:nowrap; }
+.caret { width:6px; height:64px; background:#00A3FF; margin-left:6px; opacity:0; }
+.fwa { position:absolute; width:940px; height:120px; border-radius:60px; background:#0e7a43; display:flex; align-items:center; justify-content:center;
+  gap:18px; font-weight:900; font-size:56px; color:#fff; opacity:0; }
+.fin-logo { position:absolute; opacity:0; }
+.fsave { position:absolute; width:150px; height:150px; border-radius:50%; background:#0071CE; display:flex; align-items:center;
+  justify-content:center; opacity:0; box-shadow:0 0 40px rgba(0,163,255,.6); }
+.cursor { position:absolute; width:96px; height:96px; z-index:50; }
+.cursor-svg { position:absolute; left:0; top:0; fill:#fff; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
+.cursor-ring { position:absolute; left:-40px; top:-40px; width:100px; height:100px; border-radius:50%; border:8px solid #00A3FF; opacity:0; }
+
+  </style>
+  <div id="mundo" data-composition-id="mundo" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+
+<div id="grid" class="grid"></div>
+<div id="world" class="world" style="width:2400px;height:9200px">
+  
+<div id="zone-sin" class="zone zsin" style="left:20px;top:180px;width:1040px;height:7320px"></div>
+<div id="zone-con" class="zone zcon" style="left:1320px;top:180px;width:1040px;height:7320px"></div>
+<div id="t-sin" class="ztitle tsin" style="left:140px;top:200px">SIN</div>
+<div id="t-con" class="ztitle tcon" style="left:1440px;top:200px">CON</div>
+  <div id="gem0" class="float-gem" style="left:260px;top:420px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem1" class="float-gem" style="left:1180px;top:1500px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem2" class="float-gem" style="left:2200px;top:600px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem3" class="float-gem" style="left:900px;top:3100px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem4" class="float-gem" style="left:2000px;top:3300px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem5" class="float-gem" style="left:300px;top:4600px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem6" class="float-gem" style="left:1200px;top:5000px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem7" class="float-gem" style="left:2250px;top:6100px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem8" class="float-gem" style="left:150px;top:6900px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem9" class="float-gem" style="left:1100px;top:7400px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem10" class="float-gem" style="left:2100px;top:8200px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div><div id="gem11" class="float-gem" style="left:300px;top:8400px"><svg  width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z" />
+  <path d="M11 3 8 9l4 13 4-13-3-6" />
+  <path d="M2 9h20" /></svg></div>
+  <svg class="paths" width="2400" height="9200" viewBox="0 0 2400 9200">
+    <path id="hi-hook-con" d="M1000 990.0 L1620 990.0" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-h-d1" d="M700.0 1420 L700.0 1580 L540 1580 L540 1700" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d1" d="M1010.0 2200.0 L1370.0 2200.0" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d1-n" d="M1840 2700 L1840 2950.0 L540 2950.0 L540 3200" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d2" d="M1010.0 3700.0 L1370.0 3700.0" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d2-n" d="M1840 4200 L1840 4450.0 L540 4450.0 L540 4700" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d3" d="M1010.0 5200.0 L1370.0 5200.0" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d3-n" d="M1840 5700 L1840 5950.0 L540 5950.0 L540 6200" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d4" d="M1010.0 6700.0 L1370.0 6700.0" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-d4-n" d="M1840 7200 L1840 7460.0 L1190 7460.0 L1190 7720" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+  </svg>
+  
+<div id="hk-phone" class="device" style="left:400px;top:560px;width:600px;height:860px">
+  <div class="screen">
+    <div class="phead"><svg  width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fca5a5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+  <path d="M4 2C2.8 3.7 2 5.7 2 8" />
+  <path d="M22 8c0-2.3-.8-4.3-2-6" /></svg><span>Notificaciones</span><b id="hk-badge" class="pbadge"><span class="roller" id="hk-cnt" data-layout-ignore style="height:60px;font-size:54px;color:inherit"><span class="rcol" id="hk-cnt-0"><span style="height:60px;line-height:60px">0</span><span style="height:60px;line-height:60px">1</span><span style="height:60px;line-height:60px">2</span><span style="height:60px;line-height:60px">3</span><span style="height:60px;line-height:60px">4</span><span style="height:60px;line-height:60px">5</span><span style="height:60px;line-height:60px">6</span><span style="height:60px;line-height:60px">7</span><span style="height:60px;line-height:60px">8</span><span style="height:60px;line-height:60px">9</span></span><span class="rcol" id="hk-cnt-1"><span style="height:60px;line-height:60px">0</span><span style="height:60px;line-height:60px">1</span><span style="height:60px;line-height:60px">2</span><span style="height:60px;line-height:60px">3</span><span style="height:60px;line-height:60px">4</span><span style="height:60px;line-height:60px">5</span><span style="height:60px;line-height:60px">6</span><span style="height:60px;line-height:60px">7</span><span style="height:60px;line-height:60px">8</span><span style="height:60px;line-height:60px">9</span></span></span></b></div>
+    <div class="hnotifs"><div id="hk-n0" class="hnotif"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>¿Dónde recargo?</span></div><div id="hk-n1" class="hnotif"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>Sin respuesta</span></div><div id="hk-n2" class="hnotif"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>Link caído</span></div><div id="hk-n3" class="hnotif"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>Error al pagar</span></div></div>
+  </div>
+</div>
+  
+<div id="d1s" class="panel sin" style="left:70.0px;top:1700px;width:940px;height:1000px">
+  <div id="d1s-chip" class="pchip sin"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg><span id="d1s-chip-t">SIN Samuel Store</span></div>
+  <div class="pbody">
+<div class="tabstrip"><div id="d1s-tab0" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab1" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab2" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab3" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab4" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab5" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab6" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab7" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab8" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab9" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab10" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div><div id="d1s-tab11" class="btab"><svg  width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></svg></div></div>
+<div id="d1s-load" class="loadrow"><svg id="d1s-spin" width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></svg><span>Buscando…</span></div>
+<div class="results"><div id="d1s-r0" class="res"><svg  width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>No disponible</span></div><div id="d1s-r1" class="res"><svg  width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>No disponible</span></div><div id="d1s-r2" class="res"><svg  width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>No disponible</span></div></div></div>
+</div>
+  
+<div id="d1c" class="panel con" style="left:1370.0px;top:1700px;width:940px;height:1000px">
+  <div id="d1c-chip" class="pchip con"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span id="d1c-chip-t">CON Samuel Store</span></div>
+  <div class="pbody">
+<div class="win-head"><img src="assets/logo-s.png" class="win-logo" alt=""/><span class="win-title">Samuel Store</span></div>
+<div id="d1c-tab" class="tabpill"><svg  width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></svg><span>Videojuegos</span></div>
+<div class="grid2"><div id="d1c-rb" class="pcard" style="background:linear-gradient(135deg,#3f3f46,#111114)"><span>Roblox</span></div><div id="d1c-ff" class="pcard" style="background:linear-gradient(135deg,#ea580c,#9d174d)"><span>Free Fire</span></div><div id="d1c-bs" class="pcard" style="background:linear-gradient(135deg,#7e22ce,#3b0a63)"><span>Brawl Stars</span></div><div id="d1c-mas" class="pcard" style="background:linear-gradient(135deg,#0071CE,#003f73)"><span>+ muchos más</span></div></div></div>
+</div>
+  
+<div id="d2s" class="panel sin" style="left:70.0px;top:3200px;width:940px;height:1000px">
+  <div id="d2s-chip" class="pchip sin"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg><span id="d2s-chip-t">SIN Samuel Store</span></div>
+  <div class="pbody">
+<div class="gchat">
+  <div class="ghead"><svg  width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span>Grupo · Amigos</span></div>
+  <div class="gbody">
+    <div id="d2s-out" class="bub out"><span id="d2s-out-t"></span></div>
+    <div id="d2s-avs" class="avs"><i>?</i><i>?</i><i>?</i></div>
+    <div id="d2s-seen" class="seen">Visto por todos</div>
+  </div>
+</div>
+<div id="d2s-chip" class="bigchip red"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>Sin respuesta</span></div></div>
+</div>
+  
+<div id="d2c" class="panel con" style="left:1370.0px;top:3200px;width:940px;height:1000px">
+  <div id="d2c-chip" class="pchip con"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span id="d2c-chip-t">CON Samuel Store</span></div>
+  <div class="pbody">
+<div class="win-head"><div class="tile"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
+  <polyline points="17 2 12 7 7 2" /></svg></div><span class="win-title">Streaming</span></div>
+<div class="grid2 st"><div id="d2c-nf" class="pcard" style="background:linear-gradient(135deg,#dc2626,#5b0408)"><span>Netflix</span></div><div id="d2c-sp" class="pcard" style="background:linear-gradient(135deg,#15803d,#064e1f)"><span>Spotify</span></div><div id="d2c-dp" class="pcard" style="background:linear-gradient(135deg,#1e3a8a,#0b1640)"><span>Disney+</span></div><div id="d2c-pv" class="pcard" style="background:linear-gradient(135deg,#0369a1,#0b2f4f)"><span>Prime Video</span></div><div id="d2c-pp" class="pcard wide" style="background:linear-gradient(135deg,#1d4ed8,#0a1f5c)"><span>Paramount+</span></div></div></div>
+</div>
+  
+<div id="d3s" class="panel sin" style="left:70.0px;top:4700px;width:940px;height:1000px">
+  <div id="d3s-chip" class="pchip sin"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg><span id="d3s-chip-t">SIN Samuel Store</span></div>
+  <div class="pbody">
+<div class="center-col">
+  <div id="d3s-hg" class="hg"><svg  width="230" height="230" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h14" />
+  <path d="M5 2h14" />
+  <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" />
+  <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /></svg></div>
+  <div class="q">¿En qué va mi pedido?</div>
+  <div class="ind"><div id="d3s-ind" class="ind-bar"></div></div>
+  <div id="d3s-chip" class="bigchip gray"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+  <path d="M12 17h.01" /></svg><span>Sin noticias</span></div>
+</div></div>
+</div>
+  
+<div id="d3c" class="panel con" style="left:1370.0px;top:4700px;width:940px;height:1000px">
+  <div id="d3c-chip" class="pchip con"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span id="d3c-chip-t">CON Samuel Store</span></div>
+  <div class="pbody">
+<div class="win-head"><div class="tile"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" /></svg></div><span id="d3c-title" class="win-title">Mis pedidos</span></div>
+<div class="ocard"><span class="oname">Recarga · Free Fire</span><div id="d3c-s0" class="step"><div id="d3c-c0" class="sdot"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><span>Pedido recibido</span></div><div id="d3c-s1" class="step"><div id="d3c-c1" class="sdot"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><span>Pago verificado</span></div><div id="d3c-s2" class="step"><div id="d3c-c2" class="sdot"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg></div><span>Entregado</span></div></div></div>
+</div>
+  
+<div id="d4s" class="panel sin" style="left:70.0px;top:6200px;width:940px;height:1000px">
+  <div id="d4s-chip" class="pchip sin"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg><span id="d4s-chip-t">SIN Samuel Store</span></div>
+  <div class="pbody">
+<div class="cal">
+  <div id="d4s-calh" class="calh">Vence hoy</div>
+  <div class="calb"><span class="calnum">30</span><svg id="d4s-x" class="calx" viewBox="0 0 400 300"><path id="d4s-x1" d="M60 40 L340 260" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="d4s-x2" d="M340 40 L60 260" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></svg></div>
+</div>
+<div id="d4s-chip" class="bigchip red"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="m14 14-4 4" />
+  <path d="m10 14 4 4" /></svg><span>Cuenta vencida</span></div></div>
+</div>
+  <div id="d4c-ring" class="ring" style="left:1140px;top:6000.0px"></div>
+  
+<div id="d4c" class="panel con" style="left:1370.0px;top:6200px;width:940px;height:1000px">
+  <div id="d4c-chip" class="pchip con"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg><span id="d4c-chip-t">CON Samuel Store</span></div>
+  <div class="pbody">
+<div class="win-head"><div class="tile"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" />
+  <polyline points="17 2 12 7 7 2" /></svg></div><span id="d4c-title" class="win-title">Mis suscripciones</span></div>
+<div class="subrow"><span class="dot"></span><span>Netflix · 1 perfil</span></div>
+<div id="d4c-count" class="countbox"><svg  width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4" />
+  <path d="M16 2v4" />
+  <rect width="18" height="18" x="3" y="4" rx="2" />
+  <path d="M3 10h18" />
+  <path d="m9 16 2 2 4-4" /></svg><span>Vence en</span><span class="roller" id="d4c-n" data-layout-ignore style="height:120px;font-size:108px;color:#15803d"><span class="rcol" id="d4c-n-0"><span style="height:120px;line-height:120px">0</span><span style="height:120px;line-height:120px">1</span><span style="height:120px;line-height:120px">2</span><span style="height:120px;line-height:120px">3</span><span style="height:120px;line-height:120px">4</span><span style="height:120px;line-height:120px">5</span><span style="height:120px;line-height:120px">6</span><span style="height:120px;line-height:120px">7</span><span style="height:120px;line-height:120px">8</span><span style="height:120px;line-height:120px">9</span></span></span><span>días</span></div>
+<div id="d4c-btn" class="renew"><div id="d4c-fill" class="renew-fill"></div><span class="renew-in"><svg  width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></svg><span>Renovar</span></span></div></div>
+</div>
+  
+<div id="fin-addr" class="faddr" style="left:720px;top:7720px"><svg  width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0071CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg><span id="fin-url" class="url"></span><span id="fin-caret" class="caret"></span></div>
+<div id="fin-wa" class="fwa" style="left:720px;top:7890px"><svg  width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span>WhatsApp +502 3782 0004</span></div>
+<img id="fin-logo" class="fin-logo" src="assets/logo-transparente.png" alt="Samuel Store" style="left:870px;top:8050px;width:640px;height:459px"/>
+<div id="fin-save" class="fsave" style="left:1520px;top:8050px">
+  <svg viewBox="0 0 24 24" width="110" height="110" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path id="fin-save-p" d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" fill="rgba(255,255,255,0)"/></svg></div>
+  <div id="p" class="actor" style="left:55px;top:920px">
+<svg id="p-rig" class="rig" viewBox="0 0 300 500" width="300" height="500" overflow="visible" style="transform-origin:150px 490px">
+  <ellipse cx="150" cy="494" rx="90" ry="12" fill="rgba(148,163,184,.30)"/>
+  <g id="p-legL" data-o="124 340">
+    <rect x="106" y="334" width="38" height="110" rx="16" fill="#334155"/>
+    <path d="M84 488 Q82 452 112 446 L146 446 Q152 466 148 488 Z" fill="#f8fafc"/>
+  </g>
+  <g id="p-legR" data-o="176 340">
+    <rect x="156" y="334" width="38" height="110" rx="16" fill="#334155"/>
+    <path d="M152 488 Q148 466 154 446 L188 446 Q218 452 216 488 Z" fill="#f8fafc"/>
+  </g>
+  <g id="p-armL" data-o="94 236">
+    <rect x="62" y="228" width="40" height="80" rx="19" class="hood" fill="#4b5563"/>
+    <g id="p-foreL" data-o="82 302">
+      <rect x="64" y="294" width="36" height="62" rx="17" class="hood" fill="#4b5563"/>
+      <circle cx="82" cy="366" r="21" fill="#c68a5b"/>
+    </g>
+  </g>
+  <g id="p-body" data-o="150 345">
+    <rect class="hood" x="86" y="216" width="128" height="134" rx="40" fill="#6b7280"/>
+    <path d="M118 300 H182" stroke="#EF4444" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g id="p-armR" data-o="206 236">
+    <rect x="198" y="228" width="40" height="80" rx="19" class="hood" fill="#4b5563"/>
+    <g id="p-foreR" data-o="218 302">
+      <rect x="200" y="294" width="36" height="62" rx="17" class="hood" fill="#4b5563"/>
+      <g id="p-phone">
+        <rect x="222" y="326" width="40" height="70" rx="8" fill="#0d1117" stroke="#c9d6e6" stroke-width="4"/>
+        <rect id="p-screen" x="228" y="334" width="28" height="52" rx="4" fill="#1e293b"/>
+      </g>
+      <circle cx="218" cy="366" r="21" fill="#c68a5b"/>
+    </g>
+  </g>
+  <g id="p-head" data-o="150 216">
+    <rect x="136" y="186" width="28" height="34" rx="10" fill="#b57a4e"/>
+    <circle cx="150" cy="130" r="72" fill="#c68a5b"/>
+    <g id="p-eyesH" data-o="150 132">
+      <circle cx="124" cy="134" r="10" fill="#111827"/><circle cx="176" cy="134" r="10" fill="#111827"/>
+    </g>
+    <g id="p-eyesS" opacity="0"></g>
+    <path id="p-smile" d="M126 164 Q150 184 174 164" stroke="#111827" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse id="p-oh" cx="150" cy="170" rx="9" ry="11" fill="#111827" opacity="0"/>
+    <path d="M76 116 Q150 20 224 116 Z" fill="#6b7280"/>
+    <path d="M200 110 Q262 100 284 118 Q240 128 200 122 Z" fill="#9ca3af"/>
+  </g>
+</svg></div>
+  <div id="m" class="actor" style="left:1690px;top:920px">
+<svg id="m-rig" class="rig" viewBox="0 0 300 500" width="300" height="500" overflow="visible" style="transform-origin:150px 490px">
+  <ellipse cx="150" cy="494" rx="95" ry="12" fill="rgba(0,163,255,.35)"/>
+  <g id="m-legL" data-o="122 335">
+    <rect x="104" y="330" width="38" height="96" rx="18" fill="#eef3f9"/>
+    <rect x="108" y="372" width="30" height="16" rx="6" fill="#00A3FF"/>
+    <path d="M78 486 Q74 440 112 428 L146 428 Q154 452 150 486 Z" fill="#0d1117" stroke="#f4f7fb" stroke-width="7"/>
+    <rect x="86" y="470" width="58" height="9" rx="4" fill="#00A3FF"/>
+  </g>
+  <g id="m-legR" data-o="178 335">
+    <rect x="158" y="330" width="38" height="96" rx="18" fill="#eef3f9"/>
+    <rect x="162" y="372" width="30" height="16" rx="6" fill="#00A3FF"/>
+    <path d="M150 486 Q146 452 154 428 L188 428 Q226 440 222 486 Z" fill="#0d1117" stroke="#f4f7fb" stroke-width="7"/>
+    <rect x="156" y="470" width="58" height="9" rx="4" fill="#00A3FF"/>
+  </g>
+  <g id="m-armL" data-o="92 236">
+    <rect x="58" y="226" width="44" height="84" rx="21" fill="#f4f7fb"/>
+    <rect x="62" y="262" width="36" height="12" rx="5" fill="#00A3FF"/>
+    <g id="m-foreL" data-o="80 304">
+      <rect x="60" y="296" width="40" height="64" rx="19" fill="#f4f7fb"/>
+      <g id="m-thumb" opacity="0"><line x1="80" y1="372" x2="60" y2="406" stroke="#00A3FF" stroke-width="26" stroke-linecap="round"/><line x1="80" y1="372" x2="60" y2="406" stroke="#0d1117" stroke-width="16" stroke-linecap="round"/></g>
+      <circle cx="80" cy="370" r="25" fill="#0d1117" stroke="#00A3FF" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="m-body" data-o="150 345">
+    <rect x="84" y="214" width="132" height="134" rx="42" fill="#0b0e14" stroke="#1f2a3a" stroke-width="4"/>
+    <path d="M128 222 L132 262 M172 222 L168 262" stroke="#00A3FF" stroke-width="5" stroke-linecap="round"/>
+    <image href="assets/logo-transparente.png" x="104" y="262" width="92" height="66" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="m-armR" data-o="208 236">
+    <rect x="198" y="226" width="44" height="84" rx="21" fill="#f4f7fb"/>
+    <rect x="202" y="262" width="36" height="12" rx="5" fill="#00A3FF"/>
+    <g id="m-foreR" data-o="220 304">
+      <rect x="200" y="296" width="40" height="64" rx="19" fill="#f4f7fb"/>
+      <g id="m-phone">
+        <rect x="228" y="330" width="40" height="70" rx="8" fill="#0d1117" stroke="#c9d6e6" stroke-width="4"/>
+        <rect x="234" y="338" width="28" height="52" rx="4" fill="#00A3FF"/>
+      </g>
+      <circle cx="222" cy="370" r="25" fill="#0d1117" stroke="#00A3FF" stroke-width="4"/>
+    </g>
+  </g>
+  <g id="m-head" data-o="150 214">
+    <circle cx="64" cy="140" r="30" fill="#f4f7fb"/><circle cx="64" cy="140" r="17" fill="none" stroke="#00A3FF" stroke-width="7"/>
+    <circle cx="236" cy="140" r="30" fill="#f4f7fb"/><circle cx="236" cy="140" r="17" fill="none" stroke="#00A3FF" stroke-width="7"/>
+    <rect x="66" y="52" width="168" height="162" rx="74" fill="#f4f7fb"/>
+    <rect x="82" y="80" width="136" height="110" rx="48" fill="#04060b"/>
+    <g id="m-eyesH" data-o="150 132">
+      <path d="M104 140 Q120 112 136 140" stroke="#38d4ff" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M164 140 Q180 112 196 140" stroke="#38d4ff" stroke-width="11" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="m-eyesS" style="transform-origin:150px 132px" opacity="0">
+      <circle cx="120" cy="130" r="15" fill="#38d4ff"/><circle cx="180" cy="130" r="15" fill="#38d4ff"/>
+    </g>
+    <path id="m-smile" d="M132 162 Q150 176 168 162" stroke="#38d4ff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse id="m-oh" cx="150" cy="167" rx="10" ry="12" fill="#38d4ff" opacity="0"/>
+    <path d="M70 100 Q150 6 230 100 Z" fill="#0b0e14"/>
+    <path d="M196 96 Q262 86 286 104 Q244 116 196 108 Z" fill="#00A3FF"/>
+    <image href="assets/logo-s.png" x="122" y="46" width="56" height="34" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+</svg></div>
+  <div id="cursor" class="cursor" style="left:0px;top:0px"><div id="cursor-ring" class="cursor-ring"></div><svg class="cursor-svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0b0e14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.037 4.688a.495.495 0 0 1 .651-.651l16 6.5a.5.5 0 0 1-.063.947l-6.124 1.58a2 2 0 0 0-1.438 1.435l-1.579 6.126a.5.5 0 0 1-.947.063z" /></svg></div>
+</div>
+<div class="glow"></div>
+<div class="topfade" data-layout-ignore></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const D = (s) => document.querySelector(s);
+    // Articulaciones: cada pieza gira sobre su punto (coordenadas del SVG)
+    document.querySelectorAll("#mundo [data-o]").forEach((el) => gsap.set(el, { svgOrigin: el.getAttribute("data-o") }));
+    function breathe(p, t0, t1) {
+      const n = Math.max(1, Math.floor((t1 - t0) / 1.6));
+      tl.fromTo(p + "-body", {scaleY: 1}, {scaleY: 1.035, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1}, t0);
+      tl.fromTo(p + "-head", {y: 0}, {y: 5, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1}, t0 + 0.1);
+    }
+    function blinkAll(p, times) {
+      for (const t of times) {
+        tl.to([p + "-eyesH", p + "-eyesS"], {scaleY: 0.1, duration: 0.07, ease: "power1.in"}, t);
+        tl.to([p + "-eyesH", p + "-eyesS"], {scaleY: 1, duration: 0.09, ease: "power1.out"}, t + 0.08);
+      }
+    }
+    function run(p, t0, t1) {
+      const step = 0.16, n = Math.max(1, Math.round((t1 - t0) / step)), ir = t0 < 0.01;
+      tl.fromTo(p + "-legL", {rotation: -32}, {rotation: 32, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-legR", {rotation: 32}, {rotation: -32, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-armL", {rotation: 38}, {rotation: -38, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-armR", {rotation: -38}, {rotation: 30, duration: step, ease: "sine.inOut", yoyo: true, repeat: n - 1, immediateRender: ir}, t0);
+      tl.fromTo(p + "-body", {rotation: 0}, {rotation: 6, duration: step * 2, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor(n / 2) - 1), immediateRender: ir}, t0);
+      tl.to([p + "-legL", p + "-legR", p + "-armL", p + "-armR", p + "-body"], {rotation: 0, duration: 0.18, ease: "power2.out"}, t1);
+    }
+    function brake(p, t) {
+      tl.fromTo(p + "-rig", {scaleY: 0.86, scaleX: 1.1}, {scaleY: 1, scaleX: 1, duration: 0.45, ease: "elastic.out(1,0.45)", immediateRender: false}, t);
+      tl.fromTo(p, {rotation: -8}, {rotation: 0, duration: 0.4, ease: "back.out(3)", immediateRender: false}, t);
+    }
+    function scared(p, t) {
+      tl.to(p + "-eyesH", {opacity: 0, duration: 0.08}, t);
+      tl.to(p + "-eyesS", {opacity: 1, duration: 0.08}, t);
+      tl.to(p + "-smile", {opacity: 0, duration: 0.08}, t);
+      tl.to(p + "-oh", {opacity: 1, duration: 0.08}, t);
+      tl.to(p + "-armL", {rotation: 150, duration: 0.25, ease: "back.out(2)"}, t);
+      tl.to(p + "-foreL", {rotation: 30, duration: 0.25, ease: "back.out(2)"}, t + 0.04);
+      tl.to(p + "-armR", {rotation: -140, duration: 0.25, ease: "back.out(2)"}, t + 0.06);
+      tl.to(p + "-head", {rotation: -6, duration: 0.2}, t);
+    }
+    function happy(p, t) {
+      tl.to(p + "-eyesS", {opacity: 0, duration: 0.1}, t);
+      tl.to(p + "-eyesH", {opacity: 1, duration: 0.1}, t);
+      tl.to(p + "-oh", {opacity: 0, duration: 0.1}, t);
+      tl.to(p + "-smile", {opacity: 1, duration: 0.1}, t);
+      tl.to([p + "-armL", p + "-foreL", p + "-armR", p + "-foreR", p + "-head"], {rotation: 0, duration: 0.35, ease: "power2.out"}, t);
+    }
+    function thumbsUp(p, t, hold) {
+      tl.to(p + "-armL", {rotation: 25, duration: 0.18, ease: "power2.in"}, t - 0.18);
+      tl.to(p + "-armL", {rotation: -20, duration: 0.3, ease: "back.out(2.5)"}, t);
+      tl.to(p + "-foreL", {rotation: 150, duration: 0.3, ease: "back.out(2.5)"}, t + 0.03);
+      tl.fromTo(p + "-thumb", {opacity: 0, scale: 0.4}, {opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false}, t + 0.1);
+      tl.to([p + "-armL", p + "-foreL"], {rotation: 0, duration: 0.35, ease: "power2.inOut"}, t + hold);
+      tl.to(p + "-thumb", {opacity: 0, duration: 0.15}, t + hold);
+    }
+    function point(p, t, hold) {
+      tl.to(p + "-armL", {rotation: 95, duration: 0.28, ease: "back.out(2)"}, t);
+      tl.to(p + "-foreL", {rotation: -10, duration: 0.28, ease: "back.out(2)"}, t + 0.04);
+      tl.to(p + "-head", {rotation: -8, duration: 0.3}, t);
+      tl.to([p + "-armL", p + "-foreL", p + "-head"], {rotation: 0, duration: 0.35, ease: "power2.inOut"}, t + hold);
+    }
+    function shake(sel, t, dur, amp) {
+      const n = 6;
+      for (let i = 0; i < n; i++) {
+        const k = 1 - i / n;
+        tl.to(sel, {x: (i % 2 ? -1 : 1) * amp * k, duration: dur / n, ease: "sine.inOut"}, t + (dur / n) * i);
+      }
+      tl.to(sel, {x: 0, duration: 0.06}, t + dur);
+    }
+    function travelBlur(t, dur) {
+      tl.fromTo("#world", {filter: "blur(0px)"}, {filter: "blur(5px)", duration: dur * 0.45, ease: "power1.in"}, t);
+      tl.to("#world", {filter: "blur(0px)", duration: dur * 0.5, ease: "power1.out"}, t + dur * 0.5);
+    }
+    function floatGems(total) {
+      document.querySelectorAll(".float-gem").forEach((g, i) => {
+        const per = 2.6 + (i % 4) * 0.5, n = Math.max(1, Math.floor(total / per));
+        tl.fromTo(g, {y: 0, rotation: -8}, {y: -40 - (i % 3) * 14, rotation: 8, duration: per, ease: "sine.inOut", yoyo: true, repeat: n - 1}, (i % 5) * 0.2);
+      });
+    }
+    function timer(t0) {
+      // 02:14 -> 02:11 mientras pasa el tiempo
+      const el = D("#hk-timer"), vals = ["02:13", "02:12", "02:11", "02:10"];
+      tl.set(el, {textContent: "02:14"}, 0);
+      vals.forEach((v, i) => tl.set(el, {textContent: v}, t0 + 0.5 * (i + 1)));
+      tl.fromTo(el, {color: "#ffffff"}, {color: "#EF4444", duration: 0.3}, t0);
+    }
+    function typeText(sel, text, t0, t1) {
+      tl.set(sel, {textContent: ""}, 0);
+      const n = text.length;
+      for (let i = 1; i <= n; i++) tl.set(sel, {textContent: text.slice(0, i)}, t0 + ((t1 - t0) * (i - 1)) / n);
+    }
+    function roll(id, size, from, to, t, dur) {
+      for (let i = 0; i < to.length; i++) {
+        tl.fromTo(id + "-" + i, {y: -size * +from[i]}, {y: -size * (+to[i] + (i < to.length - 1 ? 10 * 0 : 0)), duration: dur + i * 0.12, ease: "power3.out", immediateRender: t < 0.01}, t);
+      }
+    }
+    function celebrate(p, t, baseY) {
+      tl.to(p, {y: baseY - 90, duration: 0.22, ease: "power2.out"}, t);
+      tl.to(p, {y: baseY, duration: 0.35, ease: "bounce.out"}, t + 0.22);
+      tl.to(p + "-armL", {rotation: 160, duration: 0.2, ease: "back.out(2)"}, t);
+      tl.to(p + "-armR", {rotation: -160, duration: 0.2, ease: "back.out(2)"}, t + 0.05);
+      tl.to([p + "-armL", p + "-armR"], {rotation: 0, duration: 0.35, ease: "power2.inOut"}, t + 0.85);
+    }
+    function blinkCaret(sel, t0, t1) {
+      const n = Math.max(1, Math.floor((t1 - t0) / 0.5));
+      tl.fromTo(sel, {opacity: 1}, {opacity: 0, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: n * 2 - 1, immediateRender: false}, t0);
+      tl.set(sel, {opacity: 0}, t1);
+    }
+    function click(tMove, tClick, x, y) {
+      tl.to("#cursor", {x: x, y: y, duration: Math.max(0.2, tClick - tMove - 0.05), ease: "power2.inOut"}, tMove);
+      tl.to("#cursor", {scale: 0.82, duration: 0.07, ease: "power2.in"}, tClick - 0.05);
+      tl.to("#cursor", {scale: 1, duration: 0.15, ease: "back.out(3)"}, tClick + 0.03);
+      tl.fromTo("#cursor-ring", {scale: 0.3, opacity: 1}, {scale: 1.6, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, tClick);
+    }
+
+    breathe("#m", 0, 38.949);
+    breathe("#p", 0, 38.949);
+    blinkAll("#m", [1.1, 3.6, 6.2, 8.9, 11.6, 14.3, 17.1, 19.8, 22.6, 25.3, 28.1, 30.8, 33.5, 36.2, 38.9]);
+    blinkAll("#p", [2.2, 4.9, 7.5, 10.2, 13.0, 15.7, 18.5, 21.2, 24.0, 26.7, 29.5, 32.2, 34.9, 37.6]);
+    floatGems(38.949);
+    tl.set("#world", {"x": -64.8, "y": -98.4, "scale": 1.08}, 0.000);
+    tl.to("#world", {"x": 0.0, "y": 0.0, "scale": 1.0, "duration": 0.8, "ease": "power3.out"}, 0.000);
+    scared("#p", 0.12);
+    shake("#p", 0.12, 0.5, 10);
+    tl.fromTo("#hk-n0", {"y": -160, "opacity": 0, "scale": 0.8}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"}, 0.110);
+    tl.fromTo("#hk-n1", {"y": -160, "opacity": 0, "scale": 0.8}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"}, 0.420);
+    tl.fromTo("#hk-n2", {"y": -160, "opacity": 0, "scale": 0.8}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"}, 1.020);
+    tl.fromTo("#hk-n3", {"y": -160, "opacity": 0, "scale": 0.8}, {"y": 0, "opacity": 1, "scale": 1, "duration": 0.4, "ease": "back.out(1.8)"}, 1.990);
+    roll("#hk-cnt", 60, "00", "99", 0.060, 2.130);
+    tl.fromTo("#hk-phone", {"borderColor": "#1e293b"}, {"borderColor": "#EF4444", "duration": 0.45, "ease": "power1.out"}, 1.990);
+    shake("#hk-phone", 1.990, 0.5, 16);
+    tl.to("#world", {"x": 40.2, "y": 540.0, "scale": 0.42, "duration": 0.8, "ease": "power2.inOut"}, 2.490);
+    tl.fromTo("#zone-sin", {"opacity": 0}, {"opacity": 1, "duration": 0.5, "ease": "power1.out"}, 2.490);
+    tl.fromTo("#t-sin", {"scale": 0.4, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.45, "ease": "back.out(2)"}, 2.590);
+    tl.fromTo("#zone-con", {"opacity": 0}, {"opacity": 1, "duration": 0.5, "ease": "power1.out"}, 2.910);
+    tl.fromTo("#t-con", {"scale": 0.4, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.45, "ease": "back.out(2)"}, 2.910);
+    tl.fromTo("#hi-hook-con", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 2.690);
+    tl.set("#m", {"x": 700}, 0.000);
+    tl.to("#m", {"x": 0, "duration": 0.8, "ease": "power2.out"}, 2.590);
+    run("#m", 2.590, 3.340);
+    brake("#m", 3.390);
+    thumbsUp("#m", 3.630, 0.7);
+    tl.to("#world", {"x": 27.0, "y": -1130.0, "scale": 0.95, "duration": 0.75, "ease": "power2.inOut"}, 3.530);
+    travelBlur(3.530, 0.75);
+    tl.fromTo("#hi-h-d1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 3.530);
+    tl.set("#m", {"x": -340, "y": 7440, "scale": 0.72}, 4.180);
+    tl.set("#p", {"x": 675, "y": 7440, "scale": 0.72}, 4.180);
+    happy("#p", 4.180);
+    tl.fromTo("#d1s", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 3.680);
+    tl.fromTo("#d1s-tab0", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 4.740);
+    tl.fromTo("#d1s-tab1", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 4.868);
+    tl.fromTo("#d1s-tab2", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 4.995);
+    tl.fromTo("#d1s-tab3", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.123);
+    tl.fromTo("#d1s-tab4", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.250);
+    tl.fromTo("#d1s-tab5", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.378);
+    tl.fromTo("#d1s-tab6", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.505);
+    tl.fromTo("#d1s-tab7", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.633);
+    tl.fromTo("#d1s-tab8", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.760);
+    tl.fromTo("#d1s-tab9", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 5.888);
+    tl.fromTo("#d1s-tab10", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 6.015);
+    tl.fromTo("#d1s-tab11", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.2, "ease": "back.out(2.5)"}, 6.143);
+    tl.fromTo("#d1s-spin", {"rotation": 0}, {"rotation": 720, "duration": 2.53, "ease": "none"}, 4.740);
+    tl.fromTo("#d1s-r0", {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "back.out(2)"}, 5.870);
+    tl.fromTo("#d1s-r1", {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "back.out(2)"}, 5.990);
+    tl.fromTo("#d1s-r2", {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.35, "ease": "back.out(2)"}, 6.110);
+    shake("#d1s", 6.070, 0.4, 12);
+    tl.to("#world", {"x": -1208.0, "y": -1130.0, "scale": 0.95, "duration": 0.6, "ease": "power2.inOut"}, 6.490);
+    travelBlur(6.490, 0.6);
+    tl.fromTo("#hi-d1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.5, "ease": "power2.inOut"}, 6.490);
+    tl.fromTo("#d1c", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 6.690);
+    tl.fromTo("#d1c-tab", {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.35, "ease": "back.out(2)"}, 7.660);
+    tl.fromTo("#d1c", {"boxShadow": "0 0 0 0 rgba(34,197,94,0)"}, {"boxShadow": "0 0 0 34px rgba(34,197,94,.35)", "duration": 0.5, "ease": "power2.out"}, 8.040);
+    tl.fromTo("#d1c-rb", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 9.560);
+    tl.fromTo("#d1c-ff", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 9.680);
+    tl.fromTo("#d1c-bs", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 10.350);
+    tl.fromTo("#d1c-mas", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 11.090);
+    tl.to("#world", {"x": 40.2, "y": 36.0, "scale": 0.42, "duration": 0.35, "ease": "power2.inOut"}, 11.420);
+    tl.to("#world", {"x": 27.0, "y": -2555.0, "scale": 0.95, "duration": 0.5, "ease": "power2.inOut"}, 11.770);
+    travelBlur(11.720, 0.5);
+    tl.fromTo("#hi-d1-n", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 11.620);
+    tl.fromTo("#d2s", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 12.020);
+    tl.fromTo("#d2s-out", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 12.960);
+    typeText("#d2s-out-t", "¿Alguien vende Netflix?", 13.010, 14.820);
+    tl.fromTo("#d2s-avs", {"y": 30, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.35, "ease": "back.out(2)"}, 13.540);
+    tl.fromTo("#d2s-seen", {"opacity": 0}, {"opacity": 1, "duration": 0.3, "ease": "power1.out"}, 13.730);
+    tl.fromTo("#d2s-chip", {"scale": 0, "opacity": 0, "rotation": -10}, {"scale": 1, "opacity": 1, "rotation": -3, "duration": 0.4, "ease": "back.out(2.4)"}, 14.770);
+    tl.to("#world", {"x": -1208.0, "y": -2555.0, "scale": 0.95, "duration": 0.6, "ease": "power2.inOut"}, 14.670);
+    travelBlur(14.670, 0.6);
+    tl.fromTo("#hi-d2", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.5, "ease": "power2.inOut"}, 14.670);
+    tl.fromTo("#d2c", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 14.870);
+    tl.fromTo("#d2c-nf", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 16.420);
+    tl.fromTo("#d2c-sp", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 17.060);
+    tl.fromTo("#d2c-dp", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 17.640);
+    tl.fromTo("#d2c-pv", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.430);
+    tl.fromTo("#d2c-pp", {"scale": 0, "rotation": -8, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.820);
+    tl.to("#world", {"x": 40.2, "y": -594.0, "scale": 0.42, "duration": 0.35, "ease": "power2.inOut"}, 19.000);
+    tl.to("#world", {"x": 27.0, "y": -3980.0, "scale": 0.95, "duration": 0.5, "ease": "power2.inOut"}, 19.350);
+    travelBlur(19.300, 0.5);
+    tl.fromTo("#hi-d2-n", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 19.200);
+    tl.fromTo("#d3s", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 19.600);
+    tl.fromTo("#d3s-hg", {"rotation": 0}, {"rotation": 540, "duration": 3.31, "ease": "power1.inOut"}, 19.600);
+    tl.fromTo("#d3s-ind", {"x": -400}, {"x": 900, "duration": 1.4, "ease": "power1.inOut"}, 20.790);
+    tl.fromTo("#d3s-chip", {"scale": 0, "opacity": 0, "backgroundColor": "#475569"}, {"scale": 1, "opacity": 1, "backgroundColor": "#475569", "duration": 0.4, "ease": "back.out(2.4)"}, 21.710);
+    tl.to("#d3s-chip", {"backgroundColor": "#b91c1c", "duration": 0.3, "ease": "power1.out"}, 22.110);
+    tl.to("#world", {"x": -1208.0, "y": -3980.0, "scale": 0.95, "duration": 0.6, "ease": "power2.inOut"}, 22.130);
+    travelBlur(22.130, 0.6);
+    tl.fromTo("#hi-d3", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.5, "ease": "power2.inOut"}, 22.130);
+    tl.fromTo("#d3c", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 22.330);
+    tl.fromTo("#d3c-s0", {"x": -50, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 23.500);
+    tl.fromTo("#d3c-c0", {"backgroundColor": "#cbd5e1", "scale": 0.6}, {"backgroundColor": "#15803d", "scale": 1, "duration": 0.35, "ease": "back.out(2.5)"}, 23.600);
+    tl.fromTo("#d3c-s1", {"x": -50, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 24.070);
+    tl.fromTo("#d3c-c1", {"backgroundColor": "#cbd5e1", "scale": 0.6}, {"backgroundColor": "#15803d", "scale": 1, "duration": 0.35, "ease": "back.out(2.5)"}, 24.170);
+    tl.fromTo("#d3c-s2", {"x": -50, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 24.260);
+    tl.fromTo("#d3c-c2", {"backgroundColor": "#cbd5e1", "scale": 0.6}, {"backgroundColor": "#15803d", "scale": 1, "duration": 0.35, "ease": "back.out(2.5)"}, 24.360);
+    tl.fromTo("#d3c-title", {"color": "#0b0e14"}, {"color": "#0071CE", "duration": 0.4, "ease": "power1.out"}, 24.070);
+    tl.to("#world", {"x": 40.2, "y": -1224.0, "scale": 0.42, "duration": 0.35, "ease": "power2.inOut"}, 24.360);
+    tl.to("#world", {"x": 27.0, "y": -5405.0, "scale": 0.95, "duration": 0.5, "ease": "power2.inOut"}, 24.710);
+    travelBlur(24.660, 0.5);
+    tl.fromTo("#hi-d3-n", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 24.560);
+    tl.fromTo("#d4s", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 24.960);
+    tl.fromTo("#d4s-calh", {"backgroundColor": "#475569"}, {"backgroundColor": "#b91c1c", "duration": 0.35, "ease": "power1.out"}, 26.520);
+    tl.fromTo("#d4s-x1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.22, "ease": "power2.in"}, 26.830);
+    tl.fromTo("#d4s-x2", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.22, "ease": "power2.in"}, 27.050);
+    tl.fromTo("#d4s-chip", {"scale": 0, "opacity": 0, "rotation": -10}, {"scale": 1, "opacity": 1, "rotation": -3, "duration": 0.4, "ease": "back.out(2.4)"}, 27.230);
+    shake("#d4s", 27.230, 0.4, 12);
+    tl.to("#world", {"x": -1208.0, "y": -5405.0, "scale": 0.95, "duration": 0.6, "ease": "power2.inOut"}, 27.660);
+    travelBlur(27.660, 0.6);
+    tl.fromTo("#hi-d4", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.5, "ease": "power2.inOut"}, 27.660);
+    tl.fromTo("#d4c", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.5, "ease": "back.out(1.5)"}, 27.860);
+    tl.set("#cursor", {"x": 2230.0, "y": 7200, "opacity": 0}, 27.860);
+    tl.to("#cursor", {"opacity": 1, "duration": 0.2, "ease": "power1.out"}, 27.960);
+    click(28.010, 28.960, 1820, 6865);
+    tl.fromTo("#d4c-fill", {"scaleX": 0}, {"scaleX": 1, "duration": 0.3, "ease": "power2.out"}, 28.960);
+    tl.to("#d4c", {"scale": 1.05, "duration": 0.08, "ease": "power2.out"}, 28.960);
+    tl.to("#d4c", {"scale": 1, "duration": 0.5, "ease": "elastic.out(1,0.45)"}, 29.040);
+    tl.fromTo("#d4c-ring", {"scale": 0.5, "opacity": 0.9}, {"scale": 1.5, "opacity": 0, "immediateRender": false, "duration": 0.8, "ease": "power2.out"}, 28.960);
+    tl.fromTo("#d4c-title", {"color": "#0b0e14"}, {"color": "#0071CE", "duration": 0.4, "ease": "power1.out"}, 29.660);
+    tl.fromTo("#d4c-count", {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.35, "ease": "back.out(2)"}, 30.840);
+    roll("#d4c-n", 120, "0", "5", 30.540, 0.3);
+    tl.fromTo("#d4c-n-0", {y: -600}, {y: -120, duration: 29.640, ease: "power2.inOut", immediateRender: false}, 1.870);
+    tl.to("#cursor", {"opacity": 0, "duration": 0.2, "ease": "power1.in"}, 31.510);
+    tl.to("#world", {"x": 403.1, "y": 431.0, "scale": 0.115, "duration": 0.57, "ease": "power2.inOut"}, 31.690);
+    tl.to("#zone-sin", {"backgroundColor": "rgba(34,197,94,.07)", "borderColor": "rgba(34,197,94,.45)", "duration": 0.5, "ease": "power1.out"}, 32.040);
+    tl.to(".panel.sin", {"borderColor": "#22C55E", "backgroundColor": "#f0fdf4", "duration": 0.5, "ease": "power1.out"}, 32.040);
+    tl.to(".pchip.sin", {"backgroundColor": "#15803d", "duration": 0.5, "ease": "power1.out"}, 32.040);
+    tl.set("#d1s-chip-t", {"textContent": "CON Samuel Store"}, 32.240);
+    tl.set("#d2s-chip-t", {"textContent": "CON Samuel Store"}, 32.240);
+    tl.set("#d3s-chip-t", {"textContent": "CON Samuel Store"}, 32.240);
+    tl.set("#d4s-chip-t", {"textContent": "CON Samuel Store"}, 32.240);
+    tl.set("#t-sin", {"textContent": "CON"}, 32.240);
+    tl.to("#t-sin", {"color": "#22C55E", "duration": 0.5, "ease": "power1.out"}, 32.040);
+    tl.fromTo("#hi-d4-n", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 31.690);
+    tl.to("#world", {"x": -483.4, "y": -6169.4, "scale": 0.86, "duration": 0.6, "ease": "power3.inOut"}, 32.310);
+    travelBlur(32.310, 0.6);
+    tl.fromTo("#fin-addr", {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)"}, 32.560);
+    blinkCaret("#fin-caret", 32.610, 34.692);
+    typeText("#fin-url", "samuelstore", 32.660, 33.037);
+    tl.set("#fin-url", {"textContent": "samuelstore.on"}, 33.515);
+    tl.set("#fin-url", {"textContent": "samuelstore.onli"}, 33.635);
+    tl.set("#fin-url", {"textContent": "samuelstore.online"}, 33.755);
+    tl.fromTo("#fin-logo", {"scale": 1.6, "opacity": 0, "y": -150}, {"scale": 1, "opacity": 1, "y": 0, "duration": 0.5, "ease": "power4.in"}, 32.810);
+    tl.fromTo("#fin-wa", {"y": -60, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2)"}, 34.092);
+    tl.fromTo("#fin-wa", {"scale": 1.12}, {"scale": 1, "duration": 0.45, "ease": "elastic.out(1,0.5)"}, 35.440);
+    point("#m", 34.860, 0.8);
+    tl.fromTo("#fin-save", {"scale": 0, "opacity": 0, "rotation": -20}, {"scale": 1, "opacity": 1, "rotation": 0, "duration": 0.4, "ease": "back.out(2.4)"}, 36.040);
+    tl.to("#fin-save-p", {"attr": {"fill": "rgba(255,255,255,1)"}, "duration": 0.4, "ease": "power2.out"}, 36.340);
+    thumbsUp("#m", 18.440, 1.0);
+    tl.to("#p .hood", {"attr": {"fill": "#0071CE"}, "duration": 0.5, "ease": "power1.inOut"}, 37.570);
+    celebrate("#p", 38.090, 7440);
+    celebrate("#m", 38.210, 7440);
+    window.__timelines["mundo"] = tl;
+  </script>
+</template>
