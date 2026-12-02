@@ -1,5 +1,5 @@
 {
- "duracion": 33.594,
+ "duracion": 33.92,
  "efectos": [
   {
    "sfx": "impact-bass-1",
@@ -8,268 +8,268 @@
   },
   {
    "sfx": "notification",
-   "t": 0.36,
+   "t": 0.35,
    "vol": 0.2
   },
   {
    "sfx": "notification",
-   "t": 0.87,
+   "t": 0.82,
    "vol": 0.2
   },
   {
    "sfx": "notification",
-   "t": 1.45,
+   "t": 1.26,
    "vol": 0.2
   },
   {
    "sfx": "whoosh",
-   "t": 2.32,
+   "t": 2.3,
    "vol": 0.35
   },
   {
    "sfx": "whoosh-short",
-   "t": 2.12,
+   "t": 2.1,
    "vol": 0.22
   },
   {
    "sfx": "impact-bass-2",
-   "t": 3.09,
+   "t": 2.76,
    "vol": 0.4
   },
   {
    "sfx": "impact-bass-1",
-   "t": 3.6,
+   "t": 3.19,
    "vol": 0.4
   },
   {
    "sfx": "sparkle",
-   "t": 3.84,
+   "t": 3.53,
    "vol": 0.25
   },
   {
    "sfx": "whoosh",
-   "t": 4.6,
+   "t": 4.26,
    "vol": 0.33
   },
   {
    "sfx": "pop",
-   "t": 4.7,
+   "t": 4.36,
    "vol": 0.28
   },
   {
    "sfx": "whoosh",
-   "t": 8.08,
+   "t": 8.02,
    "vol": 0.33
   },
   {
    "sfx": "pop",
-   "t": 8.18,
+   "t": 8.12,
    "vol": 0.28
   },
   {
    "sfx": "whoosh",
-   "t": 16.62,
+   "t": 17.1,
    "vol": 0.33
   },
   {
    "sfx": "pop",
-   "t": 16.72,
+   "t": 17.2,
    "vol": 0.28
   },
   {
    "sfx": "whoosh",
-   "t": 20.61,
+   "t": 21.48,
    "vol": 0.33
   },
   {
    "sfx": "pop",
-   "t": 20.71,
+   "t": 21.58,
    "vol": 0.28
   },
   {
    "sfx": "whoosh-short",
-   "t": 4.84,
+   "t": 4.45,
    "vol": 0.22
   },
   {
    "sfx": "click",
-   "t": 5.37,
+   "t": 5.18,
    "vol": 0.45
   },
   {
    "sfx": "chime",
-   "t": 5.52,
+   "t": 5.33,
    "vol": 0.2
   },
   {
    "sfx": "click",
-   "t": 6.09,
+   "t": 6.19,
    "vol": 0.5
   },
   {
    "sfx": "sparkle",
-   "t": 6.14,
+   "t": 6.24,
    "vol": 0.22
   },
   {
    "sfx": "whoosh-short",
-   "t": 8.09,
+   "t": 8.17,
    "vol": 0.22
   },
   {
    "sfx": "typing",
-   "t": 8.75,
+   "t": 8.91,
    "vol": 0.22,
    "dur": 0.5
   },
   {
    "sfx": "typing",
-   "t": 9.43,
+   "t": 9.68,
    "vol": 0.22,
    "dur": 0.5
   },
   {
    "sfx": "typing",
-   "t": 9.94,
+   "t": 10.24,
    "vol": 0.22,
    "dur": 0.5
   },
   {
    "sfx": "typing",
-   "t": 10.56,
+   "t": 10.97,
    "vol": 0.22,
    "dur": 0.5
   },
   {
    "sfx": "pop",
-   "t": 12.6,
+   "t": 12.72,
    "vol": 0.2
   },
   {
    "sfx": "pop",
-   "t": 12.79,
+   "t": 13,
    "vol": 0.3
   },
   {
    "sfx": "pop",
-   "t": 14.89,
+   "t": 15.06,
    "vol": 0.3
   },
   {
    "sfx": "chime",
-   "t": 16.62,
+   "t": 16.79,
    "vol": 0.28
   },
   {
    "sfx": "whoosh-short",
-   "t": 16.96,
+   "t": 17.15,
    "vol": 0.22
   },
   {
    "sfx": "impact-bass-2",
-   "t": 17.96,
+   "t": 18.23,
    "vol": 0.3
   },
   {
    "sfx": "whoosh-short",
-   "t": 18.79,
+   "t": 19.15,
    "vol": 0.14
   },
   {
    "sfx": "whoosh-short",
-   "t": 18.89,
+   "t": 19.25,
    "vol": 0.14
   },
   {
    "sfx": "whoosh-short",
-   "t": 18.99,
+   "t": 19.35,
    "vol": 0.14
   },
   {
    "sfx": "whoosh-short",
-   "t": 19.09,
+   "t": 19.45,
    "vol": 0.14
   },
   {
    "sfx": "sparkle",
-   "t": 19.12,
+   "t": 19.54,
    "vol": 0.28
   },
   {
    "sfx": "whoosh-short",
-   "t": 20.81,
+   "t": 21.53,
    "vol": 0.22
   },
   {
    "sfx": "pop",
-   "t": 22.29,
+   "t": 23.22,
    "vol": 0.24
   },
   {
    "sfx": "pop",
-   "t": 23.01,
+   "t": 24.13,
    "vol": 0.24
   },
   {
    "sfx": "pop",
-   "t": 24.3,
+   "t": 25.27,
    "vol": 0.24
   },
   {
    "sfx": "riser",
-   "t": 25.46,
+   "t": 26.545,
    "vol": 0.22,
-   "dur": 1.31
+   "dur": 1.025
   },
   {
    "sfx": "impact-bass-1",
-   "t": 26.77,
+   "t": 27.57,
    "vol": 0.55
   },
   {
    "sfx": "chime",
-   "t": 26.82,
+   "t": 27.62,
    "vol": 0.3
   },
   {
    "sfx": "sparkle",
-   "t": 26.87,
+   "t": 27.67,
    "vol": 0.28
   },
   {
    "sfx": "whoosh-cinematic",
-   "t": 27.98,
+   "t": 28.23,
    "vol": 0.3
   },
   {
    "sfx": "whoosh",
-   "t": 28.52,
+   "t": 28.84,
    "vol": 0.3
   },
   {
    "sfx": "typing",
-   "t": 28.87,
+   "t": 29.19,
    "vol": 0.25,
-   "dur": 1.24
+   "dur": 1.52
   },
   {
    "sfx": "impact-bass-2",
-   "t": 30.75,
+   "t": 31.36,
    "vol": 0.4
   },
   {
    "sfx": "notification",
-   "t": 31.171,
+   "t": 31.881,
    "vol": 0.25
   },
   {
    "sfx": "pop",
-   "t": 32.56,
+   "t": 33.21,
    "vol": 0.25
   },
   {
    "sfx": "sparkle",
-   "t": 32.71,
+   "t": 33.36,
    "vol": 0.25
   }
  ]

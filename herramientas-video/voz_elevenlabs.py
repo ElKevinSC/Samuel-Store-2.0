@@ -14,7 +14,8 @@ import sys
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+ROOT = Path(_args[0]).resolve() if _args else Path.cwd()
 VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"  # Liam - Energetic, Social Media Creator
 MODEL_ID = "eleven_v4"
 PAUSA_MAX = 0.25  # segundos de silencio máximo entre frases
@@ -28,26 +29,60 @@ body = json.dumps({
     "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.35, "use_speaker_boost": True},
 }).encode()
 req = urllib.request.Request(
-    f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}?output_format=mp3_44100_192",
+    f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}?output_format=mp3_44100_128",
     data=body,
     headers={"xi-api-key": os.environ.get("ELEVENLABS_API_KEY", "proxy-injected"), "Content-Type": "application/json"},
     method="POST",
 )
-try:
-    with urllib.request.urlopen(req, timeout=180) as r:
-        (ROOT / "voz-elevenlabs.mp3").write_bytes(r.read())
-except urllib.error.HTTPError as e:
-    sys.exit(f"ElevenLabs respondió {e.code}: {e.read()[:300]!r}")
+MP3 = ROOT / "voz-elevenlabs-original.mp3"
+if "--solo-recortar" not in sys.argv:  # --solo-recortar: reprocesa el MP3 ya descargado sin gastar caracteres
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            MP3.write_bytes(r.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs respondió {e.code}: {e.read()[:300]!r}")
 
-# MP3 -> WAV, recortando silencios largos (deja como mucho PAUSA_MAX) sin acelerar la voz
-subprocess.run([
-    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(ROOT / "voz-elevenlabs.mp3"),
-    "-af", f"silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05:"
-           f"stop_periods=-1:stop_duration={PAUSA_MAX}:stop_threshold=-45dB:stop_silence={PAUSA_MAX},"
-           "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.15,areverse",
-    "-ar", "44100", "-ac", "1", str(ROOT / "voz.wav"),
-], check=True)
-(ROOT / "voz-elevenlabs.mp3").unlink()
+# MP3 -> WAV y recorte de pausas: cada silencio (< -40 dBFS) de más de PAUSA_MAX se deja en PAUSA_MAX.
+# Solo se quitan muestras de silencio: la voz no se acelera.
+import wave
+import numpy as np
+
+tmp = ROOT / "voz-tmp.wav"
+subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(MP3), "-ar", "44100", "-ac", "1",
+                str(tmp)], check=True)
+with wave.open(str(tmp)) as w:
+    sr = w.getframerate()
+    x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
+tmp.unlink()
+hop = int(sr * 0.01)
+n = len(x) // hop
+rms = np.sqrt(np.mean(x[: n * hop].reshape(n, hop) ** 2, axis=1) + 1e-12)
+quiet = 20 * np.log10(rms) < -40
+keep = np.ones(len(x), dtype=bool)
+i = 0
+while i < n:
+    if quiet[i]:
+        j = i
+        while j < n and quiet[j]:
+            j += 1
+        start, end = i * hop, j * hop
+        is_edge = i == 0 or j == n
+        limit = 0.08 if is_edge else PAUSA_MAX
+        if (end - start) / sr > limit:
+            half = int(limit * sr / 2)
+            cut0 = start + (0 if i == 0 else half)
+            cut1 = end - (0 if j == n else half)
+            keep[cut0:cut1] = False
+        i = j
+    else:
+        i += 1
+y = x[keep]
+pcm = (np.clip(y, -1, 1) * 32767).astype(np.int16)
+with wave.open(str(ROOT / "voz.wav"), "wb") as w:
+    w.setnchannels(1)
+    w.setsampwidth(2)
+    w.setframerate(sr)
+    w.writeframes(pcm.tobytes())
 dur = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                str(ROOT / "voz.wav")]).decode().strip()
 print(f"voz.wav ({float(dur):.1f}s) · voz Liam · {MODEL_ID}")

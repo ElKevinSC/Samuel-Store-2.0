@@ -489,8 +489,9 @@ def build_world_timeline():
     def node(k, t, prev_seg, t_next):
         cx, cy = NODES[k]
         d = min(0.75, t_next - 0.15 - (t - 0.1) - 0.02)
-        tl.to("#world", t - 0.1, d, "power2.inOut", **cam(cx, cy + 120, 0.9))
-        a(f'travelBlur({t - 0.1:.3f}, {d:.3f});')
+        if d >= 0.3:  # hay tiempo para parar en el nodo; si no, la cámara viaja directa a la pantalla
+            tl.to("#world", t - 0.1, d, "power2.inOut", **cam(cx, cy + 120, 0.9))
+            a(f'travelBlur({t - 0.1:.3f}, {d:.3f});')
         draw(prev_seg, t - 0.15, 0.7)
         tl.fromto(f"#node{k}", t - 0.05, 0.5, {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0}, "back.out(2.2)")
         tl.fromto(f"#node{k}-fill", t + 0.15, 0.35, {"scale": 0}, {"scale": 1}, "power2.out")
@@ -500,6 +501,7 @@ def build_world_timeline():
         draw(f"n{k}-s{k}", t - 0.3, 0.3)
         grow(f"#{pid}", t - 0.15)
         tl.to("#world", t - 0.15, 0.7, "power2.inOut", **cam(cx, cy, 0.9))
+        a(f'travelBlur({t - 0.15:.3f}, 0.7);')
 
     # los personajes esperan en el escenario final (fuera de cuadro durante los pasos)
     t_uno = P("uno")

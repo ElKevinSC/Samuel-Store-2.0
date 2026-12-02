@@ -8,7 +8,7 @@ Todo se genera desde `guion.txt` y los tiempos de la voz: si cambias una frase o
 ## Requisitos
 
 - Node 22 o superior, Python 3, ffmpeg
-- `pip install kokoro-onnx soundfile numpy` (voz gratis local)
+- `pip install numpy` y una API key de ElevenLabs (plan gratuito: 10.000 caracteres/mes)
 - `npx hyperframes skills` y `npx hyperframes doctor` para comprobar el entorno
 
 ## Archivos
@@ -16,7 +16,8 @@ Todo se genera desde `guion.txt` y los tiempos de la voz: si cambias una frase o
 | Archivo | Qué es |
 |---|---|
 | `guion.txt` | Guion, una frase por línea. Es también el texto de los subtítulos. |
-| `voz.wav` | Voz en off (Kokoro, voz de hombre `em_alex`). |
+| `voz.wav` | Voz en off: ElevenLabs, voz **Liam**, modelo Eleven v4, pausas de 0,25 s como máximo. |
+| `voz-elevenlabs-original.mp3` | Audio tal como lo devuelve ElevenLabs (sirve para reajustar pausas sin gastar caracteres). |
 | `transcript.json` | Tiempos de cada palabra (whisper `large-v3`). |
 | `generar.py` | Script generador: escribe `index.html`, `compositions/mundo.html`, `compositions/subtitulos.html`, `palabras.json` y `sonidos.json`. |
 | `musica.py` | Fondo musical suave generado por código (sin derechos de terceros). |
@@ -26,8 +27,9 @@ Todo se genera desde `guion.txt` y los tiempos de la voz: si cambias una frase o
 ## Pasos (desde esta carpeta)
 
 ```bash
-# 1. Voz (solo si cambias el guion)
-npx hyperframes tts guion.txt --voice em_alex --lang es -o voz.wav
+# 1. Voz de Liam (solo si cambias el guion). Desde la raíz del repositorio:
+ELEVENLABS_API_KEY=tu_clave python3 herramientas-video/voz_elevenlabs.py video-revendedores/
+#    reajustar pausas sin volver a pedir el audio: añade --solo-recortar
 
 # 2. Tiempos de cada palabra (compáralos con guion.txt antes de seguir)
 npx hyperframes transcribe voz.wav --language es --model large-v3 --engine whisper
