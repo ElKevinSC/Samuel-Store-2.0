@@ -1,0 +1,244 @@
+{
+ "duracion": 36.11,
+ "efectos": [
+  {
+   "sfx": "whoosh-cinematic",
+   "t": 0.0,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-1",
+   "t": 0.05,
+   "vol": 0.35
+  },
+  {
+   "sfx": "riser",
+   "t": 0.32,
+   "vol": 0.2,
+   "dur": 0.93
+  },
+  {
+   "sfx": "sparkle",
+   "t": 1.25,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh",
+   "t": 1.5,
+   "vol": 0.33
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 2.25,
+   "vol": 0.45
+  },
+  {
+   "sfx": "whoosh",
+   "t": 4.1,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 4.2,
+   "vol": 0.26
+  },
+  {
+   "sfx": "whoosh",
+   "t": 8.46,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 8.56,
+   "vol": 0.26
+  },
+  {
+   "sfx": "whoosh",
+   "t": 11.64,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 11.74,
+   "vol": 0.26
+  },
+  {
+   "sfx": "whoosh",
+   "t": 20.44,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 20.54,
+   "vol": 0.26
+  },
+  {
+   "sfx": "whoosh",
+   "t": 23.9,
+   "vol": 0.3
+  },
+  {
+   "sfx": "pop",
+   "t": 24,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 4.56,
+   "vol": 0.24
+  },
+  {
+   "sfx": "pop",
+   "t": 5.38,
+   "vol": 0.24
+  },
+  {
+   "sfx": "pop",
+   "t": 6.42,
+   "vol": 0.24
+  },
+  {
+   "sfx": "glitch-1",
+   "t": 6.58,
+   "vol": 0.12
+  },
+  {
+   "sfx": "chime",
+   "t": 2.55,
+   "vol": 0.28
+  },
+  {
+   "sfx": "pop",
+   "t": 8.86,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 9.81,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 10.48,
+   "vol": 0.26
+  },
+  {
+   "sfx": "pop",
+   "t": 11.9,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 12.5,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 13.6,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 15.68,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 16.02,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 16.82,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 17.84,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 18.61,
+   "vol": 0.22
+  },
+  {
+   "sfx": "pop",
+   "t": 19.28,
+   "vol": 0.22
+  },
+  {
+   "sfx": "typing",
+   "t": 21.05,
+   "vol": 0.22,
+   "dur": 0.84
+  },
+  {
+   "sfx": "notification",
+   "t": 22.4,
+   "vol": 0.25
+  },
+  {
+   "sfx": "typing",
+   "t": 22.45,
+   "vol": 0.2,
+   "dur": 0.96
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 24.1,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 24.87,
+   "vol": 0.22
+  },
+  {
+   "sfx": "chime",
+   "t": 26.2,
+   "vol": 0.3
+  },
+  {
+   "sfx": "sparkle",
+   "t": 26.3,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh-cinematic",
+   "t": 26.9,
+   "vol": 0.3
+  },
+  {
+   "sfx": "whoosh",
+   "t": 28.82,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 29.52,
+   "vol": 0.4
+  },
+  {
+   "sfx": "typing",
+   "t": 29.88,
+   "vol": 0.22,
+   "dur": 2.57
+  },
+  {
+   "sfx": "notification",
+   "t": 29.83,
+   "vol": 0.22
+  },
+  {
+   "sfx": "sparkle",
+   "t": 34.26,
+   "vol": 0.26
+  },
+  {
+   "sfx": "chime",
+   "t": 35.12,
+   "vol": 0.28
+  }
+ ]
+}

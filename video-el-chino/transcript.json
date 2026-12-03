@@ -1,0 +1,476 @@
+[
+  {
+    "text": "¿Buscas",
+    "start": 0.05,
+    "end": 0.32,
+    "id": "w0"
+  },
+  {
+    "text": "recargas",
+    "start": 0.32,
+    "end": 0.7,
+    "id": "w1"
+  },
+  {
+    "text": "con",
+    "start": 0.7,
+    "end": 0.85,
+    "id": "w2"
+  },
+  {
+    "text": "descuento?",
+    "start": 0.85,
+    "end": 1.5,
+    "id": "w3"
+  },
+  {
+    "text": "Esto",
+    "start": 1.5,
+    "end": 1.86,
+    "id": "w4"
+  },
+  {
+    "text": "es",
+    "start": 1.86,
+    "end": 1.95,
+    "id": "w5"
+  },
+  {
+    "text": "Centro",
+    "start": 1.95,
+    "end": 2.37,
+    "id": "w6"
+  },
+  {
+    "text": "de",
+    "start": 2.42,
+    "end": 2.54,
+    "id": "w7"
+  },
+  {
+    "text": "Recargas",
+    "start": 2.55,
+    "end": 3.16,
+    "id": "w8"
+  },
+  {
+    "text": "El",
+    "start": 3.16,
+    "end": 3.31,
+    "id": "w9"
+  },
+  {
+    "text": "Chino.",
+    "start": 3.31,
+    "end": 3.96,
+    "id": "w10"
+  },
+  {
+    "text": "1.",
+    "start": 4.2,
+    "end": 4.4,
+    "id": "w11"
+  },
+  {
+    "text": "Promociones",
+    "start": 4.46,
+    "end": 5.27,
+    "id": "w12"
+  },
+  {
+    "text": "especiales.",
+    "start": 5.28,
+    "end": 6.1,
+    "id": "w13"
+  },
+  {
+    "text": "Ofertas",
+    "start": 6.32,
+    "end": 6.52,
+    "id": "w14"
+  },
+  {
+    "text": "y",
+    "start": 6.52,
+    "end": 6.58,
+    "id": "w15"
+  },
+  {
+    "text": "descuentos",
+    "start": 6.58,
+    "end": 7.18,
+    "id": "w16"
+  },
+  {
+    "text": "en",
+    "start": 7.18,
+    "end": 7.3,
+    "id": "w17"
+  },
+  {
+    "text": "tus",
+    "start": 7.3,
+    "end": 7.48,
+    "id": "w18"
+  },
+  {
+    "text": "recargas.",
+    "start": 7.48,
+    "end": 8.22,
+    "id": "w19"
+  },
+  {
+    "text": "2.",
+    "start": 8.56,
+    "end": 8.84,
+    "id": "w20"
+  },
+  {
+    "text": "Rapidez,",
+    "start": 8.86,
+    "end": 9.76,
+    "id": "w21"
+  },
+  {
+    "text": "atención",
+    "start": 9.81,
+    "end": 10.16,
+    "id": "w22"
+  },
+  {
+    "text": "y",
+    "start": 10.42,
+    "end": 10.48,
+    "id": "w23"
+  },
+  {
+    "text": "confianza.",
+    "start": 10.48,
+    "end": 11.44,
+    "id": "w24"
+  },
+  {
+    "text": "3.",
+    "start": 11.74,
+    "end": 11.9,
+    "id": "w25"
+  },
+  {
+    "text": "Juegos,",
+    "start": 11.9,
+    "end": 12.5,
+    "id": "w26"
+  },
+  {
+    "text": "plataformas",
+    "start": 12.5,
+    "end": 13.34,
+    "id": "w27"
+  },
+  {
+    "text": "y",
+    "start": 13.34,
+    "end": 13.35,
+    "id": "w28"
+  },
+  {
+    "text": "streaming",
+    "start": 13.6,
+    "end": 14.08,
+    "id": "w29"
+  },
+  {
+    "text": "en",
+    "start": 14.19,
+    "end": 14.28,
+    "id": "w30"
+  },
+  {
+    "text": "un",
+    "start": 14.3,
+    "end": 14.44,
+    "id": "w31"
+  },
+  {
+    "text": "solo",
+    "start": 14.44,
+    "end": 14.75,
+    "id": "w32"
+  },
+  {
+    "text": "lugar.",
+    "start": 14.75,
+    "end": 15.34,
+    "id": "w33"
+  },
+  {
+    "text": "Roblox,",
+    "start": 15.68,
+    "end": 16.02,
+    "id": "w34"
+  },
+  {
+    "text": "Free",
+    "start": 16.02,
+    "end": 16.34,
+    "id": "w35"
+  },
+  {
+    "text": "Fire,",
+    "start": 16.34,
+    "end": 16.82,
+    "id": "w36"
+  },
+  {
+    "text": "Brawl",
+    "start": 16.82,
+    "end": 17.22,
+    "id": "w37"
+  },
+  {
+    "text": "Stars,",
+    "start": 17.22,
+    "end": 17.84,
+    "id": "w38"
+  },
+  {
+    "text": "Netflix,",
+    "start": 17.84,
+    "end": 18.61,
+    "id": "w39"
+  },
+  {
+    "text": "Spotify",
+    "start": 18.61,
+    "end": 19.21,
+    "id": "w40"
+  },
+  {
+    "text": "y",
+    "start": 19.21,
+    "end": 19.28,
+    "id": "w41"
+  },
+  {
+    "text": "mucho",
+    "start": 19.28,
+    "end": 19.64,
+    "id": "w42"
+  },
+  {
+    "text": "más.",
+    "start": 19.9,
+    "end": 20.14,
+    "id": "w43"
+  },
+  {
+    "text": "4.",
+    "start": 20.54,
+    "end": 20.66,
+    "id": "w44"
+  },
+  {
+    "text": "Te",
+    "start": 20.66,
+    "end": 20.74,
+    "id": "w45"
+  },
+  {
+    "text": "atendemos",
+    "start": 20.8,
+    "end": 21.39,
+    "id": "w46"
+  },
+  {
+    "text": "por",
+    "start": 21.39,
+    "end": 21.59,
+    "id": "w47"
+  },
+  {
+    "text": "WhatsApp",
+    "start": 21.59,
+    "end": 22.13,
+    "id": "w48"
+  },
+  {
+    "text": "y",
+    "start": 22.13,
+    "end": 22.15,
+    "id": "w49"
+  },
+  {
+    "text": "resolvemos",
+    "start": 22.4,
+    "end": 22.85,
+    "id": "w50"
+  },
+  {
+    "text": "tus",
+    "start": 22.86,
+    "end": 23.05,
+    "id": "w51"
+  },
+  {
+    "text": "dudas.",
+    "start": 23.06,
+    "end": 23.63,
+    "id": "w52"
+  },
+  {
+    "text": "5.",
+    "start": 24,
+    "end": 24.1,
+    "id": "w53"
+  },
+  {
+    "text": "Clientes",
+    "start": 24.1,
+    "end": 24.66,
+    "id": "w54"
+  },
+  {
+    "text": "que",
+    "start": 24.66,
+    "end": 24.87,
+    "id": "w55"
+  },
+  {
+    "text": "vuelven",
+    "start": 24.87,
+    "end": 25.36,
+    "id": "w56"
+  },
+  {
+    "text": "porque",
+    "start": 25.36,
+    "end": 25.6,
+    "id": "w57"
+  },
+  {
+    "text": "quedan",
+    "start": 25.86,
+    "end": 26.2,
+    "id": "w58"
+  },
+  {
+    "text": "contentos.",
+    "start": 26.2,
+    "end": 27.06,
+    "id": "w59"
+  },
+  {
+    "text": "Escríbele",
+    "start": 27.1,
+    "end": 27.91,
+    "id": "w60"
+  },
+  {
+    "text": "al",
+    "start": 27.91,
+    "end": 28.09,
+    "id": "w61"
+  },
+  {
+    "text": "chino",
+    "start": 28.09,
+    "end": 28.57,
+    "id": "w62"
+  },
+  {
+    "text": "por",
+    "start": 28.57,
+    "end": 28.66,
+    "id": "w63"
+  },
+  {
+    "text": "WhatsApp",
+    "start": 28.92,
+    "end": 29.6,
+    "id": "w64"
+  },
+  {
+    "text": "al",
+    "start": 29.62,
+    "end": 29.79,
+    "id": "w65"
+  },
+  {
+    "text": "55",
+    "start": 29.83,
+    "end": 30.37,
+    "id": "w66"
+  },
+  {
+    "text": "74",
+    "start": 30.37,
+    "end": 30.92,
+    "id": "w67"
+  },
+  {
+    "text": "16",
+    "start": 30.94,
+    "end": 31.49,
+    "id": "w68"
+  },
+  {
+    "text": "09.",
+    "start": 31.52,
+    "end": 32.4,
+    "id": "w69"
+  },
+  {
+    "text": "Centro",
+    "start": 32.4,
+    "end": 32.89,
+    "id": "w70"
+  },
+  {
+    "text": "de",
+    "start": 32.89,
+    "end": 32.96,
+    "id": "w71"
+  },
+  {
+    "text": "Recargas",
+    "start": 32.96,
+    "end": 33.52,
+    "id": "w72"
+  },
+  {
+    "text": "El",
+    "start": 33.52,
+    "end": 33.66,
+    "id": "w73"
+  },
+  {
+    "text": "Chino.",
+    "start": 33.66,
+    "end": 34.26,
+    "id": "w74"
+  },
+  {
+    "text": "Tu",
+    "start": 34.26,
+    "end": 34.54,
+    "id": "w75"
+  },
+  {
+    "text": "recarga",
+    "start": 34.54,
+    "end": 34.96,
+    "id": "w76"
+  },
+  {
+    "text": "en",
+    "start": 34.96,
+    "end": 35.11,
+    "id": "w77"
+  },
+  {
+    "text": "confianza.",
+    "start": 35.12,
+    "end": 36.1,
+    "id": "w78"
+  }
+]
