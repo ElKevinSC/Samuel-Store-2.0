@@ -20,7 +20,10 @@ VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"  # Liam - Energetic, Social Media Creator
 MODEL_ID = "eleven_v4"
 PAUSA_MAX = 0.25  # segundos de silencio máximo entre frases
 
-texto = " ".join(l.strip() for l in (ROOT / "guion.txt").read_text(encoding="utf-8").splitlines() if l.strip())
+# guion-voz.txt (opcional): el mismo guion escrito como se pronuncia (p. ej. «Samuel Stor»).
+# Los subtítulos siempre salen de guion.txt, bien escritos.
+_fuente = ROOT / "guion-voz.txt" if (ROOT / "guion-voz.txt").exists() else ROOT / "guion.txt"
+texto = " ".join(l.strip() for l in _fuente.read_text(encoding="utf-8").splitlines() if l.strip())
 body = json.dumps({
     "text": texto,
     "model_id": MODEL_ID,
