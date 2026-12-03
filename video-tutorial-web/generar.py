@@ -275,6 +275,8 @@ def build_world_timeline():
              ("g_Call Of Dutty", ("call", 1)), ("g_BloodStrike", ("blood", 1)), ("g_Tiktok", ("tiktok", 1))]
     cam("03-juegos", P("videojuegos", 2), 195, 1850, S0, 0.7)
     for key, w in games:
+        gbx = bx("03-juegos", key)
+        cam("03-juegos", max(P("videojuegos", 2) + 0.75, P(*w) - 0.3), 195, gbx["y"] + gbx["h"] / 2, S0, 0.35)
         hl("03-juegos", key, P(*w), 0.9)
     # --- 4 · Streaming
     show("04-streaming", P("streaming", 3) - 0.15, 195, 1700, S0)
