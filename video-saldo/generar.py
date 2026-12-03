@@ -458,8 +458,10 @@ def build_world_timeline():
     tl.set("#world", 0, **cam(560, 970, 1.05))
     tl.to("#world", 0.0, 0.8, "power3.out", **cam(560, 960, 1.0))
     times = [0.0, P("comprobante", 1), P("cada"), P("pedido")]
+    tl.fromto("#hk-r0", 0, 0.01, {"y": 0, "opacity": 1}, {"y": 0, "opacity": 1}, "none")
     for i, t in enumerate(times):
-        tl.fromto(f"#hk-r{i}", t, 0.4, {"y": -260, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(1.6)")
+        if i:
+            tl.fromto(f"#hk-r{i}", t, 0.4, {"y": -260, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(1.6)")
     a('scared("#p", 0.15);')
     a(f'shake("#hk-phone", {P("pedido"):.3f}, 0.4, 12);')
     # «Llegó el saldo»: los comprobantes se convierten en la tarjeta «Mi saldo»
@@ -731,7 +733,8 @@ WORLD_CSS = f"""
 .cal {{ margin-top:24px; border-radius:34px; overflow:hidden; border:6px solid #e2e8f0; height:450px; }}
 .calh {{ height:120px; background:#b45309; color:#fff; font-weight:900; font-size:58px; display:flex; align-items:center; justify-content:center; }}
 .calb {{ height:318px; display:flex; align-items:center; justify-content:center; background:#fff; }}
-.calplus {{ font-weight:900; font-size:150px; color:#15803d; opacity:0; white-space:nowrap; }}
+#s3-pay, #s5-btn {{ opacity:1; }}
+.calplus {{ font-weight:900; font-size:120px; color:#15803d; opacity:0; white-space:nowrap; }}
 .flegal {{ position:absolute; width:940px; text-align:center; font-weight:800; font-size:58px; line-height:1.15; color:#cbd5e1; opacity:0; }}
 .cursor {{ position:absolute; width:96px; height:96px; z-index:50; }}
 .cursor-svg {{ position:absolute; left:0; top:0; fill:#fff; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }}
