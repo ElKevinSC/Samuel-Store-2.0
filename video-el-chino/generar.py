@@ -256,7 +256,7 @@ S = {1: (70, 2650, 940, 760), 2: (1590, 2650, 940, 760), 3: (70, 5170, 940, 1000
      5: (830, 7690, 940, 900)}
 FIN_Y = 9200
 FIN_CX = 1300
-FIN_DRAGON = (1720, 10440)
+FIN_DRAGON = (1650, 9760)
 CUST = {"c1": (1080, 8480), "c2": (1300, 8480), "c3": (1520, 8480)}  # clientes en la escena 5
 
 
@@ -425,9 +425,9 @@ def s5():
 def final_stage():
     cx = FIN_CX
     return f"""
-<div id="fin-logo" class="logo-card fin" style="left:{cx - 330}px;top:{FIN_Y}px;width:660px;height:660px"><img src="assets/logo-el-chino.jpg" alt="Centro de Recargas El Chino"/></div>
-<div id="fin-num" class="fnum" style="left:{cx - 470}px;top:{FIN_Y + 700}px">{icon('message-circle', 84, '#fff', 2.4)}<span id="fin-num-t">+502 5574 1609</span></div>
-<div id="fin-tag" class="ftag" style="left:{cx - 470}px;top:{FIN_Y + 880}px"><span>Tu recarga, en confianza</span></div>"""
+<div id="fin-logo" class="logo-card fin" style="left:{cx - 460}px;top:{FIN_Y}px;width:560px;height:560px"><img src="assets/logo-el-chino.jpg" alt="Centro de Recargas El Chino"/></div>
+<div id="fin-num" class="fnum" style="left:{cx - 470}px;top:{FIN_Y + 600}px">{icon('message-circle', 84, '#fff', 2.4)}<span id="fin-num-t">+502 5574 1609</span></div>
+<div id="fin-tag" class="ftag" style="left:{cx - 470}px;top:{FIN_Y + 790}px"><span>Tu recarga, en confianza</span></div>"""
 
 
 def hi_segments():
@@ -610,7 +610,7 @@ def build_world_timeline():
     t_wa = P("whatsapp", 2)
     tl.to("#world", t_es, min(0.7, t_wa - 0.15 - t_es), "power2.inOut", **cam(1300, 5200, 0.1))
     draw("s5-fin", t_es, 0.6)
-    tl.to("#world", t_wa - 0.1, 0.65, "power3.inOut", **cam(FIN_CX, FIN_Y + 520, 0.88))
+    tl.to("#world", t_wa - 0.1, 0.65, "power3.inOut", **cam(FIN_CX, FIN_Y + 455, 0.95))
     a(f'travelBlur({t_wa - 0.1:.3f}, 0.65);')
     tl.fromto("#fin-logo", t_wa + 0.2, 0.45, {"scale": 1.6, "opacity": 0}, {"scale": 1, "opacity": 1}, "power4.in")
     tl.fromto("#fin-num", P("cincuenta"), 0.4, {"y": 60, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
@@ -705,10 +705,9 @@ WORLD_CSS = f"""
   font-weight:900; font-size:54px; opacity:0; }}
 .benefs {{ margin-top:26px; display:flex; flex-direction:column; gap:20px; }}
 .benef {{ height:150px; border-radius:34px; display:flex; align-items:center; gap:26px; padding:0 34px; color:#fff; font-weight:900; font-size:64px; opacity:0; }}
-.cats {{ margin-top:22px; display:flex; gap:14px; }}
-.cat {{ flex:1; height:96px; border-radius:26px; background:linear-gradient(135deg,{CYAN_DK},#0b3b4a); color:#fff; display:flex; align-items:center;
-  justify-content:center; gap:10px; font-weight:900; font-size:46px; opacity:0; }}
-.cat:nth-child(2) {{ flex:1.35; }}
+.cats {{ margin-top:22px; display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:12px; }}
+.cat {{ height:140px; border-radius:26px; background:linear-gradient(135deg,{CYAN_DK},#0b3b4a); color:#fff; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:4px; font-weight:900; font-size:46px; opacity:0; white-space:nowrap; }}
 .grid2 {{ margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }}
 .pcard {{ height:150px; border-radius:28px; overflow:hidden; opacity:0; box-shadow:0 10px 24px rgba(0,0,0,.18); }}
 .pcard span {{ width:100%; height:100%; display:flex; align-items:center; padding:0 26px; color:#fff; font-weight:900; font-size:52px; white-space:nowrap; }}

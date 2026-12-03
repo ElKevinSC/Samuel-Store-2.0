@@ -55,10 +55,9 @@
   font-weight:900; font-size:54px; opacity:0; }
 .benefs { margin-top:26px; display:flex; flex-direction:column; gap:20px; }
 .benef { height:150px; border-radius:34px; display:flex; align-items:center; gap:26px; padding:0 34px; color:#fff; font-weight:900; font-size:64px; opacity:0; }
-.cats { margin-top:22px; display:flex; gap:14px; }
-.cat { flex:1; height:96px; border-radius:26px; background:linear-gradient(135deg,#0E7490,#0b3b4a); color:#fff; display:flex; align-items:center;
-  justify-content:center; gap:10px; font-weight:900; font-size:46px; opacity:0; }
-.cat:nth-child(2) { flex:1.35; }
+.cats { margin-top:22px; display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:12px; }
+.cat { height:140px; border-radius:26px; background:linear-gradient(135deg,#0E7490,#0b3b4a); color:#fff; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:4px; font-weight:900; font-size:46px; opacity:0; white-space:nowrap; }
 .grid2 { margin-top:24px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
 .pcard { height:150px; border-radius:28px; overflow:hidden; opacity:0; box-shadow:0 10px 24px rgba(0,0,0,.18); }
 .pcard span { width:100%; height:100%; display:flex; align-items:center; padding:0 26px; color:#fff; font-weight:900; font-size:52px; white-space:nowrap; }
@@ -181,9 +180,9 @@
   <path d="m18 15-2-2" />
   <path d="m15 18-2-2" /></svg></div><span  class="win-title">Clientes contentos</span></div><div class="stage5"></div></div>
   
-<div id="fin-logo" class="logo-card fin" style="left:970px;top:9200px;width:660px;height:660px"><img src="assets/logo-el-chino.jpg" alt="Centro de Recargas El Chino"/></div>
-<div id="fin-num" class="fnum" style="left:830px;top:9900px"><svg  width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span id="fin-num-t">+502 5574 1609</span></div>
-<div id="fin-tag" class="ftag" style="left:830px;top:10080px"><span>Tu recarga, en confianza</span></div>
+<div id="fin-logo" class="logo-card fin" style="left:840px;top:9200px;width:560px;height:560px"><img src="assets/logo-el-chino.jpg" alt="Centro de Recargas El Chino"/></div>
+<div id="fin-num" class="fnum" style="left:830px;top:9800px"><svg  width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span id="fin-num-t">+502 5574 1609</span></div>
+<div id="fin-tag" class="ftag" style="left:830px;top:9990px"><span>Tu recarga, en confianza</span></div>
   <div id="c1" class="actor" style="left:930px;top:7980px">
 <svg id="c1-rig" class="rig" viewBox="0 0 300 500" width="300" height="500" overflow="visible" style="transform-origin:150px 490px">
   <ellipse cx="150" cy="494" rx="90" ry="12" fill="rgba(148,163,184,.30)"/>
@@ -529,7 +528,7 @@
     tl.fromTo("#hub-ring", {"scale": 0.4, "opacity": 0.9}, {"scale": 1.6, "opacity": 0, "immediateRender": false, "duration": 0.8, "ease": "power2.out"}, 2.250);
     shake("#hub-logo", 2.250, 0.35, 16);
     dragonCheer("#d", 3.310);
-    tl.set("#d", {"x": 1490, "y": 9060, "scale": 0.8}, 5.000);
+    tl.set("#d", {"x": 1420, "y": 8380, "scale": 0.8}, 5.000);
     tl.fromTo("#hi-hook-n1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.7, "ease": "power2.inOut"}, 4.050);
     tl.fromTo("#node1", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 4.150);
     tl.fromTo("#node1-fill", {"scale": 0}, {"scale": 1, "duration": 0.35, "ease": "power2.out"}, 4.350);
@@ -608,7 +607,7 @@
     celebrate("#c3", 26.400, 0);
     tl.to("#world", {"x": 410.0, "y": 440.0, "scale": 0.1, "duration": 0.7, "ease": "power2.inOut"}, 26.900);
     tl.fromTo("#hi-s5-fin", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 26.900);
-    tl.to("#world", {"x": -604.0, "y": -7593.6, "scale": 0.88, "duration": 0.65, "ease": "power3.inOut"}, 28.820);
+    tl.to("#world", {"x": -695.0, "y": -8212.2, "scale": 0.95, "duration": 0.65, "ease": "power3.inOut"}, 28.820);
     travelBlur(28.820, 0.65);
     tl.fromTo("#fin-logo", {"scale": 1.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.45, "ease": "power4.in"}, 29.120);
     tl.fromTo("#fin-num", {"y": 60, "opacity": 0}, {"y": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2)"}, 29.830);
