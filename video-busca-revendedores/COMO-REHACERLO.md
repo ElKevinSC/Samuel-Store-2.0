@@ -66,8 +66,9 @@ Para ver y retocar la animación en el navegador: `npx hyperframes preview`.
 - **Un solo mundo y una sola cámara:** gancho (amigos que piden recargas), logo con la insignia REVENDEDOR, pasos 1-4
   (precio especial, Mi negocio, pago con saldo, WhatsApp) y final con requisitos, web y avisos.
 - **Palabras que golpean:** función `slam()` en `build_world_timeline()` («¡VÉNDESELAS TÚ!», «PRECIO ESPECIAL»…).
-- **Voz:** se generó con Liam y después se **recortó** la frase «No reclutas a nadie…» directamente del audio (sin
-  regenerar, porque la cuota de ElevenLabs estaba agotada). Si vuelves a generar la voz, `guion-voz.txt` ya no la tiene.
+- **Voz:** Liam (modelo Eleven v4) generada a través de **Vibi** (`api.vibi.pro`), porque la cuota gratuita de
+  ElevenLabs se agotó: `python3 herramientas-video/voz_elevenlabs.py video-busca-revendedores/ --vibi`
+  (clave en `VIBI_API_KEY`; en la nube la inyecta el proxy).
 - **Normas de WhatsApp:** sin streaming, sin cifras de ganancias, juegos solo como texto (sin logos) y la tarjeta
   «Tus ganancias dependen de tus ventas · Los juegos son marcas de sus dueños».
 
