@@ -249,14 +249,13 @@ PLAYER_FEET = (205, 1420)
 LOGO = (1150, 420, 860, 616)
 MASC_FEET = (2280, 1420)
 NODE_R = 170
-NODES = {1: (540, 1980), 2: (2060, 1980), 3: (540, 4500), 4: (2060, 4500), 5: (1300, 7020)}
-NODE_TXT = {1: "1", 2: "2", 3: "3", 4: "4", 5: "✓"}
-S = {1: (70, 2650, 940, 860), 2: (1590, 2650, 940, 760), 3: (70, 5170, 940, 760), 4: (1590, 5170, 940, 860),
-     5: (830, 7690, 940, 760)}
-FIN_Y = 9200
+NODES = {1: (540, 1980), 2: (2060, 1980), 3: (540, 4500), 4: (2060, 4500)}
+NODE_TXT = {1: "1", 2: "2", 3: "3", 4: "4"}
+S = {1: (70, 2650, 940, 860), 2: (1590, 2650, 940, 760), 3: (70, 5170, 940, 760), 4: (1590, 5170, 940, 860)}
+FIN_Y = 7000
 FIN_CX = 1300
-FIN_PLAYER = (880, 10360)
-FIN_MASC = (1720, 10360)
+FIN_PLAYER = (880, 8160)
+FIN_MASC = (1720, 8160)
 
 
 def cam(cx, cy, s):
@@ -365,15 +364,6 @@ def s4():
 </div>""", "chat")
 
 
-def s5():
-    step = lambda k, ic, t: f'<div id="s5-{k}" class="flow-step">{icon(ic, 84, "#fff", 2.2)}<span>{t}</span></div>'
-    arr = lambda k: f'<div id="s5-a{k}" class="flow-arr">{icon("arrow-right", 64, GOLD, 3)}</div>'
-    return win("s5", 5, f"""
-{head('shield-check', 'Sin reclutar a nadie')}
-<div class="flow">{step('st', 'store', 'Samuel Store')}{arr(1)}{step('tu', 'user', 'Tú')}{arr(2)}{step('cl', 'users', 'Tus clientes')}</div>
-<div id="s5-chip" class="schip">{icon('circle-check', 50, '#14532d', 2.6)}<span>Compras y vendes tú</span></div>""")
-
-
 def final_stage():
     cx = FIN_CX
     return f"""
@@ -383,7 +373,7 @@ def final_stage():
 <div id="fin-addr" class="faddr" style="left:{cx - 470}px;top:{FIN_Y + 150}px">{icon('globe', 60, '#0071CE', 2.4)}<span id="fin-url" class="url"></span><span id="fin-caret" class="caret"></span></div>
 <img id="fin-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:{cx - 300}px;top:{FIN_Y + 320}px;width:600px;height:430px"/>
 <div id="fin-badge" class="rbadge" style="left:{cx - 300}px;top:{FIN_Y + 770}px;width:600px;height:110px">{icon('crown', 60, GOLD_DK, 2.6)}<span>REVENDEDOR</span></div>
-<div id="fin-legal" class="flegal" style="left:{cx - 470}px;top:{FIN_Y + 1220}px">Ganancias no garantizadas. Free Fire, Roblox y demás juegos son marcas de sus dueños; Samuel Store no está afiliada a ellos.</div>"""
+<div id="fin-legal" class="fnote" style="left:{cx - 520}px;top:{FIN_Y + 1215}px">{icon('info', 46, '#7dd3fc', 2.4)}<div><span>Tus ganancias dependen de tus ventas.</span><span>Los juegos son marcas de sus dueños.</span></div></div>"""
 
 
 def hi_segments():
@@ -398,9 +388,7 @@ def hi_segments():
         "n3-s3": f"M{n[3][0]} {n[3][1] + NODE_R} L{n[3][0]} {S[3][1]}",
         "s3-n4": f"M{S[3][0] + S[3][2]} {S[3][1] + 120} L{n[4][0] - 300} {S[3][1] + 120} L{n[4][0] - 300} {n[4][1]} L{n[4][0] - NODE_R} {n[4][1]}",
         "n4-s4": f"M{n[4][0]} {n[4][1] + NODE_R} L{n[4][0]} {S[4][1]}",
-        "s4-n5": f"M{n[4][0]} {S[4][1] + S[4][3]} L{n[4][0]} {n[5][1] - 400} L{n[5][0]} {n[5][1] - 400} L{n[5][0]} {n[5][1] - NODE_R}",
-        "n5-s5": f"M{n[5][0]} {n[5][1] + NODE_R} L{n[5][0]} {S[5][1]}",
-        "s5-fin": f"M{n[5][0]} {S[5][1] + S[5][3]} L{n[5][0]} {FIN_Y}",
+        "s4-fin": f"M{n[4][0]} {S[4][1] + S[4][3]} L{n[4][0]} {FIN_Y - 250} L{FIN_CX} {FIN_Y - 250} L{FIN_CX} {FIN_Y}",
     }
 
 
@@ -552,22 +540,11 @@ def build_world_timeline():
     tl.set("#s4-st", E("whatsapp") + 0.25, textContent="en línea")
     slam("DIRECTO", P("directo"), 0.5)
 
-    # --- 5 · Sin reclutar a nadie: compras a precio especial y vendes tú
-    node(5, P("no"), "s4-n5", P("no") + 0.05)
-    station(5, P("no"), "s5")
-    slam("SIN RECLUTAR", P("reclutas"), 0.6)
-    pop("#s5-st", P("compras"))
-    pop("#s5-a1", P("precio") + 0.1)
-    pop("#s5-tu", P("especial"))
-    pop("#s5-a2", P("vendes") - 0.1)
-    pop("#s5-cl", P("vendes"))
-    pop("#s5-chip", P("tu", 2) if False else E("vendes") + 0.1)
-
     # --- FINAL: requisitos, web, logo y avisos
     t_ne = P("necesitas")
     tl.to("#world", t_ne - 0.1, 0.7, "power3.inOut", **cam(FIN_CX, FIN_Y + 660, 0.78))
     a(f'travelBlur({t_ne - 0.1:.3f}, 0.7);')
-    draw("s5-fin", t_ne - 0.2, 0.6)
+    draw("s4-fin", t_ne - 0.2, 0.6)
     pop("#fin-r18", P("dieciocho"))
     pop("#fin-r200", P("doscientos"))
     t_sa = P("samuelstore")
@@ -604,7 +581,6 @@ def world_html():
   {s3()}
   <div id="s4-ring" class="ring gold" style="left:{x4 + w4 / 2 - 700}px;top:{y4 + h4 / 2 - 700}px"></div>
   {s4()}
-  {s5()}
   {final_stage()}
   <div id="p" class="actor" style="left:{PLAYER_FEET[0] - 150}px;top:{PLAYER_FEET[1] - 500}px">{amigo('p', BLUE_DK, '#004f91', BLUE)}</div>
   <div id="m" class="actor" style="left:{MASC_FEET[0] - 150}px;top:{MASC_FEET[1] - 500}px">{mascota('m')}</div>
@@ -754,7 +730,9 @@ WORLD_CSS = f"""
 .slam {{ position:absolute; left:0; right:0; top:1290px; display:flex; justify-content:center; pointer-events:none; opacity:0; z-index:20; }}
 .slam span {{ padding:14px 40px; border-radius:26px; background:linear-gradient(135deg,#fcd34d,{GOLD}); color:{GOLD_DK}; font-weight:900;
   font-size:104px; letter-spacing:.02em; white-space:nowrap; box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(245,179,1,.55); }}
-.flegal {{ position:absolute; width:940px; text-align:center; font-weight:800; font-size:50px; line-height:1.15; color:#cbd5e1; opacity:0; }}
+.fnote {{ position:absolute; width:1040px; display:flex; align-items:center; gap:18px; padding:18px 28px; border-radius:28px;
+  background:rgba(15,23,42,.72); border:2px solid rgba(125,211,252,.35); box-shadow:0 0 30px rgba(0,163,255,.18); opacity:0; }}
+.fnote div {{ display:flex; flex-direction:column; gap:2px; font-weight:700; font-size:46px; line-height:1.15; color:#cbd5e1; white-space:nowrap; }}
 .cursor {{ position:absolute; width:96px; height:96px; z-index:50; }}
 .cursor-svg {{ position:absolute; left:0; top:0; fill:#fff; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }}
 .cursor-ring {{ position:absolute; left:-40px; top:-40px; width:100px; height:100px; border-radius:50%; border:8px solid {BLUE}; opacity:0; }}
@@ -898,9 +876,9 @@ def mundo_composition():
 
 KEYWORDS = {
     "recargas", "vendeselas", "uno", "dos", "tres", "cuatro", "especiales", "negocio", "pedidos", "meta", "saldo",
-    "comprobante", "whatsapp", "reclutas", "vendes", "18", "q200", "samuelstoreonline", "juegos",
+    "comprobante", "whatsapp", "18", "q200", "samuelstoreonline", "juegos",
 }
-GOLD_KEYS = {"vendeselas", "especiales", "reclutas", "18", "q200"}
+GOLD_KEYS = {"vendeselas", "especiales", "18", "q200"}
 # Varias palabras habladas -> un solo bloque de subtítulo
 DISPLAY_MERGE = [
     (["samuelstore", "punto", "online"], "samuelstore.online"),
@@ -1050,11 +1028,11 @@ def sfx_cues():
     add("impact-bass-1", 0.0, 0.35)
     add("notification", P("piden"), 0.2)
     add("notification", P("recargas", 1), 0.2)
-    for t in (P("vendeselas"), P("especiales") + 0.1, P("negocio"), P("comprobante"), P("directo"), P("reclutas")):
+    for t in (P("vendeselas"), P("especiales") + 0.1, P("negocio"), P("comprobante"), P("directo")):
         add("impact-bass-2", t + 0.18, 0.32)
     add("whoosh", P("samuel") - 0.3, 0.3)
     add("impact-bass-1", P("samuel") + 0.25, 0.4)
-    for w in ("uno", "dos", "tres", "cuatro", "no"):
+    for w in ("uno", "dos", "tres", "cuatro"):
         add("whoosh", P(w) - 0.1, 0.28)
     for i in range(4):
         add("whoosh-short", P("recargas", 2) + 0.12 * i, 0.12)
@@ -1063,8 +1041,6 @@ def sfx_cues():
     add("click", P("saldo"), 0.45)
     add("typing", P("te", 2) + 0.2, 0.2, P("directo") - P("te", 2))
     add("notification", P("whatsapp"), 0.22)
-    for w in ("compras", "especial", "vendes"):
-        add("pop", P(w), 0.24)
     add("whoosh-cinematic", P("necesitas") - 0.1, 0.28)
     add("pop", P("dieciocho"), 0.3)
     add("pop", P("doscientos"), 0.3)
