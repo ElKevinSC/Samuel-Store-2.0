@@ -250,9 +250,9 @@ LOGO = (1150, 420, 860, 616)
 MASC_FEET = (2280, 1420)
 NODE_R = 170
 NODES = {1: (540, 1980), 2: (2060, 1980), 3: (540, 4500), 4: (2060, 4500), 5: (1300, 7020)}
-NODE_TXT = {1: "1", 2: "2", 3: "3", 4: "4", 5: "+"}
+NODE_TXT = {1: "1", 2: "2", 3: "3", 4: "4", 5: "5"}
 S = {1: (70, 2650, 940, 900), 2: (1590, 2650, 940, 1000), 3: (70, 5170, 940, 960), 4: (1590, 5170, 940, 760),
-     5: (830, 7690, 940, 760)}
+     5: (830, 7690, 940, 820)}
 FIN_Y = 9200
 FIN_CX = 1300
 FIN_PLAYER = (880, 10360)
@@ -327,12 +327,12 @@ CAT = [("ff", "Free Fire", "linear-gradient(135deg,#ea580c,#9d174d)"), ("rb", "R
        ("bs", "Brawl Stars", "linear-gradient(135deg,#7e22ce,#3b0a63)"), ("cr", "Clash Royale", "linear-gradient(135deg,#1d4ed8,#0c2a6b)")]
 
 
-STREAMS = [("nf", "Netflix", "linear-gradient(135deg,#dc2626,#5b0408)", ("netflix", 2)),
-           ("dp", "Disney+", "linear-gradient(135deg,#1e3a8a,#0b1640)", ("disney", 2)),
-           ("pv", "Prime Video", "linear-gradient(135deg,#0369a1,#0b2f4f)", ("prime", 1)),
-           ("hb", "HBO Max", "linear-gradient(135deg,#6d28d9,#2e1065)", ("hbo", 1)),
-           ("sp", "Spotify", "linear-gradient(135deg,#15803d,#064e1f)", ("spotify", 2)),
-           ("yt", "YouTube", "linear-gradient(135deg,#b91c1c,#450a0a)", ("youtube", 1))]
+STREAMS = [("nf", "Netflix", "linear-gradient(135deg,#dc2626,#5b0408)", ("netflix", 2, 0)),
+           ("dp", "Disney+", "linear-gradient(135deg,#1e3a8a,#0b1640)", ("disney", 2, 0)),
+           ("pv", "Prime Video", "linear-gradient(135deg,#0369a1,#0b2f4f)", ("muchas", 1, 0)),
+           ("hb", "HBO Max", "linear-gradient(135deg,#6d28d9,#2e1065)", ("muchas", 1, 0.15)),
+           ("sp", "Spotify", "linear-gradient(135deg,#15803d,#064e1f)", ("muchas", 1, 0.3)),
+           ("yt", "YouTube", "linear-gradient(135deg,#b91c1c,#450a0a)", ("muchas", 1, 0.45))]
 
 
 def s1():
@@ -382,9 +382,10 @@ def s4():
 def s5():
     return win("s5", 5, f"""
 {head('briefcase', 'Mi negocio', 'id="s5-title"')}
+<div id="s5-act" class="actbox">{icon('tv', 60, '#0071CE', 2.4)}<span>Cuentas activas</span><b>{roller('s5-n', 1, 80, '#0071CE')}</b></div>
 <div id="s5-row" class="exprow"><div class="ex-l"><span class="ex-n">Netflix · Ana</span><span id="s5-ven" class="ex-v">Vence en 3 días</span></div>
-  <div id="s5-btn" class="minibtn gold">{icon('refresh-cw', 50, GOLD_DK, 2.6)}<span>Renovar</span></div></div>
-<div id="s5-row2" class="exprow"><div class="ex-l"><span class="ex-n">Spotify · Luis</span><span class="ex-v ok">Activa · 24 días</span></div></div>""")
+  <div id="s5-btn" class="minibtn gold">{icon('wallet', 50, GOLD_DK, 2.6)}<span>Renovar</span></div></div>
+<div id="s5-plus" class="plus30">+30 días</div>""")
 
 
 def final_stage():
@@ -520,13 +521,13 @@ def build_world_timeline():
     node(1, P("uno"), "hook-n1", P("precios"))
     station(1, P("precios"), "s1")
     slam("PRECIO REVENDEDOR", P("revendedor", 1), 0.6)
-    for k, _, _, w in STREAMS:
-        t = P(*w)
+    for k, _, _, (wd, wn, off) in STREAMS:
+        t = P(wd, wn) + off
         pop(f"#s1-{k}", t - 0.05)
         tl.to(f"#s1-{k}-tag", t + 0.2, 0.15, "power2.in", scaleX=0)
         tl.set(f"#s1-{k}-tag-t", t + 0.35, textContent="Revendedor")
         tl.to(f"#s1-{k}-tag", t + 0.35, 0.2, "back.out(2)", scaleX=1, backgroundColor=GOLD, color=GOLD_DK)
-    pop("#s1-mas", P("mas"))
+    pop("#s1-mas", P("mas") + 0.2)
 
     # --- 2 · Pagas con saldo y, si hay cuentas, se entregan al instante
     node(2, P("dos"), "s1-n2", P("pagas"))
@@ -541,7 +542,7 @@ def build_world_timeline():
     tl.to("#cursor", P("si") , 0.2, "power1.in", opacity=0)
     pop("#s2-stock", P("disponibles"))
     tl.to("#world", P("disponibles"), 0.5, "power2.inOut", **cam(*scen(2), 0.9))
-    t_in = P("instante")
+    t_in = P("instante", 1)
     tl.fromto("#s2-card", P("entregan"), 0.5, {"y": -300, "rotation": -10, "opacity": 0, "scale": 0.6}, {"y": 0, "rotation": 0, "opacity": 1, "scale": 1}, "back.out(1.4)")
     slam("AL INSTANTE", t_in, 0.5)
 
@@ -571,23 +572,25 @@ def build_world_timeline():
     a(f'typeText("#s4-wa-t", "•••• ••••", {P("whatsapp", 2) + 0.05:.3f}, {E("whatsapp", 2) + 0.2:.3f});')
     pop("#s4-ok", E("whatsapp", 2) + 0.2)
 
-    # --- 5 · Mi negocio: cuentas por vencer, renovar a tiempo
-    node(5, P("mi"), "s4-n5", P("mi") + 0.05)
-    station(5, P("mi"), "s5")
+    # --- 5 · Mi negocio: cuentas activas y por vencer · renovar con saldo suma los días al instante
+    node(5, P("cinco"), "s4-n5", P("en", 2))
+    station(5, P("en", 2), "s5")
     tl.fromto("#s5-title", P("negocio"), 0.4, {"color": "#0b0e14", "scale": 1.12}, {"color": "#0071CE", "scale": 1}, "back.out(2)")
-    pop("#s5-row", P("cuentas", 2))
-    pop("#s5-row2", P("cuentas", 2) + 0.2)
+    pop("#s5-act", P("tus", 2))
+    a(f'roll("#s5-n", 80, "0", "8", {P("activas"):.3f}, 0.6, "power2.out");')
+    pop("#s5-row", P("cuales"))
     tl.fromto("#s5-ven", P("vencer"), 0.4, {"color": "#334155"}, {"color": "#b45309"}, "power1.out")
     x5, y5, w5, h5 = S[5]
-    rb = (x5 + w5 - 40 - 130, y5 + 34 + 96 + 24 + 80)
-    tl.set("#cursor", P("vencer"), x=x5 + 600, y=y5 + 600, opacity=0)
-    tl.to("#cursor", P("vencer") + 0.05, 0.2, "power1.out", opacity=1)
-    a(f"click({P('vencer') + 0.1:.3f}, {P('renovarlas'):.3f}, {rb[0]}, {rb[1]});")
-    tl.to("#s5-btn", P("renovarlas"), 0.25, "power1.out", backgroundColor="#22c55e")
-    tl.set("#s5-ven", P("renovarlas") + 0.2, textContent="Renovada · 30 días")
-    tl.to("#s5-ven", P("renovarlas") + 0.2, 0.3, "power1.out", color="#15803d")
-    slam("RENUEVA A TIEMPO", P("tiempo"), 0.5)
-    tl.to("#cursor", P("tiempo") + 0.2, 0.2, "power1.in", opacity=0)
+    rb = (x5 + w5 - 40 - 130, y5 + 34 + 96 + 24 + 150 + 24 + 80)
+    tl.set("#cursor", P("renuevas"), x=x5 + 600, y=y5 + 700, opacity=0)
+    tl.to("#cursor", P("renuevas") + 0.05, 0.2, "power1.out", opacity=1)
+    a(f"click({P('renuevas') + 0.1:.3f}, {P('saldo', 2):.3f}, {rb[0]}, {rb[1]});")
+    tl.to("#s5-btn", P("saldo", 2), 0.25, "power1.out", backgroundColor="#22c55e")
+    tl.fromto("#s5-plus", P("suman"), 0.5, {"scale": 2.2, "opacity": 0}, {"scale": 1, "opacity": 1}, "power4.in")
+    tl.set("#s5-ven", P("suman") + 0.3, textContent="Renovada · +30 días")
+    tl.to("#s5-ven", P("suman") + 0.3, 0.3, "power1.out", color="#15803d")
+    slam("+30 DÍAS AL INSTANTE", P("instante", 2), 0.5)
+    tl.to("#cursor", P("instante", 2) + 0.2, 0.2, "power1.in", opacity=0)
 
     # --- FINAL
     t_hz = P("hazte")
@@ -792,6 +795,10 @@ WORLD_CSS = f"""
 .minibtn {{ height:110px; border-radius:30px; display:flex; align-items:center; justify-content:center; gap:14px; font-weight:900; font-size:50px; color:#fff; }}
 .minibtn.blue {{ background:#0071CE; }} .minibtn.green {{ background:#0e7a43; }}
 .minibtn.gold {{ background:linear-gradient(135deg,#fcd34d,{GOLD}); color:{GOLD_DK}; width:260px; flex:none; }}
+.actbox {{ margin-top:24px; height:150px; border-radius:30px; background:#eef6ff; border:4px solid #bfdbfe; display:flex; align-items:center;
+  gap:18px; padding:0 30px; font-weight:900; font-size:54px; color:#0b0e14; opacity:0; }}
+.actbox b {{ margin-left:auto; display:flex; }}
+.plus30 {{ margin-top:26px; text-align:center; font-weight:900; font-size:96px; color:#15803d; opacity:0; }}
 .exprow {{ margin-top:24px; height:160px; border-radius:30px; background:#f8fafc; border:4px solid #e2e8f0; display:flex; align-items:center;
   gap:16px; padding:0 22px 0 30px; opacity:0; }}
 .ex-l {{ flex:1; display:flex; flex-direction:column; gap:6px; }}
@@ -943,9 +950,9 @@ def mundo_composition():
 KEYWORDS = {
     "netflix", "disney", "spotify", "vendes", "uno", "dos", "tres", "cuatro", "revendedor", "primevideo", "hbomax",
     "youtube", "saldo", "instante", "correo", "contrasena", "perfil", "pin", "whatsapp", "anota", "nombre", "negocio",
-    "vencer", "renovarlas", "samuelstoreonline", "dudas", "clientes",
+    "vencer", "activas", "suman", "renuevas", "samuelstoreonline", "dudas", "clientes", "muchas", "cinco",
 }
-GOLD_KEYS = {"vendes", "revendedor", "instante", "renovarlas"}
+GOLD_KEYS = {"vendes", "revendedor", "instante", "suman"}
 # Varias palabras habladas -> un solo bloque de subtítulo
 DISPLAY_MERGE = [
     (["samuelstore", "punto", "online"], "samuelstore.online"),
@@ -1095,14 +1102,14 @@ def sfx_cues():
     add("impact-bass-1", 0.0, 0.35)
     add("notification", P("disney", 1), 0.2)
     add("notification", P("spotify", 1), 0.2)
-    for t in (P("tu", 1), P("revendedor", 1), P("instante"), P("tiempo")):
+    for t in (P("tu", 1), P("revendedor", 1), P("instante", 1), P("instante", 2)):
         add("impact-bass-2", t + 0.18, 0.3)
     add("whoosh", P("samuel") - 0.3, 0.3)
     add("impact-bass-1", P("samuel") + 0.25, 0.38)
-    for w in ("uno", "dos", "tres", "cuatro", "mi"):
+    for w in ("uno", "dos", "tres", "cuatro", "cinco"):
         add("whoosh", P(w) - 0.1, 0.28)
-    for _, _, _, w in STREAMS:
-        add("pop", P(*w), 0.2)
+    for _, _, _, (wd, wn, off) in STREAMS:
+        add("pop", P(wd, wn) + off, 0.18)
     add("click", P("saldo"), 0.45)
     add("pop", P("disponibles"), 0.22)
     add("whoosh-short", P("entregan"), 0.25)
@@ -1114,7 +1121,9 @@ def sfx_cues():
     add("typing", P("nombre") + 0.05, 0.2, 0.4)
     add("typing", P("whatsapp", 2) + 0.05, 0.2, 0.5)
     add("chime", E("whatsapp", 2) + 0.2, 0.22)
-    add("click", P("renovarlas"), 0.45)
+    add("pop", P("activas"), 0.22)
+    add("click", P("saldo", 2), 0.45)
+    add("chime", P("suman"), 0.28)
     add("whoosh-cinematic", P("hazte") - 0.1, 0.28)
     add("typing", P("samuelstore"), 0.2, E("online") - P("samuelstore"))
     add("notification", P("dudas"), 0.22)
