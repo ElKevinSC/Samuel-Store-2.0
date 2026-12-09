@@ -1,0 +1,956 @@
+[
+  {
+    "text": "¿Tus",
+    "start": 0.05,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "clientes",
+    "start": 0.23,
+    "end": 0.54,
+    "id": "w1"
+  },
+  {
+    "text": "te",
+    "start": 0.62,
+    "end": 0.68,
+    "id": "w2"
+  },
+  {
+    "text": "piden",
+    "start": 0.74,
+    "end": 0.97,
+    "id": "w3"
+  },
+  {
+    "text": "recargas",
+    "start": 0.98,
+    "end": 1.4,
+    "id": "w4"
+  },
+  {
+    "text": "o",
+    "start": 1.4,
+    "end": 1.45,
+    "id": "w5"
+  },
+  {
+    "text": "Netflix?",
+    "start": 1.45,
+    "end": 2.04,
+    "id": "w6"
+  },
+  {
+    "text": "Véndeselas",
+    "start": 2.48,
+    "end": 2.78,
+    "id": "w7"
+  },
+  {
+    "text": "tú",
+    "start": 2.78,
+    "end": 2.89,
+    "id": "w8"
+  },
+  {
+    "text": "con",
+    "start": 2.94,
+    "end": 3.15,
+    "id": "w9"
+  },
+  {
+    "text": "Samuel",
+    "start": 3.22,
+    "end": 3.56,
+    "id": "w10"
+  },
+  {
+    "text": "Store.",
+    "start": 3.65,
+    "end": 4.26,
+    "id": "w11"
+  },
+  {
+    "text": "1.",
+    "start": 4.47,
+    "end": 4.63,
+    "id": "w12"
+  },
+  {
+    "text": "Precios",
+    "start": 4.7,
+    "end": 5,
+    "id": "w13"
+  },
+  {
+    "text": "especiales",
+    "start": 5.08,
+    "end": 5.66,
+    "id": "w14"
+  },
+  {
+    "text": "de",
+    "start": 5.66,
+    "end": 5.78,
+    "id": "w15"
+  },
+  {
+    "text": "revendedor",
+    "start": 5.78,
+    "end": 6.3,
+    "id": "w16"
+  },
+  {
+    "text": "en",
+    "start": 6.41,
+    "end": 6.53,
+    "id": "w17"
+  },
+  {
+    "text": "recargas",
+    "start": 6.53,
+    "end": 6.98,
+    "id": "w18"
+  },
+  {
+    "text": "de",
+    "start": 6.98,
+    "end": 7.12,
+    "id": "w19"
+  },
+  {
+    "text": "juegos,",
+    "start": 7.12,
+    "end": 7.42,
+    "id": "w20"
+  },
+  {
+    "text": "como",
+    "start": 7.62,
+    "end": 7.73,
+    "id": "w21"
+  },
+  {
+    "text": "Free",
+    "start": 7.74,
+    "end": 8.06,
+    "id": "w22"
+  },
+  {
+    "text": "Fire",
+    "start": 8.06,
+    "end": 8.38,
+    "id": "w23"
+  },
+  {
+    "text": "y",
+    "start": 8.38,
+    "end": 8.46,
+    "id": "w24"
+  },
+  {
+    "text": "Roblox.",
+    "start": 8.46,
+    "end": 9.12,
+    "id": "w25"
+  },
+  {
+    "text": "Tú",
+    "start": 9.12,
+    "end": 9.46,
+    "id": "w26"
+  },
+  {
+    "text": "vendes",
+    "start": 9.46,
+    "end": 9.7,
+    "id": "w27"
+  },
+  {
+    "text": "y",
+    "start": 9.7,
+    "end": 9.76,
+    "id": "w28"
+  },
+  {
+    "text": "nosotros",
+    "start": 9.76,
+    "end": 10.29,
+    "id": "w29"
+  },
+  {
+    "text": "hacemos",
+    "start": 10.29,
+    "end": 10.76,
+    "id": "w30"
+  },
+  {
+    "text": "la",
+    "start": 10.76,
+    "end": 10.89,
+    "id": "w31"
+  },
+  {
+    "text": "recarga.",
+    "start": 10.89,
+    "end": 11.6,
+    "id": "w32"
+  },
+  {
+    "text": "2.",
+    "start": 11.86,
+    "end": 11.96,
+    "id": "w33"
+  },
+  {
+    "text": "Ytambién",
+    "start": 11.96,
+    "end": 12.38,
+    "id": "w34"
+  },
+  {
+    "text": "en",
+    "start": 12.48,
+    "end": 12.54,
+    "id": "w35"
+  },
+  {
+    "text": "streaming.",
+    "start": 12.6,
+    "end": 13.34,
+    "id": "w36"
+  },
+  {
+    "text": "Netflix,",
+    "start": 13.76,
+    "end": 14.06,
+    "id": "w37"
+  },
+  {
+    "text": "Disney",
+    "start": 14.06,
+    "end": 14.54,
+    "id": "w38"
+  },
+  {
+    "text": "y",
+    "start": 14.54,
+    "end": 14.62,
+    "id": "w39"
+  },
+  {
+    "text": "muchas",
+    "start": 14.62,
+    "end": 15.09,
+    "id": "w40"
+  },
+  {
+    "text": "más.",
+    "start": 15.1,
+    "end": 15.56,
+    "id": "w41"
+  },
+  {
+    "text": "Cada",
+    "start": 15.56,
+    "end": 15.95,
+    "id": "w42"
+  },
+  {
+    "text": "perfil",
+    "start": 15.95,
+    "end": 16.27,
+    "id": "w43"
+  },
+  {
+    "text": "es",
+    "start": 16.27,
+    "end": 16.4,
+    "id": "w44"
+  },
+  {
+    "text": "para",
+    "start": 16.4,
+    "end": 16.67,
+    "id": "w45"
+  },
+  {
+    "text": "un",
+    "start": 16.67,
+    "end": 16.8,
+    "id": "w46"
+  },
+  {
+    "text": "solo",
+    "start": 16.8,
+    "end": 16.98,
+    "id": "w47"
+  },
+  {
+    "text": "dispositivo.",
+    "start": 17.07,
+    "end": 18.04,
+    "id": "w48"
+  },
+  {
+    "text": "3.",
+    "start": 18.31,
+    "end": 18.58,
+    "id": "w49"
+  },
+  {
+    "text": "Recargas",
+    "start": 18.58,
+    "end": 19.28,
+    "id": "w50"
+  },
+  {
+    "text": "saldo",
+    "start": 19.3,
+    "end": 19.75,
+    "id": "w51"
+  },
+  {
+    "text": "una",
+    "start": 19.75,
+    "end": 20.02,
+    "id": "w52"
+  },
+  {
+    "text": "vez",
+    "start": 20.02,
+    "end": 20.29,
+    "id": "w53"
+  },
+  {
+    "text": "y",
+    "start": 20.29,
+    "end": 20.35,
+    "id": "w54"
+  },
+  {
+    "text": "pagas",
+    "start": 20.36,
+    "end": 20.55,
+    "id": "w55"
+  },
+  {
+    "text": "sin",
+    "start": 20.78,
+    "end": 20.84,
+    "id": "w56"
+  },
+  {
+    "text": "subir",
+    "start": 20.84,
+    "end": 21.15,
+    "id": "w57"
+  },
+  {
+    "text": "comprobante.",
+    "start": 21.15,
+    "end": 22.04,
+    "id": "w58"
+  },
+  {
+    "text": "Si",
+    "start": 22.04,
+    "end": 22.215,
+    "id": "w59"
+  },
+  {
+    "text": "hay",
+    "start": 22.215,
+    "end": 22.39,
+    "id": "w60"
+  },
+  {
+    "text": "cuentas",
+    "start": 22.39,
+    "end": 22.72,
+    "id": "w61"
+  },
+  {
+    "text": "disponibles,",
+    "start": 22.72,
+    "end": 23.42,
+    "id": "w62"
+  },
+  {
+    "text": "se",
+    "start": 23.51,
+    "end": 23.58,
+    "id": "w63"
+  },
+  {
+    "text": "entregan",
+    "start": 23.58,
+    "end": 24.04,
+    "id": "w64"
+  },
+  {
+    "text": "al",
+    "start": 24.04,
+    "end": 24.15,
+    "id": "w65"
+  },
+  {
+    "text": "instante.",
+    "start": 24.15,
+    "end": 24.84,
+    "id": "w66"
+  },
+  {
+    "text": "4.",
+    "start": 25.1,
+    "end": 25.27,
+    "id": "w67"
+  },
+  {
+    "text": "Copias",
+    "start": 25.34,
+    "end": 25.62,
+    "id": "w68"
+  },
+  {
+    "text": "el",
+    "start": 25.72,
+    "end": 25.78,
+    "id": "w69"
+  },
+  {
+    "text": "correo,",
+    "start": 25.84,
+    "end": 26.39,
+    "id": "w70"
+  },
+  {
+    "text": "la",
+    "start": 26.41,
+    "end": 26.55,
+    "id": "w71"
+  },
+  {
+    "text": "contraseña,",
+    "start": 26.55,
+    "end": 27.37,
+    "id": "w72"
+  },
+  {
+    "text": "el",
+    "start": 27.6,
+    "end": 27.67,
+    "id": "w73"
+  },
+  {
+    "text": "perfil",
+    "start": 27.67,
+    "end": 28.24,
+    "id": "w74"
+  },
+  {
+    "text": "y",
+    "start": 28.24,
+    "end": 28.33,
+    "id": "w75"
+  },
+  {
+    "text": "el",
+    "start": 28.33,
+    "end": 28.59,
+    "id": "w76"
+  },
+  {
+    "text": "PIN",
+    "start": 28.59,
+    "end": 28.84,
+    "id": "w77"
+  },
+  {
+    "text": "o",
+    "start": 28.84,
+    "end": 28.89,
+    "id": "w78"
+  },
+  {
+    "text": "los",
+    "start": 28.89,
+    "end": 29.01,
+    "id": "w79"
+  },
+  {
+    "text": "envías",
+    "start": 29.08,
+    "end": 29.36,
+    "id": "w80"
+  },
+  {
+    "text": "por",
+    "start": 29.46,
+    "end": 29.52,
+    "id": "w81"
+  },
+  {
+    "text": "WhatsApp",
+    "start": 29.58,
+    "end": 30.02,
+    "id": "w82"
+  },
+  {
+    "text": "a",
+    "start": 30.03,
+    "end": 30.08,
+    "id": "w83"
+  },
+  {
+    "text": "tu",
+    "start": 30.08,
+    "end": 30.19,
+    "id": "w84"
+  },
+  {
+    "text": "cliente.",
+    "start": 30.19,
+    "end": 30.68,
+    "id": "w85"
+  },
+  {
+    "text": "5.",
+    "start": 31.06,
+    "end": 31.23,
+    "id": "w86"
+  },
+  {
+    "text": "Anota",
+    "start": 31.3,
+    "end": 31.58,
+    "id": "w87"
+  },
+  {
+    "text": "a",
+    "start": 31.68,
+    "end": 31.74,
+    "id": "w88"
+  },
+  {
+    "text": "quién",
+    "start": 31.8,
+    "end": 32.14,
+    "id": "w89"
+  },
+  {
+    "text": "le",
+    "start": 32.23,
+    "end": 32.33,
+    "id": "w90"
+  },
+  {
+    "text": "vendiste",
+    "start": 32.33,
+    "end": 32.9,
+    "id": "w91"
+  },
+  {
+    "text": "cada",
+    "start": 33.01,
+    "end": 33.32,
+    "id": "w92"
+  },
+  {
+    "text": "cuenta,",
+    "start": 33.56,
+    "end": 33.86,
+    "id": "w93"
+  },
+  {
+    "text": "con",
+    "start": 33.86,
+    "end": 34.06,
+    "id": "w94"
+  },
+  {
+    "text": "su",
+    "start": 34.06,
+    "end": 34.13,
+    "id": "w95"
+  },
+  {
+    "text": "nombre",
+    "start": 34.13,
+    "end": 34.43,
+    "id": "w96"
+  },
+  {
+    "text": "y",
+    "start": 34.48,
+    "end": 34.51,
+    "id": "w97"
+  },
+  {
+    "text": "su",
+    "start": 34.51,
+    "end": 34.55,
+    "id": "w98"
+  },
+  {
+    "text": "WhatsApp.",
+    "start": 34.64,
+    "end": 35.26,
+    "id": "w99"
+  },
+  {
+    "text": "6.",
+    "start": 35.6,
+    "end": 35.72,
+    "id": "w100"
+  },
+  {
+    "text": "En",
+    "start": 35.72,
+    "end": 35.87,
+    "id": "w101"
+  },
+  {
+    "text": "mi",
+    "start": 35.87,
+    "end": 36.01,
+    "id": "w102"
+  },
+  {
+    "text": "negocio,",
+    "start": 36.06,
+    "end": 36.68,
+    "id": "w103"
+  },
+  {
+    "text": "ves",
+    "start": 36.77,
+    "end": 36.94,
+    "id": "w104"
+  },
+  {
+    "text": "tus",
+    "start": 36.94,
+    "end": 37.14,
+    "id": "w105"
+  },
+  {
+    "text": "pedidos,",
+    "start": 37.16,
+    "end": 37.87,
+    "id": "w106"
+  },
+  {
+    "text": "tu",
+    "start": 37.87,
+    "end": 38.1,
+    "id": "w107"
+  },
+  {
+    "text": "meta",
+    "start": 38.1,
+    "end": 38.4,
+    "id": "w108"
+  },
+  {
+    "text": "del",
+    "start": 38.4,
+    "end": 38.56,
+    "id": "w109"
+  },
+  {
+    "text": "mes",
+    "start": 38.67,
+    "end": 38.83,
+    "id": "w110"
+  },
+  {
+    "text": "y",
+    "start": 38.83,
+    "end": 38.95,
+    "id": "w111"
+  },
+  {
+    "text": "las",
+    "start": 38.95,
+    "end": 39.07,
+    "id": "w112"
+  },
+  {
+    "text": "cuentas",
+    "start": 39.13,
+    "end": 39.42,
+    "id": "w113"
+  },
+  {
+    "text": "que",
+    "start": 39.52,
+    "end": 39.58,
+    "id": "w114"
+  },
+  {
+    "text": "están",
+    "start": 39.64,
+    "end": 39.85,
+    "id": "w115"
+  },
+  {
+    "text": "por",
+    "start": 39.85,
+    "end": 39.98,
+    "id": "w116"
+  },
+  {
+    "text": "vencer.",
+    "start": 40.07,
+    "end": 40.45,
+    "id": "w117"
+  },
+  {
+    "text": "Ysi",
+    "start": 40.45,
+    "end": 40.72,
+    "id": "w118"
+  },
+  {
+    "text": "renuevas",
+    "start": 40.72,
+    "end": 41.16,
+    "id": "w119"
+  },
+  {
+    "text": "con",
+    "start": 41.16,
+    "end": 41.35,
+    "id": "w120"
+  },
+  {
+    "text": "saldo,",
+    "start": 41.35,
+    "end": 41.76,
+    "id": "w121"
+  },
+  {
+    "text": "los",
+    "start": 41.85,
+    "end": 41.97,
+    "id": "w122"
+  },
+  {
+    "text": "días",
+    "start": 41.97,
+    "end": 42.21,
+    "id": "w123"
+  },
+  {
+    "text": "se",
+    "start": 42.21,
+    "end": 42.34,
+    "id": "w124"
+  },
+  {
+    "text": "suman",
+    "start": 42.34,
+    "end": 42.65,
+    "id": "w125"
+  },
+  {
+    "text": "al",
+    "start": 42.65,
+    "end": 42.76,
+    "id": "w126"
+  },
+  {
+    "text": "instante.",
+    "start": 42.79,
+    "end": 43.54,
+    "id": "w127"
+  },
+  {
+    "text": "7.",
+    "start": 43.88,
+    "end": 43.94,
+    "id": "w128"
+  },
+  {
+    "text": "Te",
+    "start": 43.94,
+    "end": 44.06,
+    "id": "w129"
+  },
+  {
+    "text": "atendemos",
+    "start": 44.12,
+    "end": 44.67,
+    "id": "w130"
+  },
+  {
+    "text": "directo",
+    "start": 44.67,
+    "end": 45.13,
+    "id": "w131"
+  },
+  {
+    "text": "por",
+    "start": 45.13,
+    "end": 45.33,
+    "id": "w132"
+  },
+  {
+    "text": "WhatsApp.",
+    "start": 45.33,
+    "end": 46.12,
+    "id": "w133"
+  },
+  {
+    "text": "Para",
+    "start": 46.36,
+    "end": 46.41,
+    "id": "w134"
+  },
+  {
+    "text": "empezar,",
+    "start": 46.41,
+    "end": 47,
+    "id": "w135"
+  },
+  {
+    "text": "inicia",
+    "start": 47.06,
+    "end": 47.4,
+    "id": "w136"
+  },
+  {
+    "text": "sesión",
+    "start": 47.49,
+    "end": 47.87,
+    "id": "w137"
+  },
+  {
+    "text": "en",
+    "start": 47.94,
+    "end": 48.06,
+    "id": "w138"
+  },
+  {
+    "text": "samuelstore.online",
+    "start": 48.06,
+    "end": 49.55,
+    "id": "w139"
+  },
+  {
+    "text": "y",
+    "start": 49.6,
+    "end": 49.63,
+    "id": "w140"
+  },
+  {
+    "text": "toca",
+    "start": 49.63,
+    "end": 49.92,
+    "id": "w141"
+  },
+  {
+    "text": "solicitar",
+    "start": 49.92,
+    "end": 50.56,
+    "id": "w142"
+  },
+  {
+    "text": "ser",
+    "start": 50.58,
+    "end": 50.8,
+    "id": "w143"
+  },
+  {
+    "text": "revendedor.",
+    "start": 50.8,
+    "end": 51.78,
+    "id": "w144"
+  },
+  {
+    "text": "Necesitas",
+    "start": 52,
+    "end": 52.36,
+    "id": "w145"
+  },
+  {
+    "text": "18",
+    "start": 52.36,
+    "end": 52.74,
+    "id": "w146"
+  },
+  {
+    "text": "años",
+    "start": 52.75,
+    "end": 53,
+    "id": "w147"
+  },
+  {
+    "text": "o",
+    "start": 53,
+    "end": 53.07,
+    "id": "w148"
+  },
+  {
+    "text": "más",
+    "start": 53.07,
+    "end": 53.27,
+    "id": "w149"
+  },
+  {
+    "text": "y",
+    "start": 53.27,
+    "end": 53.33,
+    "id": "w150"
+  },
+  {
+    "text": "comprar",
+    "start": 53.33,
+    "end": 53.79,
+    "id": "w151"
+  },
+  {
+    "text": "200",
+    "start": 53.79,
+    "end": 54.25,
+    "id": "w152"
+  },
+  {
+    "text": "quetzales",
+    "start": 54.5,
+    "end": 54.95,
+    "id": "w153"
+  },
+  {
+    "text": "al",
+    "start": 54.96,
+    "end": 55.09,
+    "id": "w154"
+  },
+  {
+    "text": "mes.¿Dudas?",
+    "start": 55.09,
+    "end": 56.15,
+    "id": "w155"
+  },
+  {
+    "text": "Escríbenos",
+    "start": 56.15,
+    "end": 56.79,
+    "id": "w156"
+  },
+  {
+    "text": "por",
+    "start": 56.79,
+    "end": 56.98,
+    "id": "w157"
+  },
+  {
+    "text": "WhatsApp.",
+    "start": 56.98,
+    "end": 57.56,
+    "id": "w158"
+  }
+]
