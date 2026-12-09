@@ -138,7 +138,9 @@
 .slam { position:absolute; left:0; right:0; top:1290px; display:flex; justify-content:center; pointer-events:none; opacity:0; z-index:20; }
 .slam span { padding:14px 40px; border-radius:26px; background:linear-gradient(135deg,#fcd34d,#F5B301); color:#1f1300; font-weight:900;
   font-size:104px; letter-spacing:.02em; white-space:nowrap; box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(245,179,1,.55); }
-.flegal { position:absolute; width:940px; text-align:center; font-weight:800; font-size:50px; line-height:1.15; color:#cbd5e1; opacity:0; }
+.fnote { position:absolute; width:1040px; display:flex; align-items:center; gap:18px; padding:18px 28px; border-radius:28px;
+  background:rgba(15,23,42,.72); border:2px solid rgba(125,211,252,.35); box-shadow:0 0 30px rgba(0,163,255,.18); opacity:0; }
+.fnote div { display:flex; flex-direction:column; gap:2px; font-weight:700; font-size:46px; line-height:1.15; color:#cbd5e1; white-space:nowrap; }
 .cursor { position:absolute; width:96px; height:96px; z-index:50; }
 .cursor-svg { position:absolute; left:0; top:0; fill:#fff; filter:drop-shadow(0 6px 10px rgba(0,0,0,.45)); }
 .cursor-ring { position:absolute; left:-40px; top:-40px; width:100px; height:100px; border-radius:50%; border:8px solid #00A3FF; opacity:0; }
@@ -183,7 +185,7 @@
   <path d="M11 3 8 9l4 13 4-13-3-6" />
   <path d="M2 9h20" /></svg></div>
   <svg class="paths" width="2600" height="11000" viewBox="0 0 2600 11000">
-    <path id="hi-hook-n1" d="M720.0 1420 C720.0 1620 540 1620 540 1810" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n1-s1" d="M540 2150 L540 2650" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s1-n2" d="M1010 2770 L1760 2770 L1760 1980 L1890 1980" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n2-s2" d="M2060 2150 L2060 2650" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s2-n3" d="M2060 3410 L2060 4100 L540 4100 L540 4330" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n3-s3" d="M540 4670 L540 5170" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s3-n4" d="M1010 5290 L1760 5290 L1760 4500 L1890 4500" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n4-s4" d="M2060 4670 L2060 5170" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s4-n5" d="M2060 6030 L2060 6620 L1300 6620 L1300 6850" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n5-s5" d="M1300 7190 L1300 7690" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s5-fin" d="M1300 8450 L1300 9200" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+    <path id="hi-hook-n1" d="M720.0 1420 C720.0 1620 540 1620 540 1810" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n1-s1" d="M540 2150 L540 2650" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s1-n2" d="M1010 2770 L1760 2770 L1760 1980 L1890 1980" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n2-s2" d="M2060 2150 L2060 2650" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s2-n3" d="M2060 3410 L2060 4100 L540 4100 L540 4330" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n3-s3" d="M540 4670 L540 5170" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s3-n4" d="M1010 5290 L1760 5290 L1760 4500 L1890 4500" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-n4-s4" d="M2060 4670 L2060 5170" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/><path id="hi-s4-fin" d="M2060 6030 L2060 6750 L1300 6750 L1300 7000" pathLength="1" stroke="#00A3FF" stroke-width="22" fill="none" stroke-linecap="butt" stroke-dasharray="1 1" stroke-dashoffset="1"/>
   </svg>
   
 <div id="hk-phone" class="device" style="left:420px;top:560px;width:600px;height:860px">
@@ -197,7 +199,7 @@
 <img id="hub-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:1150px;top:420px;width:860px;height:616px"/>
 <div id="hub-badge" class="rbadge" style="left:1210px;top:1056px;width:740px;height:120px"><svg  width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#1f1300" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
   <path d="M5 21h14" /></svg><span>REVENDEDOR</span></div>
-  <div id="node1" class="node" style="left:370px;top:1810px;width:340px;height:340px"><div id="node1-fill" class="node-fill"></div><span class="node-num">1</span></div><div id="node2" class="node" style="left:1890px;top:1810px;width:340px;height:340px"><div id="node2-fill" class="node-fill"></div><span class="node-num">2</span></div><div id="node3" class="node" style="left:370px;top:4330px;width:340px;height:340px"><div id="node3-fill" class="node-fill"></div><span class="node-num">3</span></div><div id="node4" class="node" style="left:1890px;top:4330px;width:340px;height:340px"><div id="node4-fill" class="node-fill"></div><span class="node-num">4</span></div><div id="node5" class="node" style="left:1130px;top:6850px;width:340px;height:340px"><div id="node5-fill" class="node-fill"></div><span class="node-num">✓</span></div>
+  <div id="node1" class="node" style="left:370px;top:1810px;width:340px;height:340px"><div id="node1-fill" class="node-fill"></div><span class="node-num">1</span></div><div id="node2" class="node" style="left:1890px;top:1810px;width:340px;height:340px"><div id="node2-fill" class="node-fill"></div><span class="node-num">2</span></div><div id="node3" class="node" style="left:370px;top:4330px;width:340px;height:340px"><div id="node3-fill" class="node-fill"></div><span class="node-num">3</span></div><div id="node4" class="node" style="left:1890px;top:4330px;width:340px;height:340px"><div id="node4-fill" class="node-fill"></div><span class="node-num">4</span></div>
   <div id="s1" class="window " style="left:70px;top:2650px;width:940px;height:860px">
 <div class="win-head"><div class="tile"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" />
   <line x1="8" x2="8" y1="9" y2="13" />
@@ -236,24 +238,8 @@
   <div id="s4-out" class="bub out"><span id="s4-out-t"></span></div>
   <div id="s4-in" class="bub in"><span id="s4-in-t"></span></div>
 </div></div>
-  <div id="s5" class="window " style="left:830px;top:7690px;width:940px;height:760px">
-<div class="win-head"><div class="tile"><svg  width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-  <path d="m9 12 2 2 4-4" /></svg></div><span  class="win-title">Sin reclutar a nadie</span></div>
-<div class="flow"><div id="s5-st" class="flow-step"><svg  width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
-  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-  <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
-  <path d="M2 7h20" />
-  <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></svg><span>Samuel Store</span></div><div id="s5-a1" class="flow-arr"><svg  width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" /></svg></div><div id="s5-tu" class="flow-step"><svg  width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-  <circle cx="12" cy="7" r="4" /></svg><span>Tú</span></div><div id="s5-a2" class="flow-arr"><svg  width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#F5B301" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" />
-  <path d="m12 5 7 7-7 7" /></svg></div><div id="s5-cl" class="flow-step"><svg  width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-  <circle cx="9" cy="7" r="4" />
-  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-  <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span>Tus clientes</span></div></div>
-<div id="s5-chip" class="schip"><svg  width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
-  <path d="m9 12 2 2 4-4" /></svg><span>Compras y vendes tú</span></div></div>
   
-<div class="freqs" style="left:830px;top:9200px">
+<div class="freqs" style="left:830px;top:7000px">
   <div id="fin-r18" class="req"><svg  width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1f1300" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10h2" />
   <path d="M16 14h2" />
   <path d="M6.17 15a3 3 0 0 1 5.66 0" />
@@ -262,13 +248,15 @@
   <div id="fin-r200" class="req"><svg  width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1f1300" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
   <circle cx="12" cy="12" r="6" />
   <circle cx="12" cy="12" r="2" /></svg><span>Q200 / mes</span></div></div>
-<div id="fin-addr" class="faddr" style="left:830px;top:9350px"><svg  width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0071CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+<div id="fin-addr" class="faddr" style="left:830px;top:7150px"><svg  width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#0071CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
   <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
   <path d="M2 12h20" /></svg><span id="fin-url" class="url"></span><span id="fin-caret" class="caret"></span></div>
-<img id="fin-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:1000px;top:9520px;width:600px;height:430px"/>
-<div id="fin-badge" class="rbadge" style="left:1000px;top:9970px;width:600px;height:110px"><svg  width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1f1300" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
+<img id="fin-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:1000px;top:7320px;width:600px;height:430px"/>
+<div id="fin-badge" class="rbadge" style="left:1000px;top:7770px;width:600px;height:110px"><svg  width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#1f1300" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" />
   <path d="M5 21h14" /></svg><span>REVENDEDOR</span></div>
-<div id="fin-legal" class="flegal" style="left:830px;top:10420px">Ganancias no garantizadas. Free Fire, Roblox y demás juegos son marcas de sus dueños; Samuel Store no está afiliada a ellos.</div>
+<div id="fin-legal" class="fnote" style="left:780px;top:8215px"><svg  width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></svg><div><span>Tus ganancias dependen de tus ventas.</span><span>Los juegos son marcas de sus dueños.</span></div></div>
   <div id="p" class="actor" style="left:55px;top:920px">
 <svg id="p-rig" class="rig" viewBox="0 0 300 500" width="300" height="500" overflow="visible" style="transform-origin:150px 490px">
   <ellipse cx="150" cy="494" rx="90" ry="12" fill="rgba(148,163,184,.30)"/>
@@ -497,11 +485,11 @@
       tl.fromTo("#cursor-ring", {scale: 0.3, opacity: 1}, {scale: 1.6, opacity: 0, duration: 0.4, ease: "power2.out", immediateRender: false}, tClick);
     }
 
-    breathe("#m", 0, 26.21);
-    breathe("#p", 0.4, 26.21);
+    breathe("#m", 0, 22.57);
+    breathe("#p", 0.4, 22.57);
     blinkAll("#m", [1.1, 3.6, 6.2, 8.9, 11.6, 14.3, 17.1, 19.8, 22.6, 25.3, 28.1]);
     blinkAll("#p", [2.2, 4.9, 7.5, 10.2, 13.0, 15.7, 18.5, 21.2, 24.0, 26.7]);
-    floatGems(26.21);
+    floatGems(22.57);
     tl.set("#world", {"x": -48.0, "y": -58.5, "scale": 1.05}, 0.000);
     tl.to("#world", {"x": -20.0, "y": 0.0, "scale": 1.0, "duration": 0.7, "ease": "power3.out"}, 0.000);
     tl.fromTo("#hk-m0", {"y": 0, "opacity": 1}, {"y": 0, "opacity": 1, "duration": 0.01, "ease": "none"}, 0.000);
@@ -519,31 +507,31 @@
     tl.fromTo("#hub-ring", {"scale": 0.4, "opacity": 0.9}, {"scale": 1.6, "opacity": 0, "immediateRender": false, "duration": 0.75, "ease": "power2.out"}, 3.250);
     tl.fromTo("#hub-badge", {"scale": 2, "opacity": 0, "rotation": -12}, {"scale": 1, "opacity": 1, "rotation": -3, "duration": 0.4, "ease": "power4.in"}, 3.530);
     thumbsUp("#m", 3.430, 0.8);
-    tl.set("#m", {"x": -560, "y": 8940, "scale": 0.72}, 5.100);
-    tl.set("#p", {"x": 675, "y": 8940, "scale": 0.72}, 5.100);
+    tl.set("#m", {"x": -560, "y": 6740, "scale": 0.72}, 5.100);
+    tl.set("#p", {"x": 675, "y": 6740, "scale": 0.72}, 5.100);
     tl.fromTo("#hi-hook-n1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.7, "ease": "power2.inOut"}, 4.150);
     tl.fromTo("#node1", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 4.250);
     tl.fromTo("#node1-fill", {"scale": 0}, {"scale": 1, "duration": 0.35, "ease": "power2.out"}, 4.450);
-    tl.fromTo("#hi-n1-s1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.3, "ease": "power2.inOut"}, 4.120);
-    tl.fromTo("#s1", {"scaleY": 0, "scaleX": 0.3, "opacity": 0}, {"scaleY": 1, "scaleX": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(1.2)"}, 4.270);
-    tl.to("#world", {"x": 54.0, "y": -1812.0, "scale": 0.9, "duration": 0.7, "ease": "power2.inOut"}, 4.270);
-    travelBlur(4.270, 0.7);
-    tl.fromTo("#s1-banner", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 4.840);
-    tl.set("#slam-t", {"textContent": "PRECIO ESPECIAL"}, 4.930);
-    tl.fromTo("#slam", {"scale": 2.2, "opacity": 0, "rotation": -6}, {"scale": 1, "opacity": 1, "rotation": -3, "immediateRender": false, "duration": 0.22, "ease": "power4.in"}, 4.940);
-    tl.to("#slam", {"opacity": 0, "scale": 0.9, "duration": 0.18, "ease": "power1.in"}, 5.760);
-    tl.to("#s1-ff-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 5.570);
-    tl.set("#s1-ff-tag-t", {"textContent": "Revendedor"}, 5.720);
-    tl.to("#s1-ff-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 5.720);
-    tl.to("#s1-rb-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 5.690);
-    tl.set("#s1-rb-tag-t", {"textContent": "Revendedor"}, 5.840);
-    tl.to("#s1-rb-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 5.840);
-    tl.to("#s1-bs-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 5.810);
-    tl.set("#s1-bs-tag-t", {"textContent": "Revendedor"}, 5.960);
-    tl.to("#s1-bs-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 5.960);
-    tl.to("#s1-cr-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 5.930);
-    tl.set("#s1-cr-tag-t", {"textContent": "Revendedor"}, 6.080);
-    tl.to("#s1-cr-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 6.080);
+    tl.fromTo("#hi-n1-s1", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.3, "ease": "power2.inOut"}, 4.240);
+    tl.fromTo("#s1", {"scaleY": 0, "scaleX": 0.3, "opacity": 0}, {"scaleY": 1, "scaleX": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(1.2)"}, 4.390);
+    tl.to("#world", {"x": 54.0, "y": -1812.0, "scale": 0.9, "duration": 0.7, "ease": "power2.inOut"}, 4.390);
+    travelBlur(4.390, 0.7);
+    tl.fromTo("#s1-banner", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 5.040);
+    tl.set("#slam-t", {"textContent": "PRECIO ESPECIAL"}, 5.130);
+    tl.fromTo("#slam", {"scale": 2.2, "opacity": 0, "rotation": -6}, {"scale": 1, "opacity": 1, "rotation": -3, "immediateRender": false, "duration": 0.22, "ease": "power4.in"}, 5.140);
+    tl.to("#slam", {"opacity": 0, "scale": 0.9, "duration": 0.18, "ease": "power1.in"}, 5.960);
+    tl.to("#s1-ff-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 5.920);
+    tl.set("#s1-ff-tag-t", {"textContent": "Revendedor"}, 6.070);
+    tl.to("#s1-ff-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 6.070);
+    tl.to("#s1-rb-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 6.040);
+    tl.set("#s1-rb-tag-t", {"textContent": "Revendedor"}, 6.190);
+    tl.to("#s1-rb-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 6.190);
+    tl.to("#s1-bs-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 6.160);
+    tl.set("#s1-bs-tag-t", {"textContent": "Revendedor"}, 6.310);
+    tl.to("#s1-bs-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 6.310);
+    tl.to("#s1-cr-tag", {"scaleX": 0, "duration": 0.15, "ease": "power2.in"}, 6.280);
+    tl.set("#s1-cr-tag-t", {"textContent": "Revendedor"}, 6.430);
+    tl.to("#s1-cr-tag", {"scaleX": 1, "backgroundColor": "#F5B301", "color": "#1f1300", "duration": 0.2, "ease": "back.out(2)"}, 6.430);
     tl.fromTo("#hi-s1-n2", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.7, "ease": "power2.inOut"}, 7.030);
     tl.fromTo("#node2", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 7.130);
     tl.fromTo("#node2-fill", {"scale": 0}, {"scale": 1, "duration": 0.35, "ease": "power2.out"}, 7.330);
@@ -559,16 +547,16 @@
     tl.fromTo("#s2-meta", {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1, "duration": 0.4, "ease": "back.out(2)"}, 9.630);
     tl.fromTo("#s2-bar", {"scaleX": 0}, {"scaleX": 0.6, "duration": 0.8, "ease": "power2.out"}, 9.830);
     roll("#s2-pct", 72, "000", "060", 9.830, 0.8, "power2.out");
-    tl.fromTo("#hi-s2-n3", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.7, "ease": "power2.inOut"}, 10.690);
-    tl.fromTo("#node3", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 10.790);
-    tl.fromTo("#node3-fill", {"scale": 0}, {"scale": 1, "duration": 0.35, "ease": "power2.out"}, 10.990);
-    tl.fromTo("#hi-n3-s3", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.3, "ease": "power2.inOut"}, 10.700);
-    tl.fromTo("#s3", {"scaleY": 0, "scaleX": 0.3, "opacity": 0}, {"scaleY": 1, "scaleX": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(1.2)"}, 10.850);
-    tl.to("#world", {"x": 54.0, "y": -4035.0, "scale": 0.9, "duration": 0.7, "ease": "power2.inOut"}, 10.850);
-    travelBlur(10.850, 0.7);
-    tl.set("#cursor", {"x": 890, "y": 5870, "opacity": 0}, 11.000);
-    tl.to("#cursor", {"opacity": 1, "duration": 0.2, "ease": "power1.out"}, 11.050);
-    click(11.100, 11.540, 540.0, 5653);
+    tl.fromTo("#hi-s2-n3", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.7, "ease": "power2.inOut"}, 10.710);
+    tl.fromTo("#node3", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 10.810);
+    tl.fromTo("#node3-fill", {"scale": 0}, {"scale": 1, "duration": 0.35, "ease": "power2.out"}, 11.010);
+    tl.fromTo("#hi-n3-s3", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.3, "ease": "power2.inOut"}, 10.680);
+    tl.fromTo("#s3", {"scaleY": 0, "scaleX": 0.3, "opacity": 0}, {"scaleY": 1, "scaleX": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(1.2)"}, 10.830);
+    tl.to("#world", {"x": 54.0, "y": -4035.0, "scale": 0.9, "duration": 0.7, "ease": "power2.inOut"}, 10.830);
+    travelBlur(10.830, 0.7);
+    tl.set("#cursor", {"x": 890, "y": 5870, "opacity": 0}, 10.980);
+    tl.to("#cursor", {"opacity": 1, "duration": 0.2, "ease": "power1.out"}, 11.030);
+    click(11.080, 11.540, 540.0, 5653);
     tl.to("#s3-pay", {"scale": 0.95, "duration": 0.08, "ease": "power2.out"}, 11.540);
     tl.to("#s3-pay", {"scale": 1, "duration": 0.45, "ease": "elastic.out(1,0.45)"}, 11.620);
     tl.fromTo("#s3-chip", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 12.030);
@@ -584,46 +572,30 @@
     tl.to("#world", {"x": -1314.0, "y": -4080.0, "scale": 0.9, "duration": 0.7, "ease": "power2.inOut"}, 13.870);
     travelBlur(13.870, 0.7);
     tl.fromTo("#s4-out", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 14.170);
-    typeText("#s4-out-t", "Hola, ¿me ayudas con un pedido?", 14.220, 14.830);
-    tl.set("#s4-st", {"textContent": "escribiendo\u2026"}, 14.830);
-    tl.fromTo("#s4-in", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 15.270);
-    typeText("#s4-in-t", "¡Claro! Te ayudamos.", 15.370, 16.320);
-    tl.set("#s4-st", {"textContent": "en l\u00ednea"}, 16.370);
-    tl.set("#slam-t", {"textContent": "DIRECTO"}, 14.720);
-    tl.fromTo("#slam", {"scale": 2.2, "opacity": 0, "rotation": -6}, {"scale": 1, "opacity": 1, "rotation": -3, "immediateRender": false, "duration": 0.22, "ease": "power4.in"}, 14.730);
-    tl.to("#slam", {"opacity": 0, "scale": 0.9, "duration": 0.18, "ease": "power1.in"}, 15.450);
-    tl.fromTo("#hi-s4-n5", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.7, "ease": "power2.inOut"}, 15.970);
-    tl.fromTo("#node5", {"scale": 0, "rotation": -40}, {"scale": 1, "rotation": 0, "duration": 0.5, "ease": "back.out(2.2)"}, 16.070);
-    tl.fromTo("#node5-fill", {"scale": 0}, {"scale": 1, "duration": 0.35, "ease": "power2.out"}, 16.270);
-    tl.fromTo("#hi-n5-s5", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.3, "ease": "power2.inOut"}, 15.820);
-    tl.fromTo("#s5", {"scaleY": 0, "scaleX": 0.3, "opacity": 0}, {"scaleY": 1, "scaleX": 1, "opacity": 1, "duration": 0.55, "ease": "back.out(1.2)"}, 15.970);
-    tl.to("#world", {"x": -630.0, "y": -6303.0, "scale": 0.9, "duration": 0.7, "ease": "power2.inOut"}, 15.970);
-    travelBlur(15.970, 0.7);
-    tl.set("#slam-t", {"textContent": "SIN RECLUTAR"}, 16.390);
-    tl.fromTo("#slam", {"scale": 2.2, "opacity": 0, "rotation": -6}, {"scale": 1, "opacity": 1, "rotation": -3, "immediateRender": false, "duration": 0.22, "ease": "power4.in"}, 16.400);
-    tl.to("#slam", {"opacity": 0, "scale": 0.9, "duration": 0.18, "ease": "power1.in"}, 17.220);
-    tl.fromTo("#s5-st", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 17.440);
-    tl.fromTo("#s5-a1", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.030);
-    tl.fromTo("#s5-tu", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.550);
-    tl.fromTo("#s5-a2", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.780);
-    tl.fromTo("#s5-cl", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.880);
-    tl.fromTo("#s5-chip", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 19.350);
-    tl.to("#world", {"x": -474.0, "y": -6730.8, "scale": 0.78, "duration": 0.7, "ease": "power3.inOut"}, 19.860);
-    travelBlur(19.860, 0.7);
-    tl.fromTo("#hi-s5-fin", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 19.760);
-    tl.fromTo("#fin-r18", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 20.220);
-    tl.fromTo("#fin-r200", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 21.720);
-    tl.fromTo("#fin-addr", {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)"}, 23.920);
-    blinkCaret("#fin-caret", 24.020, 25.310);
-    typeText("#fin-url", "samuelstore", 24.440, 25.120);
-    tl.set("#fin-url", {"textContent": "samuelstore.on"}, 25.600);
-    tl.set("#fin-url", {"textContent": "samuelstore.onli"}, 25.700);
-    tl.set("#fin-url", {"textContent": "samuelstore.online"}, 25.800);
-    tl.fromTo("#fin-logo", {"scale": 1.6, "opacity": 0, "y": -150}, {"scale": 1, "opacity": 1, "y": 0, "duration": 0.5, "ease": "power4.in"}, 20.360);
-    tl.fromTo("#fin-badge", {"scale": 2, "opacity": 0, "rotation": -12}, {"scale": 1, "opacity": 1, "rotation": -3, "duration": 0.45, "ease": "power4.in"}, 20.760);
-    tl.fromTo("#fin-legal", {"opacity": 0}, {"opacity": 1, "duration": 0.4, "ease": "power1.out"}, 20.560);
-    celebrate("#p", 23.920, 8940);
-    thumbsUp("#m", 24.020, 1.2);
+    typeText("#s4-out-t", "Hola, ¿me ayudas con un pedido?", 14.220, 14.800);
+    tl.set("#s4-st", {"textContent": "escribiendo\u2026"}, 14.800);
+    tl.fromTo("#s4-in", {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.3, "ease": "back.out(2)"}, 15.230);
+    typeText("#s4-in-t", "¡Claro! Te ayudamos.", 15.330, 16.090);
+    tl.set("#s4-st", {"textContent": "en l\u00ednea"}, 16.140);
+    tl.set("#slam-t", {"textContent": "DIRECTO"}, 14.690);
+    tl.fromTo("#slam", {"scale": 2.2, "opacity": 0, "rotation": -6}, {"scale": 1, "opacity": 1, "rotation": -3, "immediateRender": false, "duration": 0.22, "ease": "power4.in"}, 14.700);
+    tl.to("#slam", {"opacity": 0, "scale": 0.9, "duration": 0.18, "ease": "power1.in"}, 15.420);
+    tl.to("#world", {"x": -474.0, "y": -5014.8, "scale": 0.78, "duration": 0.7, "ease": "power3.inOut"}, 16.240);
+    travelBlur(16.240, 0.7);
+    tl.fromTo("#hi-s4-fin", {"strokeDashoffset": 1}, {"strokeDashoffset": 0, "duration": 0.6, "ease": "power2.inOut"}, 16.140);
+    tl.fromTo("#fin-r18", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 16.690);
+    tl.fromTo("#fin-r200", {"scale": 0, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.42, "ease": "back.out(2)"}, 18.140);
+    tl.fromTo("#fin-addr", {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1, "duration": 0.4, "ease": "back.out(2)"}, 20.280);
+    blinkCaret("#fin-caret", 20.380, 21.670);
+    typeText("#fin-url", "samuelstore", 20.800, 21.480);
+    tl.set("#fin-url", {"textContent": "samuelstore.on"}, 21.960);
+    tl.set("#fin-url", {"textContent": "samuelstore.onli"}, 22.060);
+    tl.set("#fin-url", {"textContent": "samuelstore.online"}, 22.160);
+    tl.fromTo("#fin-logo", {"scale": 1.6, "opacity": 0, "y": -150}, {"scale": 1, "opacity": 1, "y": 0, "duration": 0.5, "ease": "power4.in"}, 16.740);
+    tl.fromTo("#fin-badge", {"scale": 2, "opacity": 0, "rotation": -12}, {"scale": 1, "opacity": 1, "rotation": -3, "duration": 0.45, "ease": "power4.in"}, 17.140);
+    tl.fromTo("#fin-legal", {"opacity": 0}, {"opacity": 1, "duration": 0.4, "ease": "power1.out"}, 16.940);
+    celebrate("#p", 20.280, 6740);
+    thumbsUp("#m", 20.380, 1.2);
     window.__timelines["mundo"] = tl;
   </script>
 </template>
