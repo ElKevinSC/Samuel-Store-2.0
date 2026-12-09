@@ -467,7 +467,7 @@ def build_world_timeline():
 
     # --- GANCHO: los amigos le piden recargas
     tl.set("#world", 0, **cam(560, 970, 1.05))
-    tl.to("#world", 0.0, 0.8, "power3.out", **cam(560, 960, 1.0))
+    tl.to("#world", 0.0, 0.7, "power3.out", **cam(560, 960, 1.0))
     for i, t in enumerate((0.0, P("piden"), P("recargas", 1))):
         if i == 0:
             tl.fromto("#hk-m0", 0, 0.01, {"y": 0, "opacity": 1}, {"y": 0, "opacity": 1}, "none")
@@ -518,8 +518,8 @@ def build_world_timeline():
         tl.to(f"#s1-{k}-tag", t + 0.15, 0.2, "back.out(2)", scaleX=1, backgroundColor=GOLD, color=GOLD_DK)
 
     # --- 2 · Mi negocio: pedidos y meta del mes
-    node(2, P("dos"), "s1-n2", P("tu", 1))
-    station(2, P("tu", 1), "s2")
+    node(2, P("dos"), "s1-n2", P("tu", 2))
+    station(2, P("tu", 2), "s2")
     tl.fromto("#s2-title", P("negocio"), 0.4, {"color": "#0b0e14", "scale": 1.12}, {"color": "#0071CE", "scale": 1}, "back.out(2)")
     slam("TU NEGOCIO", P("negocio"), 0.6)
     tl.fromto("#s2-ped", P("pedidos"), 0.4, {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(2)")
@@ -542,10 +542,10 @@ def build_world_timeline():
     tl.to("#cursor", P("comprobante") + 0.2, 0.2, "power1.in", opacity=0)
 
     # --- 4 · Atención directa por WhatsApp
-    node(4, P("cuatro"), "s3-n4", P("te"))
-    station(4, P("te"), "s4")
-    tl.fromto("#s4-out", P("te") + 0.15, 0.3, {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
-    a(f'typeText("#s4-out-t", "Hola, ¿me ayudas con un pedido?", {P("te") + 0.2:.3f}, {P("directo") + 0.1:.3f});')
+    node(4, P("cuatro"), "s3-n4", P("te", 2))
+    station(4, P("te", 2), "s4")
+    tl.fromto("#s4-out", P("te", 2) + 0.15, 0.3, {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
+    a(f'typeText("#s4-out-t", "Hola, ¿me ayudas con un pedido?", {P("te", 2) + 0.2:.3f}, {P("directo") + 0.1:.3f});')
     tl.set("#s4-st", P("directo") + 0.1, textContent="escribiendo…")
     tl.fromto("#s4-in", P("whatsapp") - 0.1, 0.3, {"scale": 0.6, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
     a(f'typeText("#s4-in-t", "¡Claro! Te ayudamos.", {P("whatsapp"):.3f}, {E("whatsapp") + 0.2:.3f});')
@@ -572,7 +572,7 @@ def build_world_timeline():
     pop("#fin-r200", P("doscientos"))
     t_sa = P("samuelstore")
     tl.fromto("#fin-addr", P("solicitalo"), 0.4, {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
-    a(f'blinkCaret("#fin-caret", {P("solicitalo") + 0.1:.3f}, {DUR:.3f});')
+    a(f'blinkCaret("#fin-caret", {P("solicitalo") + 0.1:.3f}, {DUR - 0.9:.3f});')
     a(f'typeText("#fin-url", "samuelstore", {t_sa:.3f}, {P("punto") + 0.1:.3f});')
     tl.set("#fin-url", P("online"), textContent="samuelstore.on")
     tl.set("#fin-url", P("online") + 0.1, textContent="samuelstore.onli")
@@ -1061,7 +1061,7 @@ def sfx_cues():
     add("pop", P("pedidos"), 0.22)
     add("pop", P("meta"), 0.22)
     add("click", P("saldo"), 0.45)
-    add("typing", P("te") + 0.2, 0.2, P("directo") - P("te"))
+    add("typing", P("te", 2) + 0.2, 0.2, P("directo") - P("te", 2))
     add("notification", P("whatsapp"), 0.22)
     for w in ("compras", "especial", "vendes"):
         add("pop", P(w), 0.24)
