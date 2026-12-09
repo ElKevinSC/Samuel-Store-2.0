@@ -21,7 +21,7 @@ _args = [a for a in sys.argv[1:] if not a.startswith("--")]
 ROOT = Path(_args[0]).resolve() if _args else Path.cwd()
 VOICE_ID = "TX3LPaxmHKxFdv7VOQHJ"  # Liam - Energetic, Social Media Creator
 MODEL_ID = "eleven_v4"
-PAUSA_MAX = 0.25  # segundos de silencio máximo entre frases
+PAUSA_MAX = next((float(a.split("=", 1)[1]) for a in sys.argv if a.startswith("--pausa=")), 0.25)  # silencio máximo entre frases (s); --pausa=0.15 para anuncios cortos
 
 # guion-voz.txt (opcional): el mismo guion escrito como se pronuncia (p. ej. «Samuel Stor»).
 # Los subtítulos siempre salen de guion.txt, bien escritos.
