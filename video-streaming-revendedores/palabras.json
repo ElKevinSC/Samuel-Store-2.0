@@ -1,0 +1,602 @@
+[
+ {
+  "text": "¿Tus",
+  "norm": "tus",
+  "start": 0.04,
+  "end": 0.22
+ },
+ {
+  "text": "clientes",
+  "norm": "clientes",
+  "start": 0.24,
+  "end": 0.7
+ },
+ {
+  "text": "te",
+  "norm": "te",
+  "start": 0.75,
+  "end": 0.84
+ },
+ {
+  "text": "piden",
+  "norm": "piden",
+  "start": 0.85,
+  "end": 1.16
+ },
+ {
+  "text": "Netflix,",
+  "norm": "netflix",
+  "start": 1.16,
+  "end": 1.72
+ },
+ {
+  "text": "Disney",
+  "norm": "disney",
+  "start": 1.76,
+  "end": 2.09
+ },
+ {
+  "text": "o",
+  "norm": "o",
+  "start": 2.09,
+  "end": 2.15
+ },
+ {
+  "text": "Spotify?",
+  "norm": "spotify",
+  "start": 2.15,
+  "end": 2.84
+ },
+ {
+  "text": "Con",
+  "norm": "con",
+  "start": 2.84,
+  "end": 3.29
+ },
+ {
+  "text": "Samuel",
+  "norm": "samuel",
+  "start": 3.29,
+  "end": 3.51
+ },
+ {
+  "text": "Store,",
+  "norm": "store",
+  "start": 3.51,
+  "end": 4.04
+ },
+ {
+  "text": "tú",
+  "norm": "tu",
+  "start": 4.04,
+  "end": 4.19
+ },
+ {
+  "text": "se",
+  "norm": "se",
+  "start": 4.19,
+  "end": 4.34
+ },
+ {
+  "text": "los",
+  "norm": "los",
+  "start": 4.34,
+  "end": 4.45
+ },
+ {
+  "text": "vendes.",
+  "norm": "vendes",
+  "start": 4.6,
+  "end": 5.28
+ },
+ {
+  "text": "Uno:",
+  "norm": "uno",
+  "start": 5.51,
+  "end": 5.72
+ },
+ {
+  "text": "precios",
+  "norm": "precios",
+  "start": 5.74,
+  "end": 6.17
+ },
+ {
+  "text": "de",
+  "norm": "de",
+  "start": 6.17,
+  "end": 6.29
+ },
+ {
+  "text": "revendedor",
+  "norm": "revendedor",
+  "start": 6.29,
+  "end": 6.92
+ },
+ {
+  "text": "en",
+  "norm": "en",
+  "start": 6.92,
+  "end": 7.03
+ },
+ {
+  "text": "Netflix,",
+  "norm": "netflix",
+  "start": 7.11,
+  "end": 7.6
+ },
+ {
+  "text": "Disney,",
+  "norm": "disney",
+  "start": 7.6,
+  "end": 8.18
+ },
+ {
+  "text": "Prime",
+  "norm": "prime",
+  "start": 8.18,
+  "end": 8.52
+ },
+ {
+  "text": "Video,",
+  "norm": "video",
+  "start": 8.79,
+  "end": 9.04
+ },
+ {
+  "text": "HBO",
+  "norm": "hbo",
+  "start": 9.04,
+  "end": 9.37
+ },
+ {
+  "text": "Max,",
+  "norm": "max",
+  "start": 9.45,
+  "end": 10.06
+ },
+ {
+  "text": "Spotify,",
+  "norm": "spotify",
+  "start": 10.06,
+  "end": 10.79
+ },
+ {
+  "text": "YouTube",
+  "norm": "youtube",
+  "start": 11.03,
+  "end": 11.25
+ },
+ {
+  "text": "y",
+  "norm": "y",
+  "start": 11.25,
+  "end": 11.5
+ },
+ {
+  "text": "más.",
+  "norm": "mas",
+  "start": 11.5,
+  "end": 12
+ },
+ {
+  "text": "Dos:",
+  "norm": "dos",
+  "start": 12.28,
+  "end": 12.4
+ },
+ {
+  "text": "pagas",
+  "norm": "pagas",
+  "start": 12.4,
+  "end": 12.7
+ },
+ {
+  "text": "con",
+  "norm": "con",
+  "start": 12.75,
+  "end": 12.92
+ },
+ {
+  "text": "saldo",
+  "norm": "saldo",
+  "start": 12.92,
+  "end": 13.25
+ },
+ {
+  "text": "y,",
+  "norm": "y",
+  "start": 13.25,
+  "end": 13.44
+ },
+ {
+  "text": "si",
+  "norm": "si",
+  "start": 13.44,
+  "end": 13.49
+ },
+ {
+  "text": "hay",
+  "norm": "hay",
+  "start": 13.64,
+  "end": 13.77
+ },
+ {
+  "text": "cuentas",
+  "norm": "cuentas",
+  "start": 13.77,
+  "end": 14.24
+ },
+ {
+  "text": "disponibles,",
+  "norm": "disponibles",
+  "start": 14.24,
+  "end": 15.12
+ },
+ {
+  "text": "se",
+  "norm": "se",
+  "start": 15.12,
+  "end": 15.25
+ },
+ {
+  "text": "entregan",
+  "norm": "entregan",
+  "start": 15.25,
+  "end": 15.79
+ },
+ {
+  "text": "al",
+  "norm": "al",
+  "start": 15.79,
+  "end": 15.92
+ },
+ {
+  "text": "instante.",
+  "norm": "instante",
+  "start": 15.92,
+  "end": 16.8
+ },
+ {
+  "text": "Tres:",
+  "norm": "tres",
+  "start": 17.12,
+  "end": 17.22
+ },
+ {
+  "text": "copias",
+  "norm": "copias",
+  "start": 17.22,
+  "end": 17.64
+ },
+ {
+  "text": "el",
+  "norm": "el",
+  "start": 17.64,
+  "end": 17.78
+ },
+ {
+  "text": "correo,",
+  "norm": "correo",
+  "start": 17.78,
+  "end": 18.33
+ },
+ {
+  "text": "la",
+  "norm": "la",
+  "start": 18.33,
+  "end": 18.48
+ },
+ {
+  "text": "contraseña,",
+  "norm": "contrasena",
+  "start": 18.48,
+  "end": 19.32
+ },
+ {
+  "text": "el",
+  "norm": "el",
+  "start": 19.32,
+  "end": 19.46
+ },
+ {
+  "text": "perfil",
+  "norm": "perfil",
+  "start": 19.46,
+  "end": 19.87
+ },
+ {
+  "text": "y",
+  "norm": "y",
+  "start": 19.87,
+  "end": 19.95
+ },
+ {
+  "text": "el",
+  "norm": "el",
+  "start": 19.95,
+  "end": 20.09
+ },
+ {
+  "text": "PIN,",
+  "norm": "pin",
+  "start": 20.09,
+  "end": 20.16
+ },
+ {
+  "text": "o",
+  "norm": "o",
+  "start": 20.16,
+  "end": 20.41
+ },
+ {
+  "text": "los",
+  "norm": "los",
+  "start": 20.41,
+  "end": 20.57
+ },
+ {
+  "text": "envías",
+  "norm": "envias",
+  "start": 20.62,
+  "end": 20.99
+ },
+ {
+  "text": "por",
+  "norm": "por",
+  "start": 21.07,
+  "end": 21.21
+ },
+ {
+  "text": "WhatsApp",
+  "norm": "whatsapp",
+  "start": 21.21,
+  "end": 21.77
+ },
+ {
+  "text": "a",
+  "norm": "a",
+  "start": 21.77,
+  "end": 21.84
+ },
+ {
+  "text": "tu",
+  "norm": "tu",
+  "start": 21.84,
+  "end": 21.98
+ },
+ {
+  "text": "cliente.",
+  "norm": "cliente",
+  "start": 21.98,
+  "end": 22.74
+ },
+ {
+  "text": "Cuatro:",
+  "norm": "cuatro",
+  "start": 23,
+  "end": 23.16
+ },
+ {
+  "text": "anota",
+  "norm": "anota",
+  "start": 23.16,
+  "end": 23.51
+ },
+ {
+  "text": "a",
+  "norm": "a",
+  "start": 23.51,
+  "end": 23.55
+ },
+ {
+  "text": "quién",
+  "norm": "quien",
+  "start": 23.62,
+  "end": 23.93
+ },
+ {
+  "text": "le",
+  "norm": "le",
+  "start": 23.93,
+  "end": 24.07
+ },
+ {
+  "text": "vendiste",
+  "norm": "vendiste",
+  "start": 24.07,
+  "end": 24.63
+ },
+ {
+  "text": "cada",
+  "norm": "cada",
+  "start": 24.63,
+  "end": 24.91
+ },
+ {
+  "text": "cuenta,",
+  "norm": "cuenta",
+  "start": 24.91,
+  "end": 25.47
+ },
+ {
+  "text": "con",
+  "norm": "con",
+  "start": 25.47,
+  "end": 25.68
+ },
+ {
+  "text": "su",
+  "norm": "su",
+  "start": 25.68,
+  "end": 25.75
+ },
+ {
+  "text": "nombre",
+  "norm": "nombre",
+  "start": 25.83,
+  "end": 26.02
+ },
+ {
+  "text": "y",
+  "norm": "y",
+  "start": 26.29,
+  "end": 26.31
+ },
+ {
+  "text": "su",
+  "norm": "su",
+  "start": 26.31,
+  "end": 26.45
+ },
+ {
+  "text": "WhatsApp.",
+  "norm": "whatsapp",
+  "start": 26.45,
+  "end": 27.14
+ },
+ {
+  "text": "Y",
+  "norm": "y",
+  "start": 27.34,
+  "end": 27.405
+ },
+ {
+  "text": "en",
+  "norm": "en",
+  "start": 27.405,
+  "end": 27.47
+ },
+ {
+  "text": "Mi",
+  "norm": "mi",
+  "start": 27.54,
+  "end": 27.6
+ },
+ {
+  "text": "negocio",
+  "norm": "negocio",
+  "start": 27.6,
+  "end": 28.13
+ },
+ {
+  "text": "ves",
+  "norm": "ves",
+  "start": 28.14,
+  "end": 28.32
+ },
+ {
+  "text": "qué",
+  "norm": "que",
+  "start": 28.32,
+  "end": 28.5
+ },
+ {
+  "text": "cuentas",
+  "norm": "cuentas",
+  "start": 28.5,
+  "end": 28.91
+ },
+ {
+  "text": "están",
+  "norm": "estan",
+  "start": 28.91,
+  "end": 29.22
+ },
+ {
+  "text": "por",
+  "norm": "por",
+  "start": 29.22,
+  "end": 29.4
+ },
+ {
+  "text": "vencer,",
+  "norm": "vencer",
+  "start": 29.4,
+  "end": 29.76
+ },
+ {
+  "text": "para",
+  "norm": "para",
+  "start": 29.76,
+  "end": 30
+ },
+ {
+  "text": "renovarlas",
+  "norm": "renovarlas",
+  "start": 30,
+  "end": 30.6
+ },
+ {
+  "text": "a",
+  "norm": "a",
+  "start": 30.6,
+  "end": 30.66
+ },
+ {
+  "text": "tiempo.",
+  "norm": "tiempo",
+  "start": 30.66,
+  "end": 31.17
+ },
+ {
+  "text": "Hazte",
+  "norm": "hazte",
+  "start": 31.54,
+  "end": 31.57
+ },
+ {
+  "text": "revendedor",
+  "norm": "revendedor",
+  "start": 31.59,
+  "end": 32.24
+ },
+ {
+  "text": "en",
+  "norm": "en",
+  "start": 32.29,
+  "end": 32.37
+ },
+ {
+  "text": "samuelstore",
+  "norm": "samuelstore",
+  "start": 32.37,
+  "end": 32.908
+ },
+ {
+  "text": "punto",
+  "norm": "punto",
+  "start": 32.908,
+  "end": 33.447
+ },
+ {
+  "text": "online.",
+  "norm": "online",
+  "start": 33.447,
+  "end": 33.985
+ },
+ {
+  "text": "¿Dudas?",
+  "norm": "dudas",
+  "start": 33.985,
+  "end": 34.58
+ },
+ {
+  "text": "Escríbenos",
+  "norm": "escribenos",
+  "start": 34.58,
+  "end": 35.03
+ },
+ {
+  "text": "por",
+  "norm": "por",
+  "start": 35.03,
+  "end": 35.17
+ },
+ {
+  "text": "WhatsApp.",
+  "norm": "whatsapp",
+  "start": 35.17,
+  "end": 35.75
+ }
+]

@@ -472,7 +472,7 @@ def build_world_timeline():
     a(f"floatGems({DUR});")
 
     def slam(text, t, hold=0.75):
-        tl.set("#slam-t", t - 0.01, textContent=text)
+        tl.set("#slam-t", t - 0.01, textContent=text, fontSize=f"{88 if len(text) <= 15 else 70}px")
         tl.fromto("#slam", t, 0.22, {"scale": 2.2, "opacity": 0, "rotation": -6}, {"scale": 1, "opacity": 1, "rotation": -3, "immediateRender": False}, "power4.in")
         tl.to("#slam", t + 0.22 + hold, 0.18, "power1.in", opacity=0, scale=0.9)
 
@@ -551,7 +551,7 @@ def build_world_timeline():
     x3, y3, w3, h3 = S[3]
     for k in ("correo", "contrasena", "perfil", "pin"):
         pop(f"#s3-f-{k}", P(k))
-    copy = (x3 + 40 + 205, y3 + 34 + 96 + 24 + 2 * 120 + 14 + 34 + 55)
+    copy = (x3 + 40 + 205, y3 + 34 + 96 + 24 + 4 * 100 + 3 * 12 + 34 + 55)
     wa = (x3 + 40 + 430 + 20 + 205, copy[1])
     tl.set("#cursor", P("copias"), x=x3 + 820, y=y3 + 820, opacity=0)
     tl.to("#cursor", P("copias") + 0.1, 0.2, "power1.out", opacity=1)
@@ -784,7 +784,8 @@ WORLD_CSS = f"""
 .fnote div {{ display:flex; flex-direction:column; gap:2px; font-weight:700; font-size:46px; line-height:1.15; color:#cbd5e1; white-space:nowrap; }}
 .ccard.sc {{ height:150px; }}
 .ccard.sc .cname {{ font-size:48px; }}
-.fields.big .field {{ height:120px; font-size:52px; opacity:0; }}
+.fields.big {{ grid-template-columns:1fr; gap:12px; margin-top:24px; }}
+.fields.big .field {{ height:100px; font-size:52px; opacity:0; }}
 .field .mask {{ margin-left:auto; color:#64748b; letter-spacing:.1em; }}
 .field.on {{ opacity:1; }}
 .btnrow {{ margin-top:34px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }}

@@ -1,0 +1,198 @@
+{
+ "duracion": 35.856,
+ "efectos": [
+  {
+   "sfx": "impact-bass-1",
+   "t": 0.0,
+   "vol": 0.35
+  },
+  {
+   "sfx": "notification",
+   "t": 1.76,
+   "vol": 0.2
+  },
+  {
+   "sfx": "notification",
+   "t": 2.15,
+   "vol": 0.2
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 4.22,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 6.47,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 16.1,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-2",
+   "t": 30.84,
+   "vol": 0.3
+  },
+  {
+   "sfx": "whoosh",
+   "t": 2.99,
+   "vol": 0.3
+  },
+  {
+   "sfx": "impact-bass-1",
+   "t": 3.54,
+   "vol": 0.38
+  },
+  {
+   "sfx": "whoosh",
+   "t": 5.41,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh",
+   "t": 12.18,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh",
+   "t": 17.02,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh",
+   "t": 22.9,
+   "vol": 0.28
+  },
+  {
+   "sfx": "whoosh",
+   "t": 27.44,
+   "vol": 0.28
+  },
+  {
+   "sfx": "pop",
+   "t": 7.11,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 7.6,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 8.18,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 9.04,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 10.06,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 11.03,
+   "vol": 0.2
+  },
+  {
+   "sfx": "click",
+   "t": 12.92,
+   "vol": 0.45
+  },
+  {
+   "sfx": "pop",
+   "t": 14.24,
+   "vol": 0.22
+  },
+  {
+   "sfx": "whoosh-short",
+   "t": 15.25,
+   "vol": 0.25
+  },
+  {
+   "sfx": "pop",
+   "t": 17.78,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 18.48,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 19.46,
+   "vol": 0.2
+  },
+  {
+   "sfx": "pop",
+   "t": 20.09,
+   "vol": 0.2
+  },
+  {
+   "sfx": "click",
+   "t": 20.24,
+   "vol": 0.45
+  },
+  {
+   "sfx": "click",
+   "t": 21.21,
+   "vol": 0.45
+  },
+  {
+   "sfx": "notification",
+   "t": 21.98,
+   "vol": 0.22
+  },
+  {
+   "sfx": "typing",
+   "t": 25.88,
+   "vol": 0.2,
+   "dur": 0.4
+  },
+  {
+   "sfx": "typing",
+   "t": 26.5,
+   "vol": 0.2,
+   "dur": 0.5
+  },
+  {
+   "sfx": "chime",
+   "t": 27.34,
+   "vol": 0.22
+  },
+  {
+   "sfx": "click",
+   "t": 30,
+   "vol": 0.45
+  },
+  {
+   "sfx": "whoosh-cinematic",
+   "t": 31.44,
+   "vol": 0.28
+  },
+  {
+   "sfx": "typing",
+   "t": 32.37,
+   "vol": 0.2,
+   "dur": 1.615
+  },
+  {
+   "sfx": "notification",
+   "t": 33.985,
+   "vol": 0.22
+  },
+  {
+   "sfx": "sparkle",
+   "t": 35.17,
+   "vol": 0.24
+  }
+ ]
+}
