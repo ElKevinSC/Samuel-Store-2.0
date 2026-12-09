@@ -254,8 +254,8 @@ NODE_TXT = {1: "1", 2: "2", 3: "3", 4: "4"}
 S = {1: (70, 2650, 940, 860), 2: (1590, 2650, 940, 760), 3: (70, 5170, 940, 760), 4: (1590, 5170, 940, 860)}
 FIN_Y = 7000
 FIN_CX = 1300
-FIN_PLAYER = (880, 8160)
-FIN_MASC = (1720, 8160)
+FIN_PLAYER = (880, 8290)
+FIN_MASC = (1720, 8290)
 
 
 def cam(cx, cy, s):
@@ -342,7 +342,7 @@ def s2():
 {head('briefcase', 'Mi negocio', 'id="s2-title"')}
 <div id="s2-ped" class="brow">{icon('list-checks', 58, '#0071CE', 2.4)}<span>Mis pedidos</span></div>
 <div id="s2-meta" class="meta">
-  <div class="meta-h">{icon('target', 60, '#0b0e14', 2.4)}<span>Meta del mes</span><span class="meta-pct">{roller('s2-pct', 3, 72)}%</span></div>
+  <div class="meta-h">{icon('target', 60, '#0b0e14', 2.4)}<span>Meta del mes</span><span class="meta-pct">{roller('s2-pct', 2, 72)}%</span></div>
   <div class="mbar"><div id="s2-bar" class="mbar-fill"></div></div>
 </div>""")
 
@@ -371,9 +371,10 @@ def final_stage():
   <div id="fin-r18" class="req">{icon('id-card', 54, GOLD_DK, 2.4)}<span>18+</span></div>
   <div id="fin-r200" class="req">{icon('target', 54, GOLD_DK, 2.4)}<span>Q200 / mes</span></div></div>
 <div id="fin-addr" class="faddr" style="left:{cx - 470}px;top:{FIN_Y + 150}px">{icon('globe', 60, '#0071CE', 2.4)}<span id="fin-url" class="url"></span><span id="fin-caret" class="caret"></span></div>
-<img id="fin-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:{cx - 300}px;top:{FIN_Y + 320}px;width:600px;height:430px"/>
-<div id="fin-badge" class="rbadge" style="left:{cx - 300}px;top:{FIN_Y + 770}px;width:600px;height:110px">{icon('crown', 60, GOLD_DK, 2.6)}<span>REVENDEDOR</span></div>
-<div id="fin-legal" class="fnote" style="left:{cx - 520}px;top:{FIN_Y + 1215}px">{icon('info', 46, '#7dd3fc', 2.4)}<div><span>Tus ganancias dependen de tus ventas.</span><span>Los juegos son marcas de sus dueños.</span></div></div>"""
+<div id="fin-wa" class="fwa" style="left:{cx - 470}px;top:{FIN_Y + 300}px">{icon('message-circle', 60, '#fff', 2.4)}<span>WhatsApp +502 3782 0004</span></div>
+<img id="fin-logo" class="logo-img" src="assets/logo-transparente.png" alt="Samuel Store" style="left:{cx - 300}px;top:{FIN_Y + 450}px;width:600px;height:430px"/>
+<div id="fin-badge" class="rbadge" style="left:{cx - 300}px;top:{FIN_Y + 900}px;width:600px;height:110px">{icon('crown', 60, GOLD_DK, 2.6)}<span>REVENDEDOR</span></div>
+<div id="fin-legal" class="fnote" style="left:{cx - 520}px;top:{FIN_Y + 1345}px">{icon('info', 46, '#7dd3fc', 2.4)}<div><span>Tus ganancias dependen de tus ventas.</span><span>Los juegos son marcas de sus dueños.</span></div></div>"""
 
 
 def hi_segments():
@@ -513,7 +514,7 @@ def build_world_timeline():
     tl.fromto("#s2-ped", P("pedidos"), 0.4, {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(2)")
     tl.fromto("#s2-meta", P("meta"), 0.4, {"x": -60, "opacity": 0}, {"x": 0, "opacity": 1}, "back.out(2)")
     tl.fromto("#s2-bar", P("meta") + 0.2, 0.8, {"scaleX": 0}, {"scaleX": 0.6}, "power2.out")
-    a(f'roll("#s2-pct", 72, "000", "060", {P("meta") + 0.2:.3f}, 0.8, "power2.out");')
+    a(f'roll("#s2-pct", 72, "00", "60", {P("meta") + 0.2:.3f}, 0.8, "power2.out");')
 
     # --- 3 · Pagas con saldo, sin comprobante
     node(3, P("tres"), "s2-n3", P("pagas"))
@@ -542,14 +543,14 @@ def build_world_timeline():
 
     # --- FINAL: requisitos, web, logo y avisos
     t_ne = P("necesitas")
-    tl.to("#world", t_ne - 0.1, 0.7, "power3.inOut", **cam(FIN_CX, FIN_Y + 660, 0.78))
+    tl.to("#world", t_ne - 0.1, 0.7, "power3.inOut", **cam(FIN_CX, FIN_Y + 735, 0.72))
     a(f'travelBlur({t_ne - 0.1:.3f}, 0.7);')
     draw("s4-fin", t_ne - 0.2, 0.6)
     pop("#fin-r18", P("dieciocho"))
     pop("#fin-r200", P("doscientos"))
     t_sa = P("samuelstore")
     tl.fromto("#fin-addr", P("solicitalo"), 0.4, {"scale": 0.7, "opacity": 0}, {"scale": 1, "opacity": 1}, "back.out(2)")
-    a(f'blinkCaret("#fin-caret", {P("solicitalo") + 0.1:.3f}, {DUR - 0.9:.3f});')
+    a(f'blinkCaret("#fin-caret", {P("solicitalo") + 0.1:.3f}, {P("dudas"):.3f});')
     a(f'typeText("#fin-url", "samuelstore", {t_sa:.3f}, {P("punto") + 0.1:.3f});')
     tl.set("#fin-url", P("online"), textContent="samuelstore.on")
     tl.set("#fin-url", P("online") + 0.1, textContent="samuelstore.onli")
@@ -557,6 +558,8 @@ def build_world_timeline():
     tl.fromto("#fin-logo", t_ne + 0.4, 0.5, {"scale": 1.6, "opacity": 0, "y": -150}, {"scale": 1, "opacity": 1, "y": 0}, "power4.in")
     tl.fromto("#fin-badge", t_ne + 0.8, 0.45, {"scale": 2, "opacity": 0, "rotation": -12}, {"scale": 1, "opacity": 1, "rotation": -3}, "power4.in")
     tl.fromto("#fin-legal", t_ne + 0.6, 0.4, {"opacity": 0}, {"opacity": 1}, "power1.out")
+    tl.fromto("#fin-wa", P("dudas"), 0.4, {"y": -60, "opacity": 0}, {"y": 0, "opacity": 1}, "back.out(2)")
+    tl.fromto("#fin-wa", P("whatsapp", 2), 0.45, {"scale": 1.12}, {"scale": 1}, "elastic.out(1,0.5)")
     a(f'celebrate("#p", {P("solicitalo"):.3f}, {actor_xy(FIN_PLAYER, PLAYER_FEET)["y"]});')
     a(f'thumbsUp("#m", {P("solicitalo") + 0.1:.3f}, 1.2);')
 
@@ -729,7 +732,7 @@ WORLD_CSS = f"""
 .freqs .req {{ margin-top:0; opacity:0; }}
 .slam {{ position:absolute; left:0; right:0; top:1290px; display:flex; justify-content:center; pointer-events:none; opacity:0; z-index:20; }}
 .slam span {{ padding:14px 40px; border-radius:26px; background:linear-gradient(135deg,#fcd34d,{GOLD}); color:{GOLD_DK}; font-weight:900;
-  font-size:104px; letter-spacing:.02em; white-space:nowrap; box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(245,179,1,.55); }}
+  font-size:88px; letter-spacing:.01em; white-space:nowrap; box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 60px rgba(245,179,1,.55); }}
 .fnote {{ position:absolute; width:1040px; display:flex; align-items:center; gap:18px; padding:18px 28px; border-radius:28px;
   background:rgba(15,23,42,.72); border:2px solid rgba(125,211,252,.35); box-shadow:0 0 30px rgba(0,163,255,.18); opacity:0; }}
 .fnote div {{ display:flex; flex-direction:column; gap:2px; font-weight:700; font-size:46px; line-height:1.15; color:#cbd5e1; white-space:nowrap; }}
@@ -1046,6 +1049,8 @@ def sfx_cues():
     add("pop", P("doscientos"), 0.3)
     add("typing", P("samuelstore"), 0.22, E("online") - P("samuelstore"))
     add("sparkle", P("solicitalo"), 0.25)
+    add("notification", P("dudas"), 0.22)
+    add("pop", P("whatsapp", 2), 0.24)
     return c
 
 

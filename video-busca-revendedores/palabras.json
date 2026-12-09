@@ -2,7 +2,7 @@
  {
   "text": "¿Tus",
   "norm": "tus",
-  "start": 0.04,
+  "start": 0.05,
   "end": 0.21
  },
  {
@@ -14,14 +14,14 @@
  {
   "text": "siempre",
   "norm": "siempre",
-  "start": 0.54,
+  "start": 0.53,
   "end": 0.92
  },
  {
   "text": "te",
   "norm": "te",
   "start": 0.92,
-  "end": 0.96
+  "end": 1.03
  },
  {
   "text": "piden",
@@ -33,318 +33,342 @@
   "text": "recargas?",
   "norm": "recargas",
   "start": 1.3,
-  "end": 1.93
+  "end": 2.01
  },
  {
   "text": "Véndeselas",
   "norm": "vendeselas",
-  "start": 2.18,
-  "end": 2.65
+  "start": 2.01,
+  "end": 2.72
  },
  {
   "text": "tú,",
   "norm": "tu",
-  "start": 2.65,
-  "end": 2.79
+  "start": 2.72,
+  "end": 2.86
  },
  {
   "text": "con",
   "norm": "con",
-  "start": 2.79,
-  "end": 3
+  "start": 2.86,
+  "end": 3.07
  },
  {
   "text": "Samuel",
   "norm": "samuel",
-  "start": 3,
-  "end": 3.43
+  "start": 3.07,
+  "end": 3.5
  },
  {
   "text": "Store.",
   "norm": "store",
-  "start": 3.43,
-  "end": 4.03
+  "start": 3.5,
+  "end": 4.11
  },
  {
   "text": "Uno:",
   "norm": "uno",
-  "start": 4.3,
-  "end": 4.54
+  "start": 4.32,
+  "end": 4.52
  },
  {
   "text": "precios",
   "norm": "precios",
-  "start": 4.54,
-  "end": 5.04
+  "start": 4.52,
+  "end": 4.97
  },
  {
   "text": "especiales",
   "norm": "especiales",
-  "start": 5.04,
-  "end": 5.76
+  "start": 4.97,
+  "end": 5.63
  },
  {
   "text": "en",
   "norm": "en",
-  "start": 5.76,
-  "end": 5.92
+  "start": 5.63,
+  "end": 5.76
  },
  {
   "text": "recargas",
   "norm": "recargas",
-  "start": 5.92,
+  "start": 5.76,
   "end": 6.28
  },
  {
   "text": "de",
   "norm": "de",
   "start": 6.28,
-  "end": 6.49
+  "end": 6.32
  },
  {
   "text": "juegos.",
   "norm": "juegos",
-  "start": 6.49,
-  "end": 6.77
+  "start": 6.54,
+  "end": 6.86
  },
  {
   "text": "Dos:",
   "norm": "dos",
-  "start": 7.18,
-  "end": 7.29
+  "start": 7.26,
+  "end": 7.38
  },
  {
   "text": "tu",
   "norm": "tu",
-  "start": 7.29,
-  "end": 7.46
+  "start": 7.38,
+  "end": 7.55
  },
  {
   "text": "panel",
   "norm": "panel",
-  "start": 7.46,
-  "end": 7.89
+  "start": 7.55,
+  "end": 7.99
  },
  {
   "text": "Mi",
   "norm": "mi",
-  "start": 7.89,
-  "end": 8.06
+  "start": 7.99,
+  "end": 8.16
  },
  {
   "text": "negocio,",
   "norm": "negocio",
-  "start": 8.06,
-  "end": 8.86
+  "start": 8.16,
+  "end": 8.98
  },
  {
   "text": "con",
   "norm": "con",
-  "start": 8.86,
-  "end": 9.03
+  "start": 8.98,
+  "end": 9.18
  },
  {
   "text": "pedidos",
   "norm": "pedidos",
-  "start": 9.07,
-  "end": 9.56
+  "start": 9.18,
+  "end": 9.65
  },
  {
   "text": "y",
   "norm": "y",
-  "start": 9.56,
-  "end": 9.63
+  "start": 9.65,
+  "end": 9.71
  },
  {
   "text": "meta",
   "norm": "meta",
-  "start": 9.63,
-  "end": 9.87
+  "start": 9.71,
+  "end": 9.98
  },
  {
   "text": "del",
   "norm": "del",
   "start": 9.98,
-  "end": 10.12
+  "end": 10.18
  },
  {
   "text": "mes.",
   "norm": "mes",
-  "start": 10.12,
-  "end": 10.56
+  "start": 10.18,
+  "end": 10.64
  },
  {
   "text": "Tres:",
   "norm": "tres",
-  "start": 10.86,
-  "end": 10.98
+  "start": 10.9,
+  "end": 11.06
  },
  {
   "text": "pagas",
   "norm": "pagas",
-  "start": 10.98,
-  "end": 11.33
+  "start": 11.06,
+  "end": 11.4
  },
  {
   "text": "con",
   "norm": "con",
-  "start": 11.33,
-  "end": 11.54
+  "start": 11.4,
+  "end": 11.62
  },
  {
   "text": "saldo,",
   "norm": "saldo",
-  "start": 11.54,
-  "end": 12.03
+  "start": 11.62,
+  "end": 12.11
  },
  {
   "text": "sin",
   "norm": "sin",
-  "start": 12.03,
-  "end": 12.24
+  "start": 12.11,
+  "end": 12.31
  },
  {
   "text": "subir",
   "norm": "subir",
-  "start": 12.24,
-  "end": 12.59
+  "start": 12.32,
+  "end": 12.67
  },
  {
   "text": "comprobante.",
   "norm": "comprobante",
-  "start": 12.59,
-  "end": 13.55
+  "start": 12.67,
+  "end": 13.62
  },
  {
   "text": "Cuatro:",
   "norm": "cuatro",
-  "start": 13.92,
-  "end": 14.02
+  "start": 13.96,
+  "end": 14.1
  },
  {
   "text": "te",
   "norm": "te",
-  "start": 14.02,
-  "end": 14.14
+  "start": 14.12,
+  "end": 14.23
  },
  {
   "text": "atendemos",
   "norm": "atendemos",
-  "start": 14.14,
-  "end": 14.7
+  "start": 14.23,
+  "end": 14.78
  },
  {
   "text": "directo",
   "norm": "directo",
-  "start": 14.7,
-  "end": 15.14
+  "start": 14.82,
+  "end": 15.26
  },
  {
   "text": "por",
   "norm": "por",
-  "start": 15.14,
-  "end": 15.33
+  "start": 15.26,
+  "end": 15.42
  },
  {
   "text": "WhatsApp.",
   "norm": "whatsapp",
-  "start": 15.33,
-  "end": 15.89
+  "start": 15.5,
+  "end": 16.2
  },
  {
   "text": "Necesitas",
   "norm": "necesitas",
-  "start": 16.34,
-  "end": 16.69
+  "start": 16.44,
+  "end": 16.79
  },
  {
   "text": "dieciocho",
   "norm": "dieciocho",
-  "start": 16.69,
-  "end": 17.09
+  "start": 16.79,
+  "end": 17.19
  },
  {
   "text": "años",
   "norm": "anos",
-  "start": 17.09,
-  "end": 17.3
+  "start": 17.19,
+  "end": 17.38
  },
  {
   "text": "o",
   "norm": "o",
-  "start": 17.37,
-  "end": 17.41
+  "start": 17.45,
+  "end": 17.51
  },
  {
   "text": "más",
   "norm": "mas",
-  "start": 17.41,
-  "end": 17.61
+  "start": 17.51,
+  "end": 17.71
  },
  {
   "text": "y",
   "norm": "y",
-  "start": 17.61,
-  "end": 17.67
+  "start": 17.71,
+  "end": 17.77
  },
  {
   "text": "comprar",
   "norm": "comprar",
-  "start": 17.67,
-  "end": 18.14
+  "start": 17.77,
+  "end": 18.23
  },
  {
   "text": "doscientos",
   "norm": "doscientos",
-  "start": 18.14,
-  "end": 18.73
+  "start": 18.23,
+  "end": 18.83
  },
  {
   "text": "quetzales",
   "norm": "quetzales",
-  "start": 18.74,
-  "end": 19.32
+  "start": 18.83,
+  "end": 19.42
  },
  {
   "text": "al",
   "norm": "al",
-  "start": 19.32,
-  "end": 19.35
+  "start": 19.42,
+  "end": 19.44
  },
  {
   "text": "mes.",
   "norm": "mes",
-  "start": 19.6,
-  "end": 19.94
+  "start": 19.68,
+  "end": 20.02
  },
  {
   "text": "Solicítalo",
   "norm": "solicitalo",
-  "start": 20.28,
-  "end": 20.66
+  "start": 20.34,
+  "end": 20.72
  },
  {
   "text": "en",
   "norm": "en",
-  "start": 20.66,
-  "end": 20.79
+  "start": 20.72,
+  "end": 20.85
  },
  {
   "text": "samuelstore",
   "norm": "samuelstore",
-  "start": 20.8,
-  "end": 21.38
+  "start": 20.86,
+  "end": 21.379
  },
  {
   "text": "punto",
   "norm": "punto",
-  "start": 21.38,
-  "end": 21.96
+  "start": 21.379,
+  "end": 21.898
  },
  {
   "text": "online.",
   "norm": "online",
-  "start": 21.96,
-  "end": 22.54
+  "start": 21.898,
+  "end": 22.417
+ },
+ {
+  "text": "¿Dudas?",
+  "norm": "dudas",
+  "start": 22.417,
+  "end": 22.99
+ },
+ {
+  "text": "Escríbenos",
+  "norm": "escribenos",
+  "start": 22.99,
+  "end": 23.54
+ },
+ {
+  "text": "por",
+  "norm": "por",
+  "start": 23.54,
+  "end": 23.71
+ },
+ {
+  "text": "WhatsApp.",
+  "norm": "whatsapp",
+  "start": 23.71,
+  "end": 24.44
  }
 ]

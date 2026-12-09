@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Genera voz.wav con ElevenLabs (voz Liam, modelo Eleven v4) a partir de guion.txt.
+"""Genera voz.wav con la voz Liam (modelo Eleven v4) a partir de guion.txt.
+
+Proveedor: ElevenLabs directo (por defecto) o Vibi (api.vibi.pro, que da acceso a las mismas voces de ElevenLabs)
+con la opción --vibi. La clave de Vibi va en la variable VIBI_API_KEY (o la inyecta el proxy).
 
 La clave NO se guarda en ningún archivo: se lee de la variable ELEVENLABS_API_KEY
 (o, en el entorno en la nube de Claude, la inyecta el proxy en la cabecera xi-api-key).
@@ -38,12 +41,47 @@ req = urllib.request.Request(
     method="POST",
 )
 MP3 = ROOT / "voz-elevenlabs-original.mp3"
+
+
+def vibi_tts():
+    """Vibi: crea la tarea, espera a que termine y descarga el MP3."""
+    import time
+    key = os.environ.get("VIBI_API_KEY", "proxy-injected")
+    base = "https://api.vibi.pro"
+    ua = {"User-Agent": "curl/8.5.0", "Accept": "*/*"}
+    payload = json.loads(body)
+    payload["provider"] = "elevenlabs"
+    r = urllib.request.Request(f"{base}/v1/text-to-speech/{VOICE_ID}", data=json.dumps(payload).encode(),
+                               headers={"xi-api-key": key, "Content-Type": "application/json", **ua}, method="POST")
+    with urllib.request.urlopen(r, timeout=120) as resp:
+        task = json.loads(resp.read())
+    tid = task["id"]
+    for _ in range(120):
+        time.sleep(3)
+        q = urllib.request.Request(f"{base}/v1/history/{tid}", headers={"xi-api-key": key, **ua})
+        with urllib.request.urlopen(q, timeout=60) as resp:
+            d = json.loads(resp.read())
+        if d.get("status") == "completed":
+            url = d["result"]["audio_url"]
+            url = url if url.startswith("http") else base + url
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"xi-api-key": key, **ua}), timeout=120) as a:
+                MP3.write_bytes(a.read())
+            print(f"Vibi: {d.get('credits_deducted')} créditos")
+            return
+        if d.get("status") == "failed":
+            sys.exit(f"Vibi falló: {d.get('error')}")
+    sys.exit("Vibi: la tarea no terminó a tiempo")
+
+
 if "--solo-recortar" not in sys.argv:  # --solo-recortar: reprocesa el MP3 ya descargado sin gastar caracteres
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            MP3.write_bytes(r.read())
+        if "--vibi" in sys.argv:
+            vibi_tts()
+        else:
+            with urllib.request.urlopen(req, timeout=180) as r:
+                MP3.write_bytes(r.read())
     except urllib.error.HTTPError as e:
-        sys.exit(f"ElevenLabs respondió {e.code}: {e.read()[:300]!r}")
+        sys.exit(f"El servicio de voz respondió {e.code}: {e.read()[:300]!r}")
 
 # MP3 -> WAV y recorte de pausas: cada silencio (< -40 dBFS) de más de PAUSA_MAX se deja en PAUSA_MAX.
 # Solo se quitan muestras de silencio: la voz no se acelera.
@@ -88,4 +126,4 @@ with wave.open(str(ROOT / "voz.wav"), "wb") as w:
     w.writeframes(pcm.tobytes())
 dur = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                str(ROOT / "voz.wav")]).decode().strip()
-print(f"voz.wav ({float(dur):.1f}s) · voz Liam · {MODEL_ID}")
+print(f"voz.wav ({float(dur):.1f}s) · voz Liam · {MODEL_ID}{' · vía Vibi' if '--vibi' in sys.argv else ''}")
