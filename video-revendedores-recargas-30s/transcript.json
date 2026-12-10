@@ -1,0 +1,416 @@
+[
+  {
+    "text": "¿Tus",
+    "start": 0.05,
+    "end": 0.2,
+    "id": "w0"
+  },
+  {
+    "text": "amigos",
+    "start": 0.2,
+    "end": 0.49,
+    "id": "w1"
+  },
+  {
+    "text": "te",
+    "start": 0.5,
+    "end": 0.52,
+    "id": "w2"
+  },
+  {
+    "text": "piden",
+    "start": 0.6,
+    "end": 0.85,
+    "id": "w3"
+  },
+  {
+    "text": "recargas",
+    "start": 0.85,
+    "end": 1.24,
+    "id": "w4"
+  },
+  {
+    "text": "para",
+    "start": 1.25,
+    "end": 1.41,
+    "id": "w5"
+  },
+  {
+    "text": "sus",
+    "start": 1.51,
+    "end": 1.6,
+    "id": "w6"
+  },
+  {
+    "text": "juegos?¡Véndeselas",
+    "start": 1.6,
+    "end": 2.87,
+    "id": "w7"
+  },
+  {
+    "text": "tú",
+    "start": 2.87,
+    "end": 2.97,
+    "id": "w8"
+  },
+  {
+    "text": "con",
+    "start": 3.06,
+    "end": 3.22,
+    "id": "w9"
+  },
+  {
+    "text": "Samuel",
+    "start": 3.22,
+    "end": 3.64,
+    "id": "w10"
+  },
+  {
+    "text": "Store!",
+    "start": 3.64,
+    "end": 4.24,
+    "id": "w11"
+  },
+  {
+    "text": "1.",
+    "start": 4.41,
+    "end": 4.58,
+    "id": "w12"
+  },
+  {
+    "text": "Tienes",
+    "start": 4.58,
+    "end": 4.87,
+    "id": "w13"
+  },
+  {
+    "text": "precios",
+    "start": 4.96,
+    "end": 5.32,
+    "id": "w14"
+  },
+  {
+    "text": "especiales",
+    "start": 5.32,
+    "end": 5.91,
+    "id": "w15"
+  },
+  {
+    "text": "de",
+    "start": 5.91,
+    "end": 6.02,
+    "id": "w16"
+  },
+  {
+    "text": "revendedor.",
+    "start": 6.03,
+    "end": 6.68,
+    "id": "w17"
+  },
+  {
+    "text": "2.",
+    "start": 6.87,
+    "end": 7.1,
+    "id": "w18"
+  },
+  {
+    "text": "Recargas",
+    "start": 7.1,
+    "end": 7.66,
+    "id": "w19"
+  },
+  {
+    "text": "saldo",
+    "start": 7.66,
+    "end": 8.01,
+    "id": "w20"
+  },
+  {
+    "text": "una",
+    "start": 8.01,
+    "end": 8.22,
+    "id": "w21"
+  },
+  {
+    "text": "vez",
+    "start": 8.22,
+    "end": 8.43,
+    "id": "w22"
+  },
+  {
+    "text": "y",
+    "start": 8.43,
+    "end": 8.49,
+    "id": "w23"
+  },
+  {
+    "text": "pagas",
+    "start": 8.49,
+    "end": 8.84,
+    "id": "w24"
+  },
+  {
+    "text": "sin",
+    "start": 8.84,
+    "end": 9.05,
+    "id": "w25"
+  },
+  {
+    "text": "subir",
+    "start": 9.25,
+    "end": 9.42,
+    "id": "w26"
+  },
+  {
+    "text": "comprobante.",
+    "start": 9.42,
+    "end": 10.5,
+    "id": "w27"
+  },
+  {
+    "text": "3.",
+    "start": 10.71,
+    "end": 10.92,
+    "id": "w28"
+  },
+  {
+    "text": "Escribes",
+    "start": 10.92,
+    "end": 11.47,
+    "id": "w29"
+  },
+  {
+    "text": "el",
+    "start": 11.48,
+    "end": 11.62,
+    "id": "w30"
+  },
+  {
+    "text": "ID",
+    "start": 11.62,
+    "end": 11.74,
+    "id": "w31"
+  },
+  {
+    "text": "de",
+    "start": 11.8,
+    "end": 11.9,
+    "id": "w32"
+  },
+  {
+    "text": "jugador",
+    "start": 11.9,
+    "end": 12.39,
+    "id": "w33"
+  },
+  {
+    "text": "de",
+    "start": 12.39,
+    "end": 12.46,
+    "id": "w34"
+  },
+  {
+    "text": "tu",
+    "start": 12.54,
+    "end": 12.67,
+    "id": "w35"
+  },
+  {
+    "text": "cliente",
+    "start": 12.67,
+    "end": 13.24,
+    "id": "w36"
+  },
+  {
+    "text": "y",
+    "start": 13.24,
+    "end": 13.3,
+    "id": "w37"
+  },
+  {
+    "text": "nosotros",
+    "start": 13.3,
+    "end": 13.79,
+    "id": "w38"
+  },
+  {
+    "text": "hacemos",
+    "start": 13.79,
+    "end": 14.21,
+    "id": "w39"
+  },
+  {
+    "text": "la",
+    "start": 14.23,
+    "end": 14.34,
+    "id": "w40"
+  },
+  {
+    "text": "recarga.",
+    "start": 14.34,
+    "end": 14.89,
+    "id": "w41"
+  },
+  {
+    "text": "4.",
+    "start": 15.18,
+    "end": 15.38,
+    "id": "w42"
+  },
+  {
+    "text": "En",
+    "start": 15.38,
+    "end": 15.51,
+    "id": "w43"
+  },
+  {
+    "text": "mi",
+    "start": 15.51,
+    "end": 15.63,
+    "id": "w44"
+  },
+  {
+    "text": "negocio",
+    "start": 15.64,
+    "end": 16.11,
+    "id": "w45"
+  },
+  {
+    "text": "ves",
+    "start": 16.11,
+    "end": 16.31,
+    "id": "w46"
+  },
+  {
+    "text": "tus",
+    "start": 16.31,
+    "end": 16.51,
+    "id": "w47"
+  },
+  {
+    "text": "pedidos",
+    "start": 16.51,
+    "end": 16.94,
+    "id": "w48"
+  },
+  {
+    "text": "y",
+    "start": 17.02,
+    "end": 17.05,
+    "id": "w49"
+  },
+  {
+    "text": "tu",
+    "start": 17.05,
+    "end": 17.18,
+    "id": "w50"
+  },
+  {
+    "text": "meta",
+    "start": 17.18,
+    "end": 17.39,
+    "id": "w51"
+  },
+  {
+    "text": "del",
+    "start": 17.57,
+    "end": 17.64,
+    "id": "w52"
+  },
+  {
+    "text": "mes.",
+    "start": 17.65,
+    "end": 18.11,
+    "id": "w53"
+  },
+  {
+    "text": "5.",
+    "start": 18.36,
+    "end": 18.54,
+    "id": "w54"
+  },
+  {
+    "text": "Te",
+    "start": 18.54,
+    "end": 18.66,
+    "id": "w55"
+  },
+  {
+    "text": "atendemos",
+    "start": 18.66,
+    "end": 19.2,
+    "id": "w56"
+  },
+  {
+    "text": "directo",
+    "start": 19.2,
+    "end": 19.62,
+    "id": "w57"
+  },
+  {
+    "text": "por",
+    "start": 19.62,
+    "end": 19.75,
+    "id": "w58"
+  },
+  {
+    "text": "WhatsApp.",
+    "start": 19.85,
+    "end": 20.5,
+    "id": "w59"
+  },
+  {
+    "text": "Inicia",
+    "start": 20.74,
+    "end": 20.93,
+    "id": "w60"
+  },
+  {
+    "text": "sesión",
+    "start": 20.93,
+    "end": 21.37,
+    "id": "w61"
+  },
+  {
+    "text": "en",
+    "start": 21.37,
+    "end": 21.51,
+    "id": "w62"
+  },
+  {
+    "text": "samuelstore.online",
+    "start": 21.51,
+    "end": 22.96,
+    "id": "w63"
+  },
+  {
+    "text": "y",
+    "start": 22.96,
+    "end": 23.04,
+    "id": "w64"
+  },
+  {
+    "text": "toca",
+    "start": 23.17,
+    "end": 23.33,
+    "id": "w65"
+  },
+  {
+    "text": "solicitar",
+    "start": 23.33,
+    "end": 23.97,
+    "id": "w66"
+  },
+  {
+    "text": "ser",
+    "start": 24.12,
+    "end": 24.21,
+    "id": "w67"
+  },
+  {
+    "text": "revendedor.",
+    "start": 24.21,
+    "end": 25.26,
+    "id": "w68"
+  }
+]
