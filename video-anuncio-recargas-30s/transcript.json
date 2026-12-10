@@ -1,0 +1,362 @@
+[
+  {
+    "text": "¿Te",
+    "start": 0.05,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "quedaste",
+    "start": 0.15,
+    "end": 0.57,
+    "id": "w1"
+  },
+  {
+    "text": "sin",
+    "start": 0.57,
+    "end": 0.73,
+    "id": "w2"
+  },
+  {
+    "text": "diamantes",
+    "start": 0.73,
+    "end": 1.23,
+    "id": "w3"
+  },
+  {
+    "text": "en",
+    "start": 1.23,
+    "end": 1.35,
+    "id": "w4"
+  },
+  {
+    "text": "plena",
+    "start": 1.35,
+    "end": 1.63,
+    "id": "w5"
+  },
+  {
+    "text": "partida?",
+    "start": 1.63,
+    "end": 2.24,
+    "id": "w6"
+  },
+  {
+    "text": "Recarga",
+    "start": 2.5,
+    "end": 2.65,
+    "id": "w7"
+  },
+  {
+    "text": "tus",
+    "start": 2.7,
+    "end": 2.86,
+    "id": "w8"
+  },
+  {
+    "text": "juegos",
+    "start": 2.86,
+    "end": 3.24,
+    "id": "w9"
+  },
+  {
+    "text": "con",
+    "start": 3.24,
+    "end": 3.43,
+    "id": "w10"
+  },
+  {
+    "text": "Samuel",
+    "start": 3.43,
+    "end": 3.81,
+    "id": "w11"
+  },
+  {
+    "text": "Store.",
+    "start": 3.81,
+    "end": 4.27,
+    "id": "w12"
+  },
+  {
+    "text": "1.",
+    "start": 4.51,
+    "end": 4.67,
+    "id": "w13"
+  },
+  {
+    "text": "Eliges",
+    "start": 4.68,
+    "end": 5.05,
+    "id": "w14"
+  },
+  {
+    "text": "tu",
+    "start": 5.05,
+    "end": 5.17,
+    "id": "w15"
+  },
+  {
+    "text": "juego",
+    "start": 5.17,
+    "end": 5.49,
+    "id": "w16"
+  },
+  {
+    "text": "y",
+    "start": 5.49,
+    "end": 5.55,
+    "id": "w17"
+  },
+  {
+    "text": "tu",
+    "start": 5.55,
+    "end": 5.67,
+    "id": "w18"
+  },
+  {
+    "text": "paquete.",
+    "start": 5.67,
+    "end": 6.36,
+    "id": "w19"
+  },
+  {
+    "text": "2.",
+    "start": 6.6,
+    "end": 6.75,
+    "id": "w20"
+  },
+  {
+    "text": "Escribes",
+    "start": 6.8,
+    "end": 7.39,
+    "id": "w21"
+  },
+  {
+    "text": "tu",
+    "start": 7.39,
+    "end": 7.54,
+    "id": "w22"
+  },
+  {
+    "text": "ID",
+    "start": 7.54,
+    "end": 7.69,
+    "id": "w23"
+  },
+  {
+    "text": "de",
+    "start": 7.69,
+    "end": 7.83,
+    "id": "w24"
+  },
+  {
+    "text": "jugador.",
+    "start": 7.83,
+    "end": 8.64,
+    "id": "w25"
+  },
+  {
+    "text": "Nunca",
+    "start": 8.92,
+    "end": 8.95,
+    "id": "w26"
+  },
+  {
+    "text": "te",
+    "start": 9,
+    "end": 9.06,
+    "id": "w27"
+  },
+  {
+    "text": "pedimos",
+    "start": 9.07,
+    "end": 9.51,
+    "id": "w28"
+  },
+  {
+    "text": "tu",
+    "start": 9.51,
+    "end": 9.63,
+    "id": "w29"
+  },
+  {
+    "text": "contraseña.",
+    "start": 9.63,
+    "end": 10.48,
+    "id": "w30"
+  },
+  {
+    "text": "3.",
+    "start": 10.69,
+    "end": 10.9,
+    "id": "w31"
+  },
+  {
+    "text": "Depositas,",
+    "start": 10.9,
+    "end": 11.67,
+    "id": "w32"
+  },
+  {
+    "text": "subes",
+    "start": 11.67,
+    "end": 12.02,
+    "id": "w33"
+  },
+  {
+    "text": "tu",
+    "start": 12.02,
+    "end": 12.16,
+    "id": "w34"
+  },
+  {
+    "text": "comprobante",
+    "start": 12.16,
+    "end": 12.95,
+    "id": "w35"
+  },
+  {
+    "text": "y",
+    "start": 12.95,
+    "end": 13.12,
+    "id": "w36"
+  },
+  {
+    "text": "hacemos",
+    "start": 13.12,
+    "end": 13.46,
+    "id": "w37"
+  },
+  {
+    "text": "tu",
+    "start": 13.48,
+    "end": 13.55,
+    "id": "w38"
+  },
+  {
+    "text": "recarga.",
+    "start": 13.61,
+    "end": 14.22,
+    "id": "w39"
+  },
+  {
+    "text": "4.",
+    "start": 14.4,
+    "end": 14.55,
+    "id": "w40"
+  },
+  {
+    "text": "Te",
+    "start": 14.6,
+    "end": 14.67,
+    "id": "w41"
+  },
+  {
+    "text": "atendemos",
+    "start": 14.67,
+    "end": 15.17,
+    "id": "w42"
+  },
+  {
+    "text": "directo",
+    "start": 15.17,
+    "end": 15.52,
+    "id": "w43"
+  },
+  {
+    "text": "por",
+    "start": 15.56,
+    "end": 15.73,
+    "id": "w44"
+  },
+  {
+    "text": "WhatsApp.",
+    "start": 15.73,
+    "end": 16.34,
+    "id": "w45"
+  },
+  {
+    "text": "5.¿Tus",
+    "start": 16.64,
+    "end": 16.93,
+    "id": "w46"
+  },
+  {
+    "text": "amigos",
+    "start": 16.93,
+    "end": 17.27,
+    "id": "w47"
+  },
+  {
+    "text": "también",
+    "start": 17.3,
+    "end": 17.69,
+    "id": "w48"
+  },
+  {
+    "text": "juegan?",
+    "start": 17.69,
+    "end": 18.28,
+    "id": "w49"
+  },
+  {
+    "text": "Por",
+    "start": 18.28,
+    "end": 18.52,
+    "id": "w50"
+  },
+  {
+    "text": "WhatsApp",
+    "start": 18.52,
+    "end": 18.89,
+    "id": "w51"
+  },
+  {
+    "text": "te",
+    "start": 18.96,
+    "end": 19.01,
+    "id": "w52"
+  },
+  {
+    "text": "explicamos",
+    "start": 19.01,
+    "end": 19.56,
+    "id": "w53"
+  },
+  {
+    "text": "cómo",
+    "start": 19.6,
+    "end": 19.8,
+    "id": "w54"
+  },
+  {
+    "text": "venderles",
+    "start": 19.8,
+    "end": 20.31,
+    "id": "w55"
+  },
+  {
+    "text": "recargas.",
+    "start": 20.31,
+    "end": 20.98,
+    "id": "w56"
+  },
+  {
+    "text": "Entra",
+    "start": 21.2,
+    "end": 21.34,
+    "id": "w57"
+  },
+  {
+    "text": "a",
+    "start": 21.35,
+    "end": 21.4,
+    "id": "w58"
+  },
+  {
+    "text": "SamuelStore.online.",
+    "start": 21.42,
+    "end": 23.14,
+    "id": "w59"
+  }
+]
